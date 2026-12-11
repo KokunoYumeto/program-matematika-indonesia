@@ -1,5 +1,5 @@
 // Generated presentation bindings; corpus/backend authority remains unchanged.
-export const finalEditionSource = {"path":"docs/interface/final-editions.json","bytes":18530,"sha256":"f04e4d8b5a6ae5b4c2050554631ca008267a06a4a0cc4c81d1ddf18d8fcfec62"};
+export const finalEditionSource = {"path":"docs/interface/final-editions.json","bytes":18548,"sha256":"63608e57f31bc0f1f0187dc39f3f5ca2fbcda7d152854b4a89ea350f57d3b882"};
 export const finalEditions = [
   {
     "courseId": "A10",
@@ -133,7 +133,7 @@ export const finalEditions = [
   },
   {
     "courseId": "C140",
-    "version": "2026.08.31.c140-companion-c5",
+    "version": "2026.12.11.c140-companion-c5",
     "archive": "",
     "repository": "https://github.com/KokunoYumeto/penn-state-stat-415-id",
     "supersededSupplementIds": [
@@ -164,7 +164,7 @@ export const finalEditions = [
       },
       {
         "id": "C140:course-pdf",
-        "href": "https://github.com/KokunoYumeto/penn-state-stat-415-id/releases/download/v2026.08.31.c140-companion-c5/00_00_stat415-pengantar-statistika-matematis-id.pdf",
+        "href": "https://github.com/KokunoYumeto/penn-state-stat-415-id/releases/download/v2026.12.11.c140-companion-c5/00_00_stat415-pengantar-statistika-matematis-id.pdf",
         "labels": {
           "id": "Unduh buku STAT 415",
           "en": "Download the STAT 415 textbook"
@@ -175,13 +175,13 @@ export const finalEditions = [
         "primary": false,
         "offlineAfterDownload": true,
         "pages": 219,
-        "bytes": 20170549,
-        "sha256": "f39c1c438cc3e793fe9522eb11f5b02704d89fcdc7aecb2207a599087d458964",
+        "bytes": 20176602,
+        "sha256": "6369e7ca97b9f823d89dbfe4ee74432d55a76fe943fa6496bfc9dc5730d506f8",
         "evidence": {
           "anonymous_http_status": 200,
-          "actual_sha256": "f39c1c438cc3e793fe9522eb11f5b02704d89fcdc7aecb2207a599087d458964",
-          "source_receipt": "00_control/ZENODO_PUBLIC_READBACK_2026-08-31_C140_COMPANION_C5.json",
-          "source_receipt_sha256": "eb6c661e93450580296f8aec6b2be103b128f6b57834f4f6fb9b2148ee9897ff"
+          "actual_sha256": "6369e7ca97b9f823d89dbfe4ee74432d55a76fe943fa6496bfc9dc5730d506f8",
+          "source_receipt": "docs/interface/evidence/release-successors-readback-20261211-statistics.json",
+          "source_receipt_sha256": "85d444e09fd40b15d9ed38d4f88157056322420e380867acc73cb2e80052564d"
         }
       },
       {
@@ -208,7 +208,7 @@ export const finalEditions = [
       },
       {
         "id": "C140:companion-offline",
-        "href": "https://github.com/KokunoYumeto/penn-state-stat-415-id/releases/download/v2026.08.31.c140-companion-c5/06_C140_COMPANION_C5_OFFLINE_READER.zip",
+        "href": "https://github.com/KokunoYumeto/penn-state-stat-415-id/releases/download/v2026.12.11.c140-companion-c5/06_C140_COMPANION_C5_OFFLINE_READER.zip",
         "labels": {
           "id": "Unduh pendamping lengkap C5",
           "en": "Download the complete C5 companion"
@@ -219,13 +219,13 @@ export const finalEditions = [
         "primary": false,
         "offlineAfterDownload": true,
         "pages": null,
-        "bytes": 15803617,
-        "sha256": "1abdd3746b2886216ef70b35e6f3064ddc60afa490bdd134b92995068abccf4b",
+        "bytes": 15805584,
+        "sha256": "52a5b22f3c88c6e75bf91232b22c9232fdd0e51861ee178812e38d9e9cc4102a",
         "evidence": {
           "anonymous_http_status": 200,
-          "actual_sha256": "1abdd3746b2886216ef70b35e6f3064ddc60afa490bdd134b92995068abccf4b",
-          "source_receipt": "00_control/ZENODO_PUBLIC_READBACK_2026-08-31_C140_COMPANION_C5.json",
-          "source_receipt_sha256": "eb6c661e93450580296f8aec6b2be103b128f6b57834f4f6fb9b2148ee9897ff"
+          "actual_sha256": "52a5b22f3c88c6e75bf91232b22c9232fdd0e51861ee178812e38d9e9cc4102a",
+          "source_receipt": "docs/interface/evidence/release-successors-readback-20261211-statistics.json",
+          "source_receipt_sha256": "85d444e09fd40b15d9ed38d4f88157056322420e380867acc73cb2e80052564d"
         }
       }
     ]
