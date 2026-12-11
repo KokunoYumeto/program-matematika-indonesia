@@ -45,7 +45,7 @@ EXPECTED = {
     "manifest": (227419, "9abcf47b5f452985fad2e7014c4b81ceca0adbf9ac47da05f1acb8d062af5452"),
     "receipt": (15411, "bed9576202445d50ee269b1319902f53c0dab945f91d60a0651ae2c2b252bc2d"),
     "validator": (171015, "d46ad89f0ac00cfb0e9e10d5a6bbf518968e5903dc3c661d7277ac7084f40451"),
-    "html": (3994608, "1d3b49bc17a5956164d25b53ef6a2e79939a44f066fa87d84d00a66cca6da7ca"),
+    "html": (3994640, "1e4cfc4ca6b8b998aa7cb61f3949bce4c3af513ec3c42deff61f8b7a3feafe53"),
     "style": (5098, "553a606757f117c9edefb0c5c339d490fd55cefd9c10b40e4d60774c30e32887"),
     "publication_receipt": (6883, "7217c1ca89d398447adc23e108fa40aa5ceef1622d605bdd48f2bf9518dc6a14"),
     "solution_receipt": (35401, "aa56b2f12dbc3250b94691c6eb2344d35096f47f40da1c59ae326caa912d5212"),

@@ -1308,8 +1308,8 @@ assert.equal(deliveryById.get('C100').portable_html.sha256, 'ee26d6e1228b7b66ca7
 assert.equal(deliveryById.get('C100').epub.sha256, '5eb6773cc036015e8eb9e6f1791c6ec2f2b83812f43c8340c66aaafd91b12d99');
 assert.equal(deliveryById.get('C100').online_html.status, 'available_unverified');
 assert.equal(deliveryById.get('C100').online_html.url, 'https://kokunoyumeto.github.io/program-matematika-indonesia/id-ID/courses/C100/reader/');
-assert.equal(deliveryById.get('C100').online_html.bytes, 3_994_893);
-assert.equal(deliveryById.get('C100').online_html.sha256, 'e20cb2b22e2b3e2691c68cba0ba71352ec81db954d41a98c7bacac6d31708add');
+assert.equal(deliveryById.get('C100').online_html.bytes, 3_994_925);
+assert.equal(deliveryById.get('C100').online_html.sha256, '287d69ebb3662cb2c4d03d67396ab4678c4bb108c2589bcc179d9f9dc7de6c5f');
 assert.equal(deliveryById.get('C100').online_html.entry_point, 'index.html');
 assert.equal(deliveryById.get('C100').online_html.inventory_count, 2);
 assert.equal(deliveryById.get('C100').online_html.scope, 'whole_course');

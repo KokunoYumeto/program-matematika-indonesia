@@ -47,8 +47,8 @@ assert.deepEqual(aggregate.summary, {course_count: 2, unit_count: 956, chapter_w
 assert.deepEqual(aggregate.courses.map(({ course_id }) => course_id), ['D20', 'C100']);
 assert.deepEqual(aggregate.courses, [d20, c100], 'Aggregate route objects must exactly equal the two course manifests.');
 
-assert.equal(readerBytes.length, 3994893);
-assert.equal(sha256(readerBytes), 'e20cb2b22e2b3e2691c68cba0ba71352ec81db954d41a98c7bacac6d31708add');
+assert.equal(readerBytes.length, 3994925);
+assert.equal(sha256(readerBytes), '287d69ebb3662cb2c4d03d67396ab4678c4bb108c2589bcc179d9f9dc7de6c5f');
 assert.equal(styleBytes.length, 5098);
 assert.equal(sha256(styleBytes), '553a606757f117c9edefb0c5c339d490fd55cefd9c10b40e4d60774c30e32887');
 assert.equal(solutionBytes.length, 2698925);

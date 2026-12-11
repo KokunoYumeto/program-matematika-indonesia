@@ -18,7 +18,7 @@ const sourceSolutionPdf = resolve(owner, 'solutions', 'id-ID', 'output', 'pdf', 
 const solutionRoute = resolve(routeRoot, 'solutions', 'SOLUSI_DAN_PENGUASAAN_ID_BAB01_20.pdf');
 
 const EXPECTED = {
-  html: { bytes: 3994608, sha256: '1d3b49bc17a5956164d25b53ef6a2e79939a44f066fa87d84d00a66cca6da7ca' },
+  html: { bytes: 3994640, sha256: '1e4cfc4ca6b8b998aa7cb61f3949bce4c3af513ec3c42deff61f8b7a3feafe53' },
   style: { bytes: 5098, sha256: '553a606757f117c9edefb0c5c339d490fd55cefd9c10b40e4d60774c30e32887' },
   receipt: { bytes: 6883, sha256: '7217c1ca89d398447adc23e108fa40aa5ceef1622d605bdd48f2bf9518dc6a14' },
   solutions: { bytes: 2698925, sha256: '01b618884353905e5be06ac7c85249f2aa0b127687a7e93038f5b65d5fddcdc7' },
@@ -152,10 +152,10 @@ const courseHtml = `<!doctype html>
 <p class="meta">C100 · Geometri &amp; Topologi · edisi publik lengkap</p><h1>Bidang Euklides dan Kerabatnya</h1>
 <p class="lede">Sebuah pengantar geometri Euklides, netral, hiperbolik, afin, proyektif, sferis, dan konstruksi—dengan Prakata, 20 bab, 253 latihan induk, seluruh 32 subbagian latihan, 247 petunjuk, dan 253 solusi.</p>
 <div class="actions"><a class="button primary" href="reader/">Mulai membaca HTML</a><a class="button download" href="https://zenodo.org/records/22102628/files/BIDANG_EUKLIDES_DAN_KERABATNYA_ID_SPINE_COMPLETE.pdf?download=1">Unduh PDF</a><a class="button download" href="solutions/SOLUSI_DAN_PENGUASAAN_ID_BAB01_20.pdf">Buka solusi utama</a><a class="button" href="https://doi.org/10.5281/zenodo.22102628">DOI / semua berkas</a><a class="button" href="https://github.com/KokunoYumeto/bidang-euklides-dan-kerabatnya-id">Repositori edisi</a><a class="button" href="https://github.com/KokunoYumeto/bidang-euklides-dan-kerabatnya-id/releases/tag/2026.08.25-complete-course-a11y-ch20-portable">Rilis GitHub lengkap</a></div>
-<div class="notice"><strong>Batas lisensi:</strong> halaman ini hanya menyajikan kursus utama CC BY-SA 4.0 dan pendamping asli enam unit dalam lini yang sama. Workbook Clemens/Snapp yang berlisensi terpisah tidak disalin atau dicampurkan ke sini.</div>
+<div class="notice"><strong>Batas lisensi:</strong> halaman ini hanya menyajikan kursus utama, berlisensi CC BY-SA 4.0, dan pendamping asli enam unit, yang ditulis oleh AI dan didedikasikan ke domain publik dengan CC0 1.0. Workbook Clemens/Snapp yang berlisensi terpisah tidak disalin atau dicampurkan ke sini.</div>
 <h2>Bab</h2><ul class="grid">${chapterList}</ul>
 <h2>Berkas pendamping</h2><div class="actions"><a class="button" href="https://zenodo.org/records/22102628/files/TRANSFORMASI_INVARIAN_DAN_PERMUKAAN_MODEL_ID_UNIT006.pdf?download=1">Pendamping konektif 6 unit</a><a class="button" href="https://zenodo.org/records/22102628/files/SOLUSI_DAN_PENGUASAAN_PENDAMPING_ID_UNIT001_006.pdf?download=1">Solusi pendamping</a><a class="button" href="https://zenodo.org/records/22102628/files/BIDANG_EUKLIDES_DAN_KERABATNYA_ID_EPUB_CH01_CH20.epub?download=1">EPUB</a><a class="button" href="https://zenodo.org/records/22102628/files/BIDANG_EUKLIDES_DAN_KERABATNYA_ID_HTML_CH01_CH20.zip?download=1">HTML luring (ZIP)</a><a class="button" href="https://github.com/KokunoYumeto/bidang-euklides-dan-kerabatnya-id/releases/tag/2026.08.29-unit001-022">Buku kerja 22 unit (rilis terpisah)</a></div>
-<p class="meta">Pembaca HTML pusat mempertahankan tepat 3.994.608 byte edisi semantik pemilik. Produksi edisi turunan dibantu OpenAI Codex gpt-5.6-sol, Ultra. Karya asli oleh Anton Petrunin; edisi ini tidak disahkan oleh penulis asli.</p>
+<p class="meta">Pembaca HTML pusat mempertahankan tepat 3.994.640 byte edisi semantik pemilik. Edisi turunan diterjemahkan dan disusun oleh OpenAI Codex gpt-5.6-sol, Ultra. Karya asli oleh Anton Petrunin; edisi ini tidak disahkan oleh penulis asli.</p>
 </main></body></html>\n`;
 await writeText(resolve(routeRoot, 'index.html'), courseHtml);
 
