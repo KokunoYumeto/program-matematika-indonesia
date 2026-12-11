@@ -82,7 +82,6 @@ def collect_members(adapter: Path) -> dict[str, bytes]:
         adapter / "input/source-lock.json",
         adapter / "input/github-release-readback.json",
         adapter / "input/github-pages-readback.json",
-        adapter / "input/zenodo-readback.json",
     )
     for path in required:
         if not path.is_file():

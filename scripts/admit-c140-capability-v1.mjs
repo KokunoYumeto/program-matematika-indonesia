@@ -10,10 +10,8 @@ const base = 'backend/course-capsule-v1/adapters/c140-capability-v1';
 const publicBase = 'docs/backend/c140';
 const publicOrigin = 'https://kokunoyumeto.github.io/program-matematika-indonesia/backend/c140';
 const nativeOrigin = 'https://kokunoyumeto.github.io/penn-state-stat-415-id/';
-const verifiedDate = '2026-09-07';
-const zenodoPrimaryPdfUrl = 'https://zenodo.org/records/22208527/files/00_00_stat415-pengantar-statistika-matematis-id.pdf?download=1';
-// The Zenodo record is gone (410); learners get the same PDF from the GitHub release.
-const githubPrimaryPdfUrl = 'https://github.com/KokunoYumeto/penn-state-stat-415-id/releases/download/v2026.08.31.c140-companion-c5/00_00_stat415-pengantar-statistika-matematis-id.pdf';
+const verifiedDate = '2026-12-11';
+const githubPrimaryPdfUrl = 'https://github.com/KokunoYumeto/penn-state-stat-415-id/releases/download/v2026.12.11.c140-companion-c5/00_00_stat415-pengantar-statistika-matematis-id.pdf';
 
 const sha256 = (bytes) => createHash('sha256').update(bytes).digest('hex');
 const load = async (path) => JSON.parse(await readFile(resolve(root, path), 'utf8'));
@@ -63,7 +61,6 @@ const paths = {
   sourceLock: `${base}/input/source-lock.json`,
   githubRelease: `${base}/input/github-release-readback.json`,
   githubPages: `${base}/input/github-pages-readback.json`,
-  zenodo: `${base}/input/zenodo-readback.json`,
   capabilities: `${base}/data/capabilities.json`,
   learnerMap: `${base}/data/learner-map.json`,
   educatorMap: `${base}/data/educator-map.json`,
@@ -78,7 +75,6 @@ const [
   sourceLock,
   githubRelease,
   githubPages,
-  zenodoReadback,
   capabilities,
   learnerMap,
   educatorMap,
@@ -91,7 +87,6 @@ const [
   load(paths.sourceLock),
   load(paths.githubRelease),
   load(paths.githubPages),
-  load(paths.zenodo),
   load(paths.capabilities),
   load(paths.learnerMap),
   load(paths.educatorMap),
@@ -114,31 +109,31 @@ assert.deepEqual({
   edition: githubPrimaryPdfUrl,
   zenodo: '',
   repository: 'https://github.com/KokunoYumeto/penn-state-stat-415-id',
-  release: 'https://github.com/KokunoYumeto/penn-state-stat-415-id/releases/tag/v2026.08.31.c140-companion-c5',
-  version: '2026.08.31.c140-companion-c5',
+  release: 'https://github.com/KokunoYumeto/penn-state-stat-415-id/releases/tag/v2026.12.11.c140-companion-c5',
+  version: '2026.12.11.c140-companion-c5',
   publicUnits: 54,
 }, 'The learner-facing C140 publication overlay is not the complete verified C5 boundary.');
 
 // Admission is fail-closed against any regenerated or substituted packet.
 assert.deepEqual(await identity(paths.manifest), {
   path: paths.manifest,
-  bytes: 28428,
-  sha256: '6573e4aa1e0a2909ced29229929aff00d6d9a5feb37ca1bde2a0989295fae37b',
+  bytes: 27989,
+  sha256: '9e25e8176a0f0a43e2ee1eba77e3af8e58a887f88812f1e54304da1be1263ce8',
 });
 assert.deepEqual(await identity(paths.validation), {
   path: paths.validation,
-  bytes: 10355,
-  sha256: '531d1d33c05846d032ef17e59be87a9c2e542f152181ce3b12a10f477bf7edae',
+  bytes: 10171,
+  sha256: '0c8515b3b8f504696732be55ec6dc3c82c2a86b3b7517c9919b7350d6c5bf70c',
 });
 assert.deepEqual(await identity(paths.packetReceipt), {
   path: paths.packetReceipt,
   bytes: 1263,
-  sha256: '560b8976595f038dbc71c12c6b89d8a99006d3135888dc4d5dba32471f2cc6d1',
+  sha256: '2a2365cc72aeecbd478b85f5d2cdb97954ea479e006a8db0f41df8dfb914734c',
 });
 assert.deepEqual(await identity(paths.packet), {
   path: paths.packet,
-  bytes: 1017886,
-  sha256: '6c7745f1b999d72a517ec000259f1b230a922b56cf002a27f6506dea85baa296',
+  bytes: 1005469,
+  sha256: '99295cf7010ea81dc34703fd694ca41c3a8c487cfcc3f33746e71c5d0c2d22a2',
 });
 
 assert.equal(manifest.schema, 'c140-capability-manifest/1');
@@ -154,14 +149,12 @@ assert.equal(manifest.validation_path, 'validation.json');
 assert.equal(manifest.package_receipt_path, 'build/PACKET_BUILD_RECEIPT.json');
 assert.deepEqual(manifest.counts, expectedCounts);
 assert.deepEqual(manifest.authority, {
-  content_commit: '40acd8e846a4603ac5a90d311794b7e9c9db7bb9',
-  pages_commit: '903d54c0971d3c14ec8f6fa0961136b881a73b82',
-  release_id: 379767406,
-  release_tag: 'v2026.08.31.c140-companion-c5',
+  content_commit: '18e23b6ab435f56e84a019ac1ae09ad8980368c8',
+  native_checkout_commit: 'fa00badf487409a9d7b164f4c4069ed0be867b5e',
+  pages_commit: '122866967b2422dbacd7620d25243c1caa7339ad',
+  release_id: 478828807,
+  release_tag: 'v2026.12.11.c140-companion-c5',
   repository: 'https://github.com/KokunoYumeto/penn-state-stat-415-id',
-  zenodo_concept_id: 22077422,
-  zenodo_doi: '10.5281/zenodo.22208527',
-  zenodo_record_id: 22208527,
 });
 assert.deepEqual(manifest.projection, {
   component_rights_preserved: true,
@@ -172,9 +165,9 @@ assert.deepEqual(manifest.projection, {
   reversible_content_exchange_claimed: false,
   whole_course_component_boundary_proven: true,
 });
-assert.equal(manifest.inputs.length, 99);
-assert.equal(manifest.outputs.length, 37);
-assert.equal(new Set(manifest.outputs.map(({ path }) => path)).size, 37);
+assert.equal(manifest.inputs.length, 98);
+assert.equal(manifest.outputs.length, 36);
+assert.equal(new Set(manifest.outputs.map(({ path }) => path)).size, 36);
 assert.deepEqual(manifest.output_paths, manifest.outputs.map(({ path }) => path));
 for (const output of manifest.outputs) {
   assert.deepEqual(await identity(`${base}/${output.path}`), {
@@ -214,29 +207,29 @@ for (const key of [
   'learner_and_educator_views_complete',
   'native_bodies_absent',
   'stable_entity_id_closure',
-  'three_primary_public_receipts_preserved_byte_for_byte',
+  'two_primary_public_receipts_preserved_byte_for_byte',
 ]) assert.equal(validation.checks[key], true, `C140 validation check failed: ${key}`);
 assert.equal(validation.checks.negative_fixtures_rejected, 12);
-assert.equal(validation.checks.two_run_build_identity.file_count, 38);
-assert.equal(validation.checks.two_run_build_identity.tree_sha256, '8983788c83539c5f1450a3a2d57ad94ccf448ba1496b96ef384f76c6c314797b');
+assert.equal(validation.checks.two_run_build_identity.file_count, 37);
+assert.equal(validation.checks.two_run_build_identity.tree_sha256, '54381212b36743fa621258c81547985c8f64b30f795115327848d3627cd72cb0');
 
 assert.equal(packetReceipt.schema, 'c140-capability-thin-packet-build-receipt/1');
 assert.equal(packetReceipt.course_id, 'C140');
 assert.equal(packetReceipt.result, 'PASS');
 assert.deepEqual(packetReceipt.adapter_manifest, {
   path: 'manifest.json',
-  bytes: 28428,
-  sha256: '6573e4aa1e0a2909ced29229929aff00d6d9a5feb37ca1bde2a0989295fae37b',
+  bytes: 27989,
+  sha256: '9e25e8176a0f0a43e2ee1eba77e3af8e58a887f88812f1e54304da1be1263ce8',
 });
 assert.deepEqual(packetReceipt.adapter_validation, {
   path: 'validation.json',
-  bytes: 10355,
-  sha256: '531d1d33c05846d032ef17e59be87a9c2e542f152181ce3b12a10f477bf7edae',
+  bytes: 10171,
+  sha256: '0c8515b3b8f504696732be55ec6dc3c82c2a86b3b7517c9919b7350d6c5bf70c',
 });
 assert.deepEqual(packetReceipt.archive, {
   path: 'build/C140_COMPLETE_THIN_CAPABILITY_METADATA_V1.zip',
-  bytes: 1017886,
-  sha256: '6c7745f1b999d72a517ec000259f1b230a922b56cf002a27f6506dea85baa296',
+  bytes: 1005469,
+  sha256: '99295cf7010ea81dc34703fd694ca41c3a8c487cfcc3f33746e71c5d0c2d22a2',
 });
 assert.equal(packetReceipt.content_policy, 'adapter_metadata_only_external_native_replay_dependency');
 assert.equal(packetReceipt.external_hash_pinned_native_checkout_required_for_replay, true);
@@ -253,28 +246,31 @@ assert.equal(packetReceipt.negative_fixtures_included, 12);
 assert.deepEqual(packetReceipt.zip_checks, {
   crc_and_full_entry_readback: true,
   fixed_member_metadata: true,
-  member_count: 45,
-  payload_bytes: 8849174,
+  member_count: 44,
+  payload_bytes: 8755598,
   sorted_member_order: true,
 });
 
 assert.equal(sourceLock.schema, 'c140-source-lock/1');
 assert.equal(sourceLock.course_id, 'C140');
 assert.equal(sourceLock.boundary_id, 'C140-C5-54');
-assert.equal(sourceLock.input_count, 99);
-assert.equal(sourceLock.inputs.length, 99);
+assert.equal(sourceLock.input_count, 98);
+assert.equal(sourceLock.inputs.length, 98);
 assert.deepEqual(sourceLock.inputs, manifest.inputs);
 assert.equal(sourceLock.repository, manifest.authority.repository);
 assert.equal(sourceLock.public_content_commit, manifest.authority.content_commit);
 assert.equal(sourceLock.public_pages_commit, manifest.authority.pages_commit);
+assert.equal(sourceLock.native_checkout_commit, manifest.authority.native_checkout_commit);
 assert.equal(sourceLock.release_tag, manifest.authority.release_tag);
 
 assert.equal(githubRelease.schema, 'o006.c140.companion-c5.github-release-readback.v1');
 assert.equal(githubRelease.status, 'pass');
 assert.equal(githubRelease.mode, 'public-byte-verification');
 assert.equal(githubRelease.tag, manifest.authority.release_tag);
-assert.equal(githubRelease.local_files, 65);
-assert.equal(githubRelease.local_bytes, 134904267);
+assert.equal(githubRelease.local_files, 10);
+assert.equal(githubRelease.local_bytes, 91487638);
+assert.equal(githubRelease.commit, manifest.authority.content_commit);
+assert.equal(githubRelease.public.release_id, manifest.authority.release_id);
 assert.equal(githubRelease.component_separated_rights, true);
 assert.equal(githubRelease.aggregate_uniform_relicense, false);
 assert.equal(githubRelease.credential_access, false);
@@ -286,59 +282,44 @@ assert.equal(githubRelease.release_scope.remaining, 'none within admitted C140 b
 assert.equal(githubPages.schema, 'o006.c140.companion-c5.github-pages-readback.v1');
 assert.equal(githubPages.status, 'pass');
 assert.equal(githubPages.public_base_url, nativeOrigin);
-assert.equal(githubPages.files.length, 259);
+assert.equal(githubPages.files.length, 260);
+assert.equal(githubPages.control_plane.deployment_commit, manifest.authority.pages_commit);
+assert.equal(githubPages.control_plane.content_commit, manifest.authority.content_commit);
 assert.equal(githubPages.anonymous_content_readback, true);
 assert.equal(githubPages.committed_content_readback.all_match, true);
 assert.equal(githubPages.network_runtime_dependencies_tested, 0);
-
-assert.equal(zenodoReadback.schema, 'o006.c140.zenodo-c140-companion-c5-publication.v1');
-assert.equal(zenodoReadback.version, '2026.08.31.c140-companion-c5');
-assert.equal(zenodoReadback.required_concept_record_id, '22077422');
-assert.equal(zenodoReadback.required_concept_doi, '10.5281/zenodo.22077422');
-assert.equal(zenodoReadback.credential_access, false);
-assert.equal(zenodoReadback.translation_provenance, 'OpenAI Codex gpt-5.6-sol, Ultra');
-assert.equal(zenodoReadback.local_files, 65);
-assert.equal(zenodoReadback.local_bytes, 134904267);
-assert.equal(zenodoReadback.inherited_files_untouched, true);
-assert.equal(zenodoReadback.public.anonymous_readback, true);
-assert.equal(zenodoReadback.public.file_count, 65);
-assert.equal(zenodoReadback.public.record_id, '22208527');
 
 assert.equal(publicEvidence.schema, 'c140-public-evidence/1');
 assert.equal(publicEvidence.status, 'pass');
 assert.equal(publicEvidence.translation_provenance, 'OpenAI Codex gpt-5.6-sol, Ultra');
 assert.equal(publicEvidence.pages.anonymous_readback, true);
 assert.equal(publicEvidence.pages.base_url, nativeOrigin);
-assert.equal(publicEvidence.pages.collection_files, 259);
-assert.equal(publicEvidence.pages.collection_bytes, 35170536);
+assert.equal(publicEvidence.pages.collection_files, 260);
+assert.equal(publicEvidence.pages.collection_bytes, 35236257);
 assert.equal(publicEvidence.pages.course_document_files.length, 54);
 assert.ok(publicEvidence.pages.course_document_files.every(({ http_status }) => http_status === 200));
 assert.equal(new Set(publicEvidence.pages.course_document_files.map(({ path }) => path)).size, 54);
 assert.equal(publicEvidence.repository.anonymous_asset_readback, true);
 assert.equal(publicEvidence.repository.content_commit, manifest.authority.content_commit);
-assert.equal(publicEvidence.repository.file_count, 65);
-assert.equal(publicEvidence.repository.release_id, 379767406);
+assert.equal(publicEvidence.repository.file_count, 10);
+assert.equal(publicEvidence.repository.release_id, 478828807);
 assert.equal(publicEvidence.repository.release_tag, manifest.authority.release_tag);
-assert.equal(publicEvidence.repository.total_bytes, 134904267);
-assert.equal(publicEvidence.zenodo.access_right, 'open');
-assert.equal(publicEvidence.zenodo.anonymous_readback, true);
-assert.equal(publicEvidence.zenodo.doi, manifest.authority.zenodo_doi);
-assert.equal(publicEvidence.zenodo.record_id, 22208527);
-assert.equal(publicEvidence.zenodo.file_count, 65);
-assert.equal(publicEvidence.zenodo.total_bytes, 134904267);
+assert.equal(publicEvidence.repository.total_bytes, 91487638);
+assert.equal(publicEvidence.repository.access_right, 'open');
+assert.equal(Object.hasOwn(publicEvidence, 'zenodo'), false);
 assert.deepEqual(publicEvidence.reader.primary_pdf, {
-  bytes: 20170549,
-  download_url: 'https://github.com/KokunoYumeto/penn-state-stat-415-id/releases/download/v2026.08.31.c140-companion-c5/00_00_stat415-pengantar-statistika-matematis-id.pdf',
+  bytes: 20176602,
+  download_url: 'https://github.com/KokunoYumeto/penn-state-stat-415-id/releases/download/v2026.12.11.c140-companion-c5/00_00_stat415-pengantar-statistika-matematis-id.pdf',
   http_status: 200,
   name: '00_00_stat415-pengantar-statistika-matematis-id.pdf',
-  sha256: 'f39c1c438cc3e793fe9522eb11f5b02704d89fcdc7aecb2207a599087d458964',
+  sha256: '6369e7ca97b9f823d89dbfe4ee74432d55a76fe943fa6496bfc9dc5730d506f8',
 });
 assert.deepEqual(publicEvidence.reader.epub, {
-  bytes: 12301415,
-  download_url: 'https://github.com/KokunoYumeto/penn-state-stat-415-id/releases/download/v2026.08.31.c140-companion-c5/00_01_stat415-pengantar-statistika-matematis-id.epub',
+  bytes: 12301411,
+  download_url: 'https://github.com/KokunoYumeto/penn-state-stat-415-id/releases/download/v2026.12.11.c140-companion-c5/00_01_stat415-pengantar-statistika-matematis-id.epub',
   http_status: 200,
   name: '00_01_stat415-pengantar-statistika-matematis-id.epub',
-  sha256: 'e122d65348971b91a5ac0c7a8219e0fa3e0eabedb92d130c661648e399e3c574',
+  sha256: '4e18bcf9a928a25a74c70c38163d765940280cd9708e87000f4acc0ee7338bc7',
 });
 assert.equal(publicEvidence.reader.native_html_document_count, 54);
 assert.equal(publicEvidence.reader.single_uniform_pdf_for_all_components_claimed, false);
@@ -430,7 +411,6 @@ const publicMappings = [
   [`${base}/input/source-lock.json`, `${publicBase}/source-lock.json`],
   [`${base}/input/github-release-readback.json`, `${publicBase}/github-release-readback.json`],
   [`${base}/input/github-pages-readback.json`, `${publicBase}/github-pages-readback.json`],
-  [`${base}/input/zenodo-readback.json`, `${publicBase}/zenodo-readback.json`],
   [`${base}/validation.json`, `${publicBase}/validation.json`],
 ];
 
@@ -458,7 +438,7 @@ for (const [source, target] of publicMappings) {
   }
   staged.set(target, bytes);
 }
-assert.equal(staged.size, 25);
+assert.equal(staged.size, 24);
 const stagedIdentity = (path) => {
   const bytes = staged.get(path);
   assert.ok(bytes, `Missing staged C140 file: ${path}`);
@@ -480,7 +460,6 @@ for (const [kind, path] of [
   ['native_source_lock', paths.sourceLock],
   ['anonymous_github_release_readback', paths.githubRelease],
   ['anonymous_github_pages_readback', paths.githubPages],
-  ['anonymous_zenodo_readback', paths.zenodo],
   ['verified_native_public_release', paths.publicEvidence],
   ['learner_document_map', paths.learnerMap],
   ['educator_identity_map', paths.educatorMap],
@@ -497,7 +476,7 @@ const limitations = [
   'Hak Penn, chrome atau mark yang dikecualikan, dua saksi Random, MathJax, pendamping, serta dua dataset capstone tetap sembilan proyeksi terpisah dan tidak diberi satu lisensi payung.',
   'Koleksi HTML native mencakup 54 dokumen. PDF dan EPUB terverifikasi hanya untuk tulang punggung Penn, bukan satu berkas seragam untuk ketiga komponen.',
   'PDF/UA, kepatuhan WCAG, paket HTML luring tunggal, dan pertukaran konten reversibel tidak diklaim.',
-  'Replay penuh memerlukan checkout native eksternal yang dipatok pada 99 identitas input.',
+  'Replay penuh memerlukan checkout native eksternal yang dipatok pada 98 identitas input.',
 ];
 
 const integrationTarget = 'backend/course-capsule-v1/authority/integration-overrides-v1.json';
@@ -547,7 +526,7 @@ if (overrides.learner_tools) delete overrides.learner_tools.C140;
 
 overrides.course_truth.C140 = {
   state: 'published',
-  version: '2026.08.31.c140-companion-c5',
+  version: '2026.12.11.c140-companion-c5',
   corpus: 'Statistika Matematis C140 — tulang punggung Penn, donor kelengkapan Random, dan pendamping orisinal',
   note: 'Batas C5 lengkap dan terbuka: 54 dokumen HTML publik, 8.358 identitas entitas stabil, 2.423 relasi, 146 masalah terselesaikan, 62 rubrik, serta sembilan proyeksi hak yang tetap terpisah.',
   reader: nativeOrigin,
@@ -563,7 +542,7 @@ overrides.course_truth.C140 = {
     canonicalUnits: 54,
     publicUnits: 54,
     publicBoundary: '14 Penn + 1 Random + 39 pendamping',
-    updatedAt: '2026-08-31',
+    updatedAt: '2026-12-11',
   },
 };
 const mergedSemanticEvidence = [...evidence, ...sealedSecondaryEvidence]

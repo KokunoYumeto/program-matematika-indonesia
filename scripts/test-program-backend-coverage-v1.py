@@ -75,7 +75,6 @@ INPUTS = {
     'c140SourceLock': 'backend/course-capsule-v1/adapters/c140-capability-v1/input/source-lock.json',
     'c140GithubRelease': 'backend/course-capsule-v1/adapters/c140-capability-v1/input/github-release-readback.json',
     'c140GithubPages': 'backend/course-capsule-v1/adapters/c140-capability-v1/input/github-pages-readback.json',
-    'c140Zenodo': 'backend/course-capsule-v1/adapters/c140-capability-v1/input/zenodo-readback.json',
     'c140Package': 'backend/course-capsule-v1/adapters/c140-capability-v1/build/PACKET_BUILD_RECEIPT.json',
     'b40': 'backend/course-capsule-v1/adapters/b40-capability-v1/publication/GITHUB_READBACK_35b2e2bd34d0.json',
     'b80': 'backend/course-capsule-v1/adapters/b80-capability-v1/publication/GITHUB_SOURCE_AND_PAGES_READBACK_20260904.json',
@@ -539,7 +538,6 @@ for key, schema in (
     ('c140SourceLock', 'c140-source-lock/1'),
     ('c140GithubRelease', 'o006.c140.companion-c5.github-release-readback.v1'),
     ('c140GithubPages', 'o006.c140.companion-c5.github-pages-readback.v1'),
-    ('c140Zenodo', 'o006.c140.zenodo-c140-companion-c5-publication.v1'),
     ('c140Package', 'c140-capability-thin-packet-build-receipt/1'),
 ):
     assert inputs[key]['schema'] == schema
@@ -550,7 +548,6 @@ for kind, key in (
     ('native_source_lock', 'c140SourceLock'),
     ('anonymous_github_release_readback', 'c140GithubRelease'),
     ('anonymous_github_pages_readback', 'c140GithubPages'),
-    ('anonymous_zenodo_readback', 'c140Zenodo'),
     ('deterministic_package_receipt', 'c140Package'),
 ):
     path = INPUTS[key]
@@ -566,12 +563,13 @@ assert inputs['c140Manifest']['counts']['structural_relations'] == 2423
 assert inputs['c140Manifest']['counts']['component_rights'] == 9
 assert inputs['c140Validation']['result'] == 'pass'
 assert inputs['c140Validation']['checks']['negative_fixtures_rejected'] == 12
-assert inputs['c140Validation']['checks']['two_run_build_identity']['tree_sha256'] == '8983788c83539c5f1450a3a2d57ad94ccf448ba1496b96ef384f76c6c314797b'
+assert inputs['c140Validation']['checks']['two_run_build_identity']['tree_sha256'] == '54381212b36743fa621258c81547985c8f64b30f795115327848d3627cd72cb0'
 assert inputs['c140Public']['status'] == 'pass'
 assert len(inputs['c140Public']['pages']['course_document_files']) == 54
-assert inputs['c140Public']['zenodo']['access_right'] == 'open'
+assert inputs['c140Public']['repository']['access_right'] == 'open'
+assert 'zenodo' not in inputs['c140Public']
 assert inputs['c140Package']['result'] == 'PASS'
-assert inputs['c140Package']['zip_checks']['member_count'] == 45
+assert inputs['c140Package']['zip_checks']['member_count'] == 44
 assert roles['B40']['common_adapter']['contract'] == 'course-learning-capability/1'
 assert roles['B40']['learner']['relationship'] == 'directly_consumes_adapter_outputs'
 assert len(roles['B40']['learner']['tools']) == 1

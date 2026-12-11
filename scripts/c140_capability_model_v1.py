@@ -29,19 +29,19 @@ BOUNDARY_ID = "C140-C5-54"
 NATIVE_FAMILY = "penn_stat415_random_completeness_original_companion"
 REPOSITORY = "https://github.com/KokunoYumeto/penn-state-stat-415-id"
 PUBLIC_BASE = "https://kokunoyumeto.github.io/penn-state-stat-415-id/"
-CONTENT_COMMIT = "40acd8e846a4603ac5a90d311794b7e9c9db7bb9"
-PAGES_COMMIT = "903d54c0971d3c14ec8f6fa0961136b881a73b82"
-RELEASE_TAG = "v2026.08.31.c140-companion-c5"
-RELEASE_ID = 379767406
-ZENODO_RECORD_ID = 22208527
-ZENODO_CONCEPT_ID = 22077422
-ZENODO_DOI = "10.5281/zenodo.22208527"
-ZENODO_CONCEPT_DOI = "10.5281/zenodo.22077422"
+# The corrected release of 11 December 2026: CONTENT_COMMIT is the release commit (the companion and the repository's
+# own layer under CC0 1.0), PAGES_COMMIT the deployed commit, NATIVE_CHECKOUT_COMMIT the commit whose tree holds every
+# input of the source lock (the content and the two receipts read back that day).
+CONTENT_COMMIT = "18e23b6ab435f56e84a019ac1ae09ad8980368c8"
+PAGES_COMMIT = "122866967b2422dbacd7620d25243c1caa7339ad"
+NATIVE_CHECKOUT_COMMIT = "fa00badf487409a9d7b164f4c4069ed0be867b5e"
+RELEASE_TAG = "v2026.12.11.c140-companion-c5"
+RELEASE_ID = 478828807
+PAGES_COLLECTION_FILES = 260
 TRANSLATION_PROVENANCE = "OpenAI Codex gpt-5.6-sol, Ultra"
 
-GITHUB_RECEIPT = "00_control/GITHUB_RELEASE_RECEIPT_2026-08-31_C140_COMPANION_C5.json"
-PAGES_RECEIPT = "00_control/GITHUB_PAGES_RECEIPT_2026-08-31_C140_COMPANION_C5.json"
-ZENODO_RECEIPT = "00_control/ZENODO_PUBLIC_READBACK_2026-08-31_C140_COMPANION_C5.json"
+GITHUB_RECEIPT = "00_control/GITHUB_RELEASE_RECEIPT_2026-12-11_C140_COMPANION_C5.json"
+PAGES_RECEIPT = "00_control/GITHUB_PAGES_RECEIPT_2026-12-11_C140_COMPANION_C5.json"
 
 PENN_CATALOGUES = ["backend/first_unit_structures.jsonl"] + [
     f"backend/lesson{number:02d}_source_catalogue.jsonl" for number in range(1, 13)
@@ -69,7 +69,6 @@ CORE_INPUTS = [
     "components/c140-companion/build/C5_QA_RECEIPT.json",
     GITHUB_RECEIPT,
     PAGES_RECEIPT,
-    ZENODO_RECEIPT,
 ] + PENN_CATALOGUES + PENN_BINDINGS
 
 EXPECTED_COUNTS = {
@@ -234,8 +233,8 @@ def _rights_index() -> list[dict[str, Any]]:
             "id": "c140.rights.original-companion",
             "component": "c140-original-companion",
             "status": "verified",
-            "license": "CC-BY-SA-4.0",
-            "scope": "Original companion prose, exercises, solutions, simulations, and repository-original support",
+            "license": "CC0-1.0",
+            "scope": "Original companion prose, exercises, solutions, simulations, and repository-original support, produced by AI (OpenAI Codex, gpt-5.6-sol at reasoning effort ultra) and dedicated to the public domain under CC0 1.0 wherever any right exists",
             "evidence_path": "components/c140-companion/LICENSE.md",
         },
         {
@@ -272,7 +271,6 @@ def derive_projection(native_root: Path) -> dict[str, Any]:
     corrections_native = read_jsonl(native_root / "backend/through_lesson12_corrections.jsonl")
     pages_receipt = read_json(native_root / PAGES_RECEIPT)
     github_receipt = read_json(native_root / GITHUB_RECEIPT)
-    zenodo_receipt = read_json(native_root / ZENODO_RECEIPT)
 
     if len(ledger) != 14 or any(row.get("status") != "complete" for row in ledger):
         raise ValueError("C140 Penn translation ledger is not exactly 14 complete documents")
@@ -284,8 +282,8 @@ def derive_projection(native_root: Path) -> dict[str, Any]:
         raise ValueError("C140 Penn math-surface ledger count drift")
 
     page_by_path = {str(row["path"]): row for row in pages_receipt["files"]}
-    if len(page_by_path) != 259 or pages_receipt.get("status") != "pass" or not pages_receipt.get("anonymous_content_readback"):
-        raise ValueError("C140 complete Pages receipt is not the pinned anonymous 259-file pass")
+    if len(page_by_path) != PAGES_COLLECTION_FILES or pages_receipt.get("status") != "pass" or not pages_receipt.get("anonymous_content_readback"):
+        raise ValueError(f"C140 complete Pages receipt is not the pinned anonymous {PAGES_COLLECTION_FILES}-file pass")
 
     documents: list[dict[str, Any]] = []
     for row in ledger:
@@ -482,6 +480,7 @@ def derive_projection(native_root: Path) -> dict[str, Any]:
             "file_count": int(github_receipt["public"]["file_count"]),
             "total_bytes": int(github_receipt["public"]["total_bytes"]),
             "anonymous_asset_readback": bool(github_receipt["public"]["public_asset_readback_anonymous"]),
+            "access_right": "open" if github_receipt["public"]["public_asset_readback_anonymous"] is True else "restricted",
         },
         "pages": {
             "base_url": PUBLIC_BASE,
@@ -492,17 +491,6 @@ def derive_projection(native_root: Path) -> dict[str, Any]:
             "collection_bytes": int(pages_receipt["collection"]["bytes"]),
             "anonymous_readback": bool(pages_receipt["anonymous_content_readback"]),
             "course_document_files": [_page_fact(page_by_path[row["public_page"]["path"]]) for row in documents],
-        },
-        "zenodo": {
-            "record_id": ZENODO_RECORD_ID,
-            "record_url": f"https://zenodo.org/records/{ZENODO_RECORD_ID}",
-            "doi": ZENODO_DOI,
-            "concept_id": ZENODO_CONCEPT_ID,
-            "concept_doi": ZENODO_CONCEPT_DOI,
-            "access_right": "open",
-            "file_count": int(zenodo_receipt["public"]["file_count"]),
-            "total_bytes": int(zenodo_receipt["public"]["total_bytes"]),
-            "anonymous_readback": bool(zenodo_receipt["public"]["anonymous_readback"]),
         },
         "reader": {
             "primary_pdf": _safe_pick(github_pdf, ("name", "download_url", "bytes", "sha256", "http_status")),
@@ -523,6 +511,7 @@ def derive_projection(native_root: Path) -> dict[str, Any]:
         "repository": REPOSITORY,
         "public_content_commit": CONTENT_COMMIT,
         "public_pages_commit": PAGES_COMMIT,
+        "native_checkout_commit": NATIVE_CHECKOUT_COMMIT,
         "release_tag": RELEASE_TAG,
         "inputs": [_input_identity(native_root, relative) for relative in sorted(source_paths)],
     }
@@ -710,9 +699,9 @@ def projection_errors(bundle: dict[str, Any]) -> list[str]:
     if any(claims.get(key) != 0 for key in ("native_bodies_copied", "source_text_copied", "exercise_answer_or_solution_bodies_copied")):
         errors.append("C140-COPIED-NATIVE-BODY")
     public = bundle.get("public_evidence", {})
-    if public.get("status") != "pass" or public.get("zenodo", {}).get("access_right") != "open":
+    if public.get("status") != "pass" or public.get("repository", {}).get("access_right") != "open":
         errors.append("C140-PUBLIC-ACCESS")
-    if not public.get("repository", {}).get("anonymous_asset_readback") or not public.get("pages", {}).get("anonymous_readback") or not public.get("zenodo", {}).get("anonymous_readback"):
+    if not public.get("repository", {}).get("anonymous_asset_readback") or not public.get("pages", {}).get("anonymous_readback"):
         errors.append("C140-PUBLIC-READBACK")
     if len(public.get("pages", {}).get("course_document_files", [])) != 54:
         errors.append("C140-PUBLIC-ROUTES")

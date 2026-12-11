@@ -18,7 +18,6 @@ from c140_capability_model_v1 import (
     EXPECTED_COUNTS,
     GITHUB_RECEIPT,
     PAGES_RECEIPT,
-    ZENODO_RECEIPT,
     canonical_json_bytes,
     canonical_jsonl_bytes,
     derive_projection,
@@ -105,12 +104,12 @@ def _mutated(fixture_id: str, baseline: dict[str, Any]) -> dict[str, Any]:
     elif fixture_id == "copied-solution-body":
         value["educator_map"]["solved_problems"][0]["solution_body"] = "forbidden solution"
     elif fixture_id == "flattened-rights":
-        value["rights_index"] = [{"id": "all", "license": "CC-BY-SA-4.0"}]
+        value["rights_index"] = [{"id": "all", "license": "CC0-1.0"}]
     elif fixture_id == "collapsed-random-witness":
         target = next(row for row in value["rights_index"] if row["id"] == "c140.rights.random-credits-witness")
         target["license"] = "CC-BY-2.0"
     elif fixture_id == "restricted-public-access":
-        value["public_evidence"]["zenodo"]["access_right"] = "restricted"
+        value["public_evidence"]["repository"]["access_right"] = "restricted"
     elif fixture_id == "false-uniform-pdf":
         value["claim_boundary"]["single_uniform_pdf_claimed"] = True
     elif fixture_id == "false-wcag":
@@ -156,7 +155,6 @@ def _expected_projection_files() -> set[str]:
     return set(JSONL_TO_KEY) | set(JSON_TO_KEY) | {
         "input/github-release-readback.json",
         "input/github-pages-readback.json",
-        "input/zenodo-readback.json",
         "views/C140.html",
         "views/C140-pengajar.html",
         "views/capabilities.json",
@@ -178,7 +176,6 @@ def validate(native_root: Path, adapter: Path, *, write_receipt: bool = True) ->
     for adapter_name, producer_name in (
         ("input/github-release-readback.json", GITHUB_RECEIPT),
         ("input/github-pages-readback.json", PAGES_RECEIPT),
-        ("input/zenodo-readback.json", ZENODO_RECEIPT),
     ):
         if (adapter / adapter_name).read_bytes() != (native_root / producer_name).read_bytes():
             raise ValueError(f"C140 primary receipt was not preserved byte-for-byte: {producer_name}")
@@ -240,7 +237,7 @@ def validate(native_root: Path, adapter: Path, *, write_receipt: bool = True) ->
             "complete_54_document_boundary": True,
             "stable_entity_id_closure": True,
             "canonical_machine_files": True,
-            "three_primary_public_receipts_preserved_byte_for_byte": True,
+            "two_primary_public_receipts_preserved_byte_for_byte": True,
             "all_54_public_routes_have_anonymous_http_200_hash_evidence": True,
             "component_rights_preserved_without_flattening": True,
             "native_bodies_absent": True,

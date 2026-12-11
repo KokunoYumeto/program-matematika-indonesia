@@ -16,6 +16,7 @@ from c140_capability_model_v1 import (
     DEFAULT_NATIVE,
     GITHUB_RECEIPT,
     LOCALE,
+    NATIVE_CHECKOUT_COMMIT,
     NATIVE_FAMILY,
     NATIVE_ROLE_ID,
     PAGES_COMMIT,
@@ -24,10 +25,6 @@ from c140_capability_model_v1 import (
     RELEASE_TAG,
     REPOSITORY,
     TRANSLATION_PROVENANCE,
-    ZENODO_CONCEPT_ID,
-    ZENODO_DOI,
-    ZENODO_RECEIPT,
-    ZENODO_RECORD_ID,
     canonical_json_bytes,
     canonical_jsonl_bytes,
     derive_projection,
@@ -139,7 +136,7 @@ def render_educator(bundle: dict[str, Any]) -> str:
 <h1>Perencanaan dan penilaian C140</h1>
 <p class="lede">Pilih dokumen, masalah, rubrik, simulasi, asesmen, atau capstone dengan identitas native yang sama dengan peta pelajar. Tautan membuka isi lengkap pada pembaca publik; indeks pusat tidak menduplikasi isi tersebut.</p>
 <div class="grid"><div class="card"><span class="metric">{counts['companion_solved_problems']}</span>masalah terselesaikan</div><div class="card"><span class="metric">{counts['companion_rubrics']}</span>rubrik</div><div class="card"><span class="metric">{counts['companion_assessment_documents']}</span>asesmen</div><div class="card"><span class="metric">{counts['companion_capstone_documents']}</span>capstone</div><div class="card"><span class="metric">{counts['terminology_rows']}</span>rekaman istilah</div></div>
-<div class="notice"><strong>Batas klaim:</strong> ini adalah pemilih dan ledger pengajar, bukan satu manual guru berlisensi seragam. Isi masalah dan solusi tetap pada komponen CC BY-SA; materi Penn, Random, MathJax, dan dataset mempertahankan hak masing-masing.</div>
+<div class="notice"><strong>Batas klaim:</strong> ini adalah pemilih dan ledger pengajar, bukan satu manual guru berlisensi seragam. Isi masalah dan solusi tetap pada pembaca pendamping (CC0 1.0); materi Penn, Random, MathJax, dan dataset mempertahankan hak masing-masing.</div>
 <h2>Indeks tata kelola</h2><ul>{governance}</ul>
 <h2>Masalah dengan solusi lengkap</h2><ol class="index compact">{problems}</ol>
 <h2>Rubrik</h2><ol class="index compact">{rubrics}</ol>
@@ -171,7 +168,6 @@ def build(native_root: Path, adapter: Path) -> dict[str, Any]:
         "input/source-lock.json": canonical_json_bytes(bundle["source_lock"]),
         "input/github-release-readback.json": (native_root / GITHUB_RECEIPT).read_bytes(),
         "input/github-pages-readback.json": (native_root / PAGES_RECEIPT).read_bytes(),
-        "input/zenodo-readback.json": (native_root / ZENODO_RECEIPT).read_bytes(),
         "data/document-index.jsonl": canonical_jsonl_bytes(bundle["documents"]),
         "data/penn-unit-index.jsonl": canonical_jsonl_bytes(bundle["penn_units"]),
         "data/penn-segment-index.jsonl": canonical_jsonl_bytes(bundle["penn_segments"]),
@@ -203,8 +199,9 @@ def build(native_root: Path, adapter: Path) -> dict[str, Any]:
             "identities, and all component-scoped rights.\n\n"
             "The central projection contains no textbook, source segment, exercise, answer, or "
             "solution bodies. Learner and educator pages link to the exact public native HTML. "
-            "Penn State, Random, companion, MathJax, and dataset rights remain distinct; in "
-            "particular, the Random CC BY 2.0 and CC BY 1.0 witnesses are not collapsed.\n\n"
+            "Penn State (CC BY-NC 4.0), Random, companion (CC0 1.0), MathJax, and dataset rights "
+            "remain distinct; in particular, the Random CC BY 2.0 and CC BY 1.0 witnesses are not "
+            "collapsed.\n\n"
             f"Translation provenance: `{TRANSLATION_PROVENANCE}`.\n"
         ).encode("utf-8"),
     }
@@ -223,12 +220,10 @@ def build(native_root: Path, adapter: Path) -> dict[str, Any]:
         "authority": {
             "repository": REPOSITORY,
             "content_commit": CONTENT_COMMIT,
+            "native_checkout_commit": NATIVE_CHECKOUT_COMMIT,
             "pages_commit": PAGES_COMMIT,
             "release_tag": RELEASE_TAG,
             "release_id": RELEASE_ID,
-            "zenodo_record_id": ZENODO_RECORD_ID,
-            "zenodo_doi": ZENODO_DOI,
-            "zenodo_concept_id": ZENODO_CONCEPT_ID,
         },
         "projection": {
             "whole_course_component_boundary_proven": True,

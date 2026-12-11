@@ -65,7 +65,6 @@ const sources={
   c140SourceLock:'backend/course-capsule-v1/adapters/c140-capability-v1/input/source-lock.json',
   c140GithubRelease:'backend/course-capsule-v1/adapters/c140-capability-v1/input/github-release-readback.json',
   c140GithubPages:'backend/course-capsule-v1/adapters/c140-capability-v1/input/github-pages-readback.json',
-  c140Zenodo:'backend/course-capsule-v1/adapters/c140-capability-v1/input/zenodo-readback.json',
   c140Package:'backend/course-capsule-v1/adapters/c140-capability-v1/build/PACKET_BUILD_RECEIPT.json',
   b40:'backend/course-capsule-v1/adapters/b40-capability-v1/publication/GITHUB_READBACK_35b2e2bd34d0.json',
   b80:'backend/course-capsule-v1/adapters/b80-capability-v1/publication/GITHUB_SOURCE_AND_PAGES_READBACK_20260904.json',
@@ -404,23 +403,22 @@ assert.deepEqual(data.c140Manifest.projection,{
   whole_course_component_boundary_proven:true,
 });
 for(const [key,value] of Object.entries({penn_documents:14,random_documents:1,companion_documents:39,public_documents:54,penn_units:6510,penn_segments:4932,penn_math_surfaces:3156,penn_terms:192,penn_corrections:242,random_entities:325,random_relations:474,random_terms:42,random_adverse_records:19,companion_entities:1523,companion_relations:1949,companion_theory_documents:13,companion_mastery_documents:13,companion_simulation_documents:6,companion_assessment_documents:4,companion_capstone_documents:2,companion_solved_problems:146,companion_rubrics:62,stable_entity_ids:8358,structural_relations:2423,terminology_rows:234,correction_and_adverse_rows:261,component_rights:9}))assert.equal(data.c140Manifest.counts[key],value,`C140 manifest count drift: ${key}`);
-assert.equal(data.c140Manifest.outputs.length,37);assert.equal(data.c140Manifest.negative_fixture_count,12);
+assert.equal(data.c140Manifest.outputs.length,36);assert.equal(data.c140Manifest.negative_fixture_count,12);
 assert.equal(data.c140Validation.schema,'c140-capability-validation/1');assert.equal(data.c140Validation.course_id,'C140');assert.equal(data.c140Validation.boundary_id,'C140-C5-54');
 assert.equal(data.c140Validation.result,'pass');assert.deepEqual(data.c140Validation.counts,data.c140Manifest.counts);
 assert.equal(data.c140Validation.negative_fixtures.length,12);assert.equal(data.c140Validation.checks.negative_fixtures_rejected,12);
-assert.equal(data.c140Validation.checks.two_run_build_identity.file_count,38);assert.equal(data.c140Validation.checks.two_run_build_identity.tree_sha256,'8983788c83539c5f1450a3a2d57ad94ccf448ba1496b96ef384f76c6c314797b');
+assert.equal(data.c140Validation.checks.two_run_build_identity.file_count,37);assert.equal(data.c140Validation.checks.two_run_build_identity.tree_sha256,'54381212b36743fa621258c81547985c8f64b30f795115327848d3627cd72cb0');
 assert.equal(data.c140Public.schema,'c140-public-evidence/1');assert.equal(data.c140Public.status,'pass');
 assert.equal(data.c140Public.translation_provenance,'OpenAI Codex gpt-5.6-sol, Ultra');
 assert.equal(data.c140Public.repository.url,'https://github.com/KokunoYumeto/penn-state-stat-415-id');assert.equal(data.c140Public.repository.anonymous_asset_readback,true);
-assert.equal(data.c140Public.repository.release_tag,'v2026.08.31.c140-companion-c5');assert.equal(data.c140Public.repository.file_count,65);
+assert.equal(data.c140Public.repository.release_tag,'v2026.12.11.c140-companion-c5');assert.equal(data.c140Public.repository.file_count,10);
 assert.equal(data.c140Public.pages.anonymous_readback,true);assert.equal(data.c140Public.pages.course_document_files.length,54);
 assert.equal(new Set(data.c140Public.pages.course_document_files.map(row=>row.path)).size,54);assert.ok(data.c140Public.pages.course_document_files.every(row=>row.http_status===200&&row.bytes>0&&/^[a-f0-9]{64}$/.test(row.sha256)));
-assert.equal(data.c140Public.zenodo.access_right,'open');assert.equal(data.c140Public.zenodo.anonymous_readback,true);assert.equal(data.c140Public.zenodo.doi,'10.5281/zenodo.22208527');assert.equal(data.c140Public.zenodo.file_count,65);
-assert.equal(data.c140SourceLock.schema,'c140-source-lock/1');assert.equal(data.c140SourceLock.boundary_id,'C140-C5-54');assert.equal(data.c140SourceLock.input_count,99);
+assert.equal(data.c140Public.repository.access_right,'open');assert.equal(Object.hasOwn(data.c140Public,'zenodo'),false);
+assert.equal(data.c140SourceLock.schema,'c140-source-lock/1');assert.equal(data.c140SourceLock.boundary_id,'C140-C5-54');assert.equal(data.c140SourceLock.input_count,98);
 assert.equal(data.c140GithubRelease.schema,'o006.c140.companion-c5.github-release-readback.v1');assert.equal(data.c140GithubRelease.status,'pass');assert.equal(data.c140GithubRelease.public_asset_readback_anonymous,true);
 assert.equal(data.c140GithubPages.schema,'o006.c140.companion-c5.github-pages-readback.v1');assert.equal(data.c140GithubPages.status,'pass');
-assert.equal(data.c140Zenodo.schema,'o006.c140.zenodo-c140-companion-c5-publication.v1');assert.equal(data.c140Zenodo.public.anonymous_readback,true);assert.equal(data.c140Zenodo.public.file_count,65);assert.equal(data.c140Zenodo.public.doi,'10.5281/zenodo.22208527');
-assert.equal(data.c140Package.schema,'c140-capability-thin-packet-build-receipt/1');assert.equal(data.c140Package.result,'PASS');assert.equal(data.c140Package.zip_checks.member_count,45);assert.equal(data.c140Package.archive.sha256,'6c7745f1b999d72a517ec000259f1b230a922b56cf002a27f6506dea85baa296');
+assert.equal(data.c140Package.schema,'c140-capability-thin-packet-build-receipt/1');assert.equal(data.c140Package.result,'PASS');assert.equal(data.c140Package.zip_checks.member_count,44);assert.equal(data.c140Package.archive.sha256,'99295cf7010ea81dc34703fd694ca41c3a8c487cfcc3f33746e71c5d0c2d22a2');
 assert.equal(data.b40.anonymous,true);assert.equal(data.b40.credentials_used,false);
 assert.equal(data.b80.anonymous,true);assert.equal(data.b80.credentials_used,false);
 assert.equal(data.lebl.state,'pass');assert.equal(data.lebl.anonymous,true);assert.equal(data.lebl.credentials_used,false);
@@ -608,7 +606,6 @@ const rows=data.capsules.map(capsule=>{
       ['native_source_lock',sources.c140SourceLock,'c140SourceLock'],
       ['anonymous_github_release_readback',sources.c140GithubRelease,'c140GithubRelease'],
       ['anonymous_github_pages_readback',sources.c140GithubPages,'c140GithubPages'],
-      ['anonymous_zenodo_readback',sources.c140Zenodo,'c140Zenodo'],
       ['deterministic_package_receipt',sources.c140Package,'c140Package'],
     ]){
       const evidence=adapter.evidence.find(row=>row.kind===kind&&row.locator===path);
