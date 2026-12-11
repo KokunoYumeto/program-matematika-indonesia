@@ -4,7 +4,7 @@ stable_id: d100-bridge-integrative-03
 language: en
 content_origin: independent_editorial_material
 status: independently_reviewed_complete
-license: "CC BY-SA 4.0"
+license: "CC0 1.0"
 model_provenance: "OpenAI Codex gpt-5.6-sol, Ultra."
 source_author_referenced: "Holger Brenner"
 source_course_referenced: "Bündel, Garben und Kohomologie (Osnabrück 2019-2020)"
@@ -248,6 +248,6 @@ In particular, source Example 10.7 and the standard cover in Example
 worked solution here form an independent editorial layer, not a
 retranslation of a public source solution.
 Production: OpenAI Codex gpt-5.6-sol, Ultra.
-This new material is licensed under CC BY-SA 4.0; all credits and licences
+This new material is licensed under CC0 1.0; all credits and licences
 of source components remain in force. No human authorship or review is
 claimed, and no endorsement by the source author or institution is implied.

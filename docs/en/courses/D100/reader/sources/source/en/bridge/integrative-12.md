@@ -4,7 +4,7 @@ stable_id: d100-bridge-integrative-12
 language: en
 content_origin: independent_editorial_material
 status: independently_reviewed_complete
-license: "CC BY-SA 4.0"
+license: "CC0 1.0"
 model_provenance: "OpenAI Codex gpt-5.6-sol, Ultra."
 source_credit: "Theoretical foundations: Holger Brenner, Bündel, Garben und Kohomologie, Lectures 26–27; frozen-revision contributions retain the credits in the source reader."
 non_endorsement: "Independent AI-generated material; not human-authored or human-reviewed, and no endorsement by the source author or institution is implied."
@@ -260,7 +260,7 @@ if “coherent” is removed, the infinite direct-sum example defeats
 finiteness; if “field” is removed, vector space dimension notation is
 not automatically meaningful.
 
-This independent problem, bridge exposition, and solution: CC BY-SA 4.0.
+This independent problem, bridge exposition, and solution: CC0 1.0.
 Model provenance: OpenAI Codex gpt-5.6-sol, Ultra. The credits to Holger
 Brenner and revision contributors, and the licences of source components,
 remain in force. No human authorship or review is claimed, and this

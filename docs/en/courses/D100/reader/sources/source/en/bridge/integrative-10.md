@@ -4,7 +4,7 @@ stable_id: d100-bridge-integrative-10
 language: en
 content_origin: independent_editorial_material
 status: independently_reviewed_complete
-license: "CC BY-SA 4.0"
+license: "CC0 1.0"
 model_provenance: "OpenAI Codex gpt-5.6-sol, Ultra."
 source_credit: "Theoretical foundations: Holger Brenner, Bündel, Garben und Kohomologie, Lectures 26–27; frozen-revision contributions retain the credits in the source reader."
 non_endorsement: "Independent AI-generated material; not human-authored or human-reviewed, and no endorsement by the source author or institution is implied."
@@ -233,6 +233,6 @@ The revision of the cohomology formula entity used is
 [1102393](https://de.wikiversity.org/w/index.php?oldid=1102393);
 other transclusion identities remain those in the edition's frozen
 manifest. This independent problem, bridge exposition, and solution:
-CC BY-SA 4.0. Model provenance: OpenAI Codex gpt-5.6-sol, Ultra.
+CC0 1.0. Model provenance: OpenAI Codex gpt-5.6-sol, Ultra.
 The credits and licences of source components remain in force; no human
 authorship or review, or endorsement by the source author, is claimed.

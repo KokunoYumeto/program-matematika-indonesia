@@ -4,7 +4,7 @@ stable_id: d100-bridge-seam
 language: en
 content_origin: independent_editorial_material
 status: independently_reviewed_complete
-license: "CC BY-SA 4.0"
+license: "CC0 1.0"
 model_provenance: "OpenAI Codex gpt-5.6-sol, Ultra."
 source_credit: "Holger Brenner, Bündel, Garben und Kohomologie; credits and rights of source components remain in force."
 non_endorsement: "Independent editorial material; no endorsement, authorship, or human review by Holger Brenner, The Stacks Project Authors, or a source institution is implied."
@@ -230,7 +230,7 @@ they do not add counted exercises to the mastery bank.
 ## Provenance, rights, and source route {#d100-bridge-seam-asal}
 
 This explanation was produced by **OpenAI Codex gpt-5.6-sol, Ultra.**
-and is licensed under **CC BY-SA 4.0** as an original editorial layer.
+and is licensed under **CC0 1.0** as an original editorial layer.
 Definitions and results referenced from *Bündel, Garben und Kohomologie*
 remain credited to **Holger Brenner**; contributor and translation
 credits and source-component rights are unchanged. The frozen-version

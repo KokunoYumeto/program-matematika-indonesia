@@ -4,7 +4,7 @@ stable_id: d100-bridge-integrative-04
 language: en
 content_origin: independent_editorial_material
 status: independently_reviewed_complete
-license: "CC BY-SA 4.0"
+license: "CC0 1.0"
 model_provenance: "OpenAI Codex gpt-5.6-sol, Ultra."
 source_reference_author: "Holger Brenner"
 source_reference_course: "Bündel, Garben und Kohomologie (Osnabrück 2019–2020)"
@@ -231,7 +231,7 @@ especially Lemmas 9.10 and 9.12;
 especially Definition 10.1, Example 10.6, and Theorem 10.9.
 
 This independent bridge material and solution are licensed under
-**CC BY-SA 4.0**. The credits and licences of source components remain
+**CC0 1.0**. The credits and licences of source components remain
 in force. Production: **OpenAI Codex gpt-5.6-sol, Ultra.** No human
 authorship or review of these additions is claimed, and no endorsement
 by Holger Brenner, Wikiversity, or the Wikimedia Foundation is implied.

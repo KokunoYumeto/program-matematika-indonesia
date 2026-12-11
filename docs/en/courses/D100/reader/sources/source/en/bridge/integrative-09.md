@@ -4,7 +4,7 @@ stable_id: d100-bridge-integrative-09
 language: en
 content_origin: independent_editorial_material
 status: independently_reviewed_complete
-license: "CC BY-SA 4.0"
+license: "CC0 1.0"
 model_provenance: "OpenAI Codex gpt-5.6-sol, Ultra."
 source_context_author: "Holger Brenner"
 source_context: "Bündel, Garben und Kohomologie, Lecture 26 revision 793619 and Lecture 27 revision 1070036"
@@ -237,5 +237,5 @@ Theory references: Holger Brenner, *Bündel, Garben und Kohomologie*,
 [Lecture 26, revision 793619](https://de.wikiversity.org/w/index.php?oldid=793619)
 and [Lecture 27, revision 1070036](https://de.wikiversity.org/w/index.php?oldid=1070036).
 This independent editorial problem and solution are licensed under
-CC BY-SA 4.0. Production: OpenAI Codex gpt-5.6-sol, Ultra. No human
+CC0 1.0. Production: OpenAI Codex gpt-5.6-sol, Ultra. No human
 authorship or review, or endorsement by the source author, is claimed.

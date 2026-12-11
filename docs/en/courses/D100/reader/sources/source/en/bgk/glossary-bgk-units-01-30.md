@@ -83,7 +83,7 @@ hypotheses are not vocabulary variants.
 
 This connective guide is based on Holger Brenner's course and the
 terminology decisions of the Indonesian edition, adapted to English.
-AI-assisted preparation: **OpenAI Codex gpt-5.6-sol, Ultra.** This
+Prepared by AI: **OpenAI Codex gpt-5.6-sol, Ultra.** This
 connective text is licensed under **CC BY-SA 4.0**; every source component
 retains its own credits and licence. This is not an official guide from
 the source author or institutions and does not imply their endorsement.

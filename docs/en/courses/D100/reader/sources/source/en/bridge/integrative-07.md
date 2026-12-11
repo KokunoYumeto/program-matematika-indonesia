@@ -4,7 +4,7 @@ stable_id: d100-bridge-integrative-07
 language: en
 content_origin: independent_editorial_material
 status: independently_reviewed_complete
-license: "CC BY-SA 4.0"
+license: "CC0 1.0"
 model_provenance: "OpenAI Codex gpt-5.6-sol, Ultra."
 source_context_author: "Holger Brenner"
 source_context: "Bündel, Garben und Kohomologie, Lecture 14; revision 1019980"
@@ -205,6 +205,6 @@ on **stalks** cannot be replaced by a statement that all maps on
 Theory reference: Holger Brenner, *Bündel, Garben und Kohomologie*,
 [Lecture 14, revision 1019980](https://de.wikiversity.org/w/index.php?oldid=1019980).
 This bridge problem, its calculations, and its solution are independent
-editorial material licensed under CC BY-SA 4.0. Production: OpenAI Codex
+editorial material licensed under CC0 1.0. Production: OpenAI Codex
 gpt-5.6-sol, Ultra. No human authorship or review is claimed, and no
 endorsement by the source author or institution is implied.

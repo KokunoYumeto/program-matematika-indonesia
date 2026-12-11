@@ -5,7 +5,7 @@ stable_id: d100-bridge-frontmatter
 language: en
 content_origin: independent_editorial_material
 status: independently_reviewed_complete
-license: "CC BY-SA 4.0"
+license: "CC0 1.0"
 model_provenance: "OpenAI Codex gpt-5.6-sol, Ultra."
 source_author: "Holger Brenner"
 source_course: "Bündel, Garben und Kohomologie (Osnabrück 2019-2020)"
@@ -131,15 +131,16 @@ to the source problem or theorem it uses, together with the relevant
 revision identity or frozen witness. Source notes correcting formulas
 must still be read alongside the statements.
 
-This original editorial material is licensed under **CC BY-SA 4.0**.
-The problem statements used, course translations, source editorial
-contributions, and media components in the BGK reader retain their
-respective credits and rights as recorded there; the companion's licence
-does not remove or replace source-component rights. The stated identities
-and revision links allow readers to trace the sources without treating
-editorial answers as the source author's public answers.
+The mastery sections give Brenner's problem statements in translation;
+with the solutions written for them, they adapt his course and are
+licensed under **CC BY-SA 4.0**. The rest of this companion is our own
+text, licensed under **CC0 1.0**. Course translations, source editorial
+contributions, and media components in the BGK reader keep the credits
+and rights recorded there. The stated identities and revision links
+allow readers to trace the sources without treating editorial answers
+as the source author's public answers.
 
-The provenance of production and AI-assisted review of this editorial
+The provenance of production and AI review of this editorial
 layer is **OpenAI Codex gpt-5.6-sol, Ultra.** No claim is made that
 Holger Brenner, The Stacks Project Authors, Wikiversity, the Wikimedia
 Foundation, or a source institution endorses this companion, wrote its

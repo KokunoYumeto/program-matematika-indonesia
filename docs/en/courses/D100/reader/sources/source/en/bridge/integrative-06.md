@@ -4,7 +4,7 @@ stable_id: d100-bridge-integrative-06
 language: en
 content_origin: independent_editorial_material
 status: independently_reviewed_complete
-license: "CC BY-SA 4.0"
+license: "CC0 1.0"
 model_provenance: "OpenAI Codex gpt-5.6-sol, Ultra."
 source_reference_author: "Holger Brenner"
 source_reference_course: "Bündel, Garben und Kohomologie (Osnabrück 2019–2020)"
@@ -279,7 +279,7 @@ Lemma 11.3, Definition 11.6, Lemma 11.7, and Lemma 11.19.
 All additional worked examples and solutions here have independent
 editorial status, not the status of original public course solutions.
 
-This independent material is licensed under **CC BY-SA 4.0**; the credits
+This independent material is licensed under **CC0 1.0**; the credits
 and licences of source components are preserved. Production:
 **OpenAI Codex gpt-5.6-sol, Ultra.** No human authorship or review of
 these additions is claimed, and no endorsement by Holger Brenner,

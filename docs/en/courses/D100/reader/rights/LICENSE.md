@@ -34,6 +34,19 @@ This is an independent edition. It is not an official publication of, and does
 not imply endorsement by, Holger Brenner, the University of Osnabrück,
 Wikiversity, Wikimedia Foundation, or any other upstream party.
 
+## The editorial companion *From Varieties to Schemes*
+
+The companion's own text, produced by AI (OpenAI Codex gpt-5.6-sol at
+reasoning effort ultra), is dedicated to the public domain under
+[CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/): its front
+matter, the prerequisite bridge from varieties to schemes, the twelve
+integrative problems and the capstone, in every language and format. Its
+mastery sections give Holger Brenner's exercise statements in
+translation; those sections, with the solutions written for them, adapt
+his course and are distributed under CC BY-SA 4.0, as his course is.
+Brenner keeps the credit for his exercises and lectures, and The Stacks
+Project Authors for the Stacks references.
+
 ## Third-party media
 
 No blanket repository licence overrides media-component rights. Every included
@@ -52,28 +65,8 @@ contains a complete **Kredit media** section.
 
 ## Build and QA code
 
-Repository-authored files under `scripts/` are available under the MIT License,
-unless a file itself states otherwise:
-
-> Copyright (c) 2026 Indonesian-edition contributors
->
-> Permission is hereby granted, free of charge, to any person obtaining a copy
-> of this software and associated documentation files (the "Software"), to deal
-> in the Software without restriction, including without limitation the rights
-> to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-> copies of the Software, and to permit persons to whom the Software is
-> furnished to do so, subject to the following conditions:
->
-> The above copyright notice and this permission notice shall be included in all
-> copies or substantial portions of the Software.
->
-> THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-> IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-> FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-> AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-> LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-> OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-> SOFTWARE.
-
-The licence on build code does not relicense the course text, translated text,
-source witnesses, or third-party media processed by that code.
+Repository-authored files under `scripts/` were produced by AI. Where any
+right in them exists, it is dedicated to the public domain under
+[CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/), unless a file
+itself states otherwise. This does not relicense the course text, translated
+text, source witnesses, or third-party media processed by that code.

@@ -4,7 +4,7 @@ stable_id: d100-bridge-stacks-capstone
 language: en
 content_origin: independent_editorial_material
 status: independently_reviewed_complete
-license: "CC BY-SA 4.0"
+license: "CC0 1.0"
 model_provenance: "OpenAI Codex gpt-5.6-sol, Ultra."
 source_credit: "The Stacks Project Authors, downstream reference; Holger Brenner, BGK prerequisites. Source credits and rights remain in force."
 non_endorsement: "Independent editorial material; no endorsement, authorship, or human review by the source authors or institutions is implied."
@@ -333,7 +333,7 @@ for constructing, validating, or publishing the material.
 
 The problem design, expanded proof, explanations of errors, and rubric
 are an original editorial layer by **OpenAI Codex gpt-5.6-sol, Ultra.**,
-licensed under **CC BY-SA 4.0**. Stacks examples and results remain
+licensed under **CC0 1.0**. Stacks examples and results remain
 credited to **The Stacks Project Authors**, with their source rights
 in force; this layer's licence does not relicense the Stacks website.
 The Brenner references use

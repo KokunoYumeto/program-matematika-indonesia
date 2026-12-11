@@ -1,26 +1,35 @@
 # Rights, attribution, and provenance
 
-This is a byte-preserved central mirror of *Algebraic Geometry: Curves,
-Sheaves and Schemes — Independent English Edition*. The source edition is
-preserved at:
+This is a central mirror of *Algebraic Geometry: Curves, Sheaves and Schemes —
+Independent English Edition*: the reader files of its release en-v1.0.0, with
+the program navigation added and the rights statements of the edition's
+repository. The source edition is preserved at:
 
 - <https://kokunoyumeto.github.io/algebraic-geometry-bridge-id/en/>
 - <https://github.com/KokunoYumeto/algebraic-geometry-bridge-id>
-- <https://doi.org/10.5281/zenodo.22340270>
+- Release en-v1.0.0: <https://github.com/KokunoYumeto/algebraic-geometry-bridge-id/releases/tag/en-v1.0.0>
+- Rights statements: commit `65a980103f47a68b4f8c59c2ec0bce8f9208c074`
 
-Holger Brenner is credited for the source course works. The independent English
-translation, re-typesetting, and editorial material are distributed under CC
-BY-SA 4.0 as recorded by the source edition. Third-party media retain their
-component-specific creators, sources, licences, and attribution requirements;
-the binding notices and inventories are preserved under
-[`reader/rights/`](reader/rights/).
+Holger Brenner is credited for the source course works. The English
+translation, re-typesetting and editorial front matter of his courses are
+distributed under CC BY-SA 4.0, as recorded by the source edition. In the
+editorial companion *From Varieties to Schemes*, the mastery sections give
+Brenner's exercise statements in translation; with the solutions written for
+them, they adapt his course and are distributed under CC BY-SA 4.0. The rest of
+the companion (its front matter, the prerequisite bridge from varieties to
+schemes, the twelve integrative problems and the capstone) is our own text,
+produced by AI and dedicated to the public domain under CC0 1.0. Third-party
+media retain their component-specific creators, sources, licences, and
+attribution requirements; the binding notices and inventories are preserved
+under [`reader/rights/`](reader/rights/).
 
-The frozen source notice at [`reader/rights/LICENSE.md`](reader/rights/LICENSE.md)
+The source notice at [`reader/rights/LICENSE.md`](reader/rights/LICENSE.md)
 contains the inherited phrase “Indonesian translation” in one change notice.
-That documentary wording is preserved byte-for-byte here; it does not describe
-or relicense this English edition. This central note records the actual action:
-an already completed English edition was copied without semantic rewriting into
-the program's English learner site.
+That wording is kept as the edition gives it; it does not describe or relicense
+this English edition. This central note records the actual action: an already
+completed English edition was copied into the program's English learner site
+without rewriting its mathematical content, with the rights statements of the
+edition's repository.
 
 This is an independent edition and does not imply endorsement by Holger
 Brenner, the University of Osnabrück, Wikiversity, the Wikimedia Foundation, or

@@ -4,7 +4,7 @@ stable_id: d100-bridge-integrative-02
 language: en
 content_origin: independent_editorial_material
 status: independently_reviewed_complete
-license: "CC BY-SA 4.0"
+license: "CC0 1.0"
 model_provenance: "OpenAI Codex gpt-5.6-sol, Ultra."
 source_author_referenced: "Holger Brenner"
 source_course_referenced: "Bündel, Garben und Kohomologie (Osnabrück 2019-2020)"
@@ -254,6 +254,6 @@ The example of the cover $D(t),D(1-t)$, the synthesis questions, the
 cocycle counterexample, and the solution here are independent editorial
 material, not a renamed public source solution.
 Production: OpenAI Codex gpt-5.6-sol, Ultra.
-The new material is licensed under CC BY-SA 4.0, with the credits and
+The new material is licensed under CC0 1.0, with the credits and
 licences of source components preserved. No human authorship or review
 is claimed, and no endorsement by the source author or institution is implied.

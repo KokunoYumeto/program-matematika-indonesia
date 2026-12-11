@@ -4,7 +4,7 @@ stable_id: d100-bridge-integrative-11
 language: en
 content_origin: independent_editorial_material
 status: independently_reviewed_complete
-license: "CC BY-SA 4.0"
+license: "CC0 1.0"
 model_provenance: "OpenAI Codex gpt-5.6-sol, Ultra."
 source_credit: "Theoretical foundations: Holger Brenner, Algebraische Kurven, Lecture 28, and Bündel, Garben und Kohomologie, Lectures 12 and 27; frozen-revision contributions retain the credits in the source reader."
 non_endorsement: "Independent AI-generated material; not human-authored or human-reviewed, and no endorsement by the source author or institution is implied."
@@ -234,7 +234,7 @@ that of BGK Lecture 12 is
 The BGK entities on [Proj charts](https://de.wikiversity.org/w/index.php?oldid=1102161)
 and [dehomogenisation](https://de.wikiversity.org/w/index.php?oldid=1088624)
 have their own frozen identities. This independent problem, bridge
-exposition, and solution: CC BY-SA 4.0. Model provenance:
+exposition, and solution: CC0 1.0. Model provenance:
 OpenAI Codex gpt-5.6-sol, Ultra. The credits to Holger Brenner and
 revision contributors, and the licences of source components, remain
 in force; no human authorship or review, or endorsement by the source
