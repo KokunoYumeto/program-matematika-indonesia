@@ -714,11 +714,11 @@ if (program.version === '0.62.0') {
   assert.equal(publishedIds.length, 21, 'v0.62 must expose exactly 21 completed roles.');
   assert.equal(program.completedPublicRecordDois.length, 20, 'v0.62 must expose exactly 20 distinct completed records.');
   assert.ok(publishedIds.includes('B20') && publishedIds.includes('D90'));
-  assert.match(courses.find(({ id }) => id === 'A10').zenodo, /22143518$/);
+  assert.equal(courses.find(({ id }) => id === 'A10').zenodo, '');  // record 22143518 deleted (410)
   assert.equal(courses.find(({ id }) => id === 'A30').repository, 'https://github.com/KokunoYumeto/openstax-precalculus-2e-id');
   assert.equal(courses.find(({ id }) => id === 'B20').supplements.length, 1);
   assert.equal(courses.find(({ id }) => id === 'B40').supplements.length, 2);
-  assert.match(courses.find(({ id }) => id === 'D90').zenodo, /22142120$/);
+  assert.equal(courses.find(({ id }) => id === 'D90').zenodo, '');  // record 22142120 deleted (410)
   assert.equal(program.backend.learnerStateV1.storage, 'browser-local');
   assert.equal(program.backend.learnerStateV1.derivedEligibilityPersisted, false);
 }
@@ -731,9 +731,26 @@ assert.deepEqual(program.unresolvedRoleIds, unresolvedIds);
 assert.deepEqual(program.completedPublicCourseRoleIds, publishedIds);
 assert.equal(new Set(program.completedPublicRecordDois).size, program.completedPublicRecordDois.length);
 assert.equal(program.website, 'https://kokunoyumeto.github.io/program-matematika-indonesia/');
-assert.match(program.zenodo, /^https:\/\/doi\.org\/10\.5281\/zenodo\.\d+$/);
+// 11 Dec 2026: our Zenodo records are deleted; the catalogue's DOI-archive fields are empty. The concept DOI stays as an
+// identifier that no page links.
+assert.equal(program.zenodo, '');
+for (const course of courses) {
+  assert.equal(course.zenodo ?? '', '', `${course.id}: DOI-archive field of a deleted record.`);
+  for (const supplement of course.supplements ?? []) {
+    assert.equal(supplement.zenodo ?? '', '', `${course.id}: DOI-archive field of a deleted record (supplement).`);
+  }
+}
 assert.match(program.zenodoConcept, /^https:\/\/doi\.org\/10\.5281\/zenodo\.\d+$/);
-const centralRecordId = program.zenodo.match(/zenodo\.(\d+)$/)[1];
+const centralRecordId = '22150264';  // the programme's deleted central record (program.zenodo until 11 Dec 2026)
+// 11 Dec 2026: our Zenodo records are deleted (410 Gone). A link to a file of one of them goes to the GitHub release
+// asset with the same SHA-256 (backend/authority/removed-record-successors-20261211.json); a file without such a copy
+// keeps the Zenodo URL it recorded, as data that no page draws.
+const removedRecordSuccessors = await readJson('backend/authority/removed-record-successors-20261211.json');
+const removedRecordFileUrls = new Set(removedRecordSuccessors.file_successors.flatMap((row) => row.from));
+const boundToRecordFile = (url, recordId) => {
+  if (new RegExp(`^https://zenodo\\.org/records/${recordId ?? '\\d+'}/files/`).test(url)) return !removedRecordFileUrls.has(url);
+  return removedRecordSuccessors.file_successors.some((row) => row.to === url && (!recordId || row.record === recordId));
+};
 assert.equal(program.provenance.model, 'OpenAI Codex gpt-5.6-sol, Ultra');
 assert.equal(program.backend.status, 'validated');
 assert.equal(program.repositories.github.status, 'available');
@@ -999,7 +1016,7 @@ await assertBaseOrCentralNavigationIdentity(
 );
 assert.match(d40Landing, /edisi lengkap publik/);
 assert.match(d40Landing, /679 halaman/);
-assert.match(d40Landing, /22184259/);
+assert.match(d40Landing, /releases\/download\/d40-complete-2026\.08\.31\//);  // record 22184259 deleted (410); its files are in this release
 assert.match(d40Landing, /D40_COMPLETE_ID_20260831\.zip/);
 assert.match(d40Landing, /repositori GitHub khusus edisi D40 belum diproduksi/i);
 assert.doesNotMatch(d40Landing, /kursus tetap diproduksi|bukan klaim bahwa seluruh kursus selesai/i);
@@ -1115,15 +1132,15 @@ assert.equal(v2.publicationEventCount, federationManifest.record_counts.publicat
 assert.equal(v2.qaEventCount, federationManifest.record_counts.qa_events);
 assert.equal(federationManifest.record_count, Object.values(federationManifest.record_counts).reduce((sum, value) => sum + value, 0));
 for (const field of ['package', 'packageSchema', 'recordSchema', 'validationReceipt']) {
-  assert.match(v2[field], /\/records\/\d+\/files\//, `federationV2.${field} tidak terikat ke arsip.`);
+  assert.ok(boundToRecordFile(v2[field]), `federationV2.${field} tidak terikat ke arsip.`);
 }
 if (program.backend.federationV22) {
   assert.match(String(program.backend.federationV22.status), /validated/);
   for (const field of ['package', 'validationReceipt', 'archiveReceipt']) {
     if (program.backend.federationV22[field]) {
-      assert.match(
-        program.backend.federationV22[field],
-        new RegExp(`^https://zenodo\\.org/records/${centralRecordId}/files/`),
+      assert.ok(
+        boundToRecordFile(program.backend.federationV22[field], centralRecordId),
+        `federationV22.${field} tidak terikat ke arsip.`,
       );
     }
   }
@@ -1172,7 +1189,8 @@ assert.match(html, new RegExp(escapeRegex(program.website)));
 // coupling the static reader to one historical record number.
 // 19 Nov 2026: the programme's Zenodo records answer 410 Gone, so the page must not link them any more.
 assert.ok(
-  !html.includes(program.zenodoConcept) && !html.includes(program.zenodo),
+  [program.zenodoConcept, program.zenodo].filter(Boolean).every((link) => !html.includes(link))
+    && !html.includes(`zenodo.${centralRecordId}`) && !html.includes(`records/${centralRecordId}`),
   'Halaman siswa tidak boleh menautkan arsip Zenodo program yang sudah dihapus.',
 );
 assert.match(html, new RegExp(`${courses.length} korpus terpilih`));
@@ -1235,7 +1253,8 @@ assert.match(app, /materializeLiveCourses\(authorityCourses\)/);
 assert.match(app, /deriveNextCourseIdsById\(courses\)/);
 assert.match(app, /publicationProgress\(course\)/);
 assert.match(app, /effectivePublishedCourses/);
-assert.match(app, /livePublicationSummary\.textContent/);
+// 11 Dec 2026: the count of distinct edition records counted Zenodo records; the page keeps its own summary sentence.
+assert.doesNotMatch(app, /effectiveCompletedRecordCount/);
 assert.doesNotMatch(app, /liveCoursePublications\[/);
 
 const deliveryById = new Map(learnerDelivery.courses.map((row) => [row.course_id, row]));
@@ -1800,11 +1819,11 @@ assert.doesNotMatch(livePublicationsModule, /(?:zenodo\.org\/records\/|zenodo\.)
 assert.doesNotMatch(livePublicationsModule, /(?:zenodo\.org\/records\/|zenodo\.)(?:22163372|22184443)/);
 assert.match(livePublicationsModule, /clemens-snapp-workbook-u022/);
 assert.match(b95Landing, /Statistika Berbasis Data/);
-assert.match(b95Landing, /22261912/);
+assert.match(b95Landing, /releases\/download\/r011-b039-2026\.09\.01\.2\//);  // record 22261912 deleted (410); its files are in this release
 assert.match(b95Landing, /statistika-berbasis-data-id/);
 assert.match(b95Landing, /462 halaman/);
 assert.match(b95Landing, /GitHub \(edisi lengkap\)/);
-assert.match(b95Landing, /sembilan berkas publik/);
+assert.match(b95Landing, /berkas publiknya di GitHub telah dibaca kembali secara anonim/);
 assert.match(b95Landing, /seluruh korpus yang dapat didistribusikan/i);
 assert.doesNotMatch(b95Landing, /href="[^"]+\.(?:json|jsonl|csv)(?:[?#"])/i);
 
@@ -1826,7 +1845,7 @@ assert.match(d30Landing, /Unduh PDF 447 halaman/);
 assert.match(d30Landing, /Unduh HTML luring \(3,0 MB\)/);
 assert.match(d30Landing, /PROBABILITAS_TEORI_UKURAN_PROSES_STOKASTIK_ID_READER_CHECKPOINT_38\.zip/);
 assert.doesNotMatch(d30Landing, /4 laboratorium publik|2 irisan laboratorium/);
-assert.match(d30Landing, /22182655/);
+assert.match(d30Landing, /releases\/download\/checkpoint-38-2026\.08\.31\//);  // record 22182655 deleted (410); its files are in this release
 assert.match(d30Landing, /measure-theoretic-probability-stochastic-processes-id/);
 assert.doesNotMatch(d30Landing, /href="[^"]+\.(?:json|jsonl|csv)(?:[?#"])/i);
 
