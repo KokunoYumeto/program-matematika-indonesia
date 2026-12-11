@@ -61,9 +61,7 @@ const livePublicationSummary = document.querySelector('#live-publication-summary
 let activeLevel = 'all';
 
 const effectivePublishedCourses = courses.filter(({ state }) => state === 'published');
-const effectiveCompletedRecordCount = new Set(effectivePublishedCourses.map(({ zenodo }) => zenodo).filter(Boolean)).size;
 liveCompletedRoleCount.textContent = String(effectivePublishedCourses.length);
-livePublicationSummary.textContent = `${effectivePublishedCourses.length} peran memakai ${effectiveCompletedRecordCount} rekaman edisi lengkap yang berbeda. Lapisan publikasi langsung memperbarui katalog tanpa menyamarkan keluaran terjemahan atau paket pembantu sebagai edisi kanonis; produksi yang belum selesai tetap dilabeli dengan jelas.`;
 
 let browserStorage = null;
 try {

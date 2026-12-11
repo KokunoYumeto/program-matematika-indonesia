@@ -897,7 +897,7 @@ assert.equal(c130Adapter.evidence[2].sha256, '6d9fa92226d7eee2ab29aba647d3cca0ce
 assert.equal(byId.C130.layers.learner.tools.length, 3);
 assert.equal(byId.C130.layers.learner.tools[0].href, 'backend/c130/C130.html');
 assert.equal(byId.C130.layers.learner.tools[0].primary, true);
-assert.equal(byId.C130.layers.learner.tools[0].resource.sha256, '8114562c963295577d8f845719061febed5993b5cbbe5fc4beb8ba235d7fd709');
+assert.equal(byId.C130.layers.learner.tools[0].resource.sha256, '8fcbc09d817e9a1c60e73658f2a5d6a0d1ab6ea4f24fb42d6bc53ac4a519cc57');
 const c130Planner=byId.C130.layers.learner.tools.find(t=>t.tool_id==='c130.assignment_planner');
 assert.equal(c130Planner.href,'backend/c130-teacher/C130.teacher.html');
 assert.equal(c130Planner.resource.sha256,'157e2ed93e4f262ee006a83ec732be438ffa64c521440cb790bedf2566ee09ca');

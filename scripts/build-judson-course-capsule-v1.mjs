@@ -19,8 +19,8 @@ const expected = {
   admission: { bytes: 20715, sha256: '0c73d1be90d3a0318b70293eccf7b5ec58b41f323fbb2639b5c12b4451783e74' },
   archive: { bytes: 16905857, sha256: '177eda23cf07dd7d1225a176466f8686bbcdb91c233309f81252dd897a024700' },
   manifest: { bytes: 28845, sha256: '00b80a3f7406c96b375ddb390981dbd0a1f1e3d41e0d240c93b194694521c28a' },
-  courses: { bytes: 52352, sha256: '05136e1d675bdac0d1674f3b95f7bf6e87b98d5ef5cb9f52a2ad00c375bcaebc' },
-  routeEvidence: { bytes: 47314, sha256: '3f22e70fff457fc96dc44c2cb4930ae25a0ab401fb6ad0a3387ed8d98e2d84c4' },
+  courses: { bytes: 52949, sha256: '3bcad7640ce8f6ae3a7880b5b4b392158d1de4be7d108025ea53ba7de34057f5' },
+  routeEvidence: { bytes: 47369, sha256: '61c7b4094fea6b506e1e41f58e7721faac6774422236a5053f0f86d7e79263cc' },
 };
 const hash = (bytes) => createHash('sha256').update(bytes).digest('hex');
 const identify = (bytes) => ({ bytes: bytes.length, sha256: hash(bytes) });
