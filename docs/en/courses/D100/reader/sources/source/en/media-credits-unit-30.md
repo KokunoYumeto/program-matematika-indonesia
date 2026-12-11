@@ -38,5 +38,5 @@ derivative and implies no endorsement or official affiliation. The
 contributors to the frozen revisions of the Lecture 30 and Worksheet 30
 root pages and the public solution are recorded as revision provenance,
 not as a replacement for Holger Brenner's authorship credit. Translation,
-checking, and production of the edition were assisted by
+checking, and production of the edition were done by
 **OpenAI Codex gpt-5.6-sol, Ultra.**

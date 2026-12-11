@@ -42,5 +42,5 @@ derivative and implies no endorsement or official affiliation. The
 contributor to the frozen revisions of the worksheet root page and both
 public solutions is recorded as Arbota; this is revision provenance,
 not a replacement for Holger Brenner's authorship credit. Translation,
-checking, and production of the edition were assisted by
+checking, and production of the edition were done by
 **OpenAI Codex gpt-5.6-sol, Ultra.**

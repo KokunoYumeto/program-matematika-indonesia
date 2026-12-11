@@ -26,5 +26,5 @@ Both official PDFs contain internal CC BY-SA 3.0 boilerplate, whereas the
 frozen current course and Commons records identify both as CC BY-SA 4.0
 components. The edition retains this difference as provenance. The
 translated text remains under CC BY-SA 4.0. Translation, checking, and
-production of the edition were assisted by
+production of the edition were done by
 **OpenAI Codex gpt-5.6-sol, Ultra.**

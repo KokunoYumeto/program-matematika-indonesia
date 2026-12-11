@@ -16,4 +16,4 @@ copies, and does not count them as reader media positions.
 
 The translated text remains under CC BY-SA 4.0; no blanket licence is
 claimed for the mixed collection. Translation, checking, and production of
-the edition were assisted by **OpenAI Codex gpt-5.6-sol, Ultra.**
+the edition were done by **OpenAI Codex gpt-5.6-sol, Ultra.**

@@ -83,5 +83,5 @@ derivative and implies no endorsement or official affiliation. The
 contributor to the frozen revisions of the lecture and worksheet root
 pages is recorded as Arbota; this is revision provenance, not a
 replacement for Holger Brenner's authorship credit. Translation, checking,
-and production of the edition were assisted by
+and production of the edition were done by
 **OpenAI Codex gpt-5.6-sol, Ultra.**

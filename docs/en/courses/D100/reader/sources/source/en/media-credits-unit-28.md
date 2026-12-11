@@ -62,4 +62,4 @@ pages is recorded as Arbota; this is revision provenance, not a
 replacement for Holger Brenner's authorship credit. The contributor to
 the frozen revision of the public solution to Exercise 28.10 is recorded
 as Bocardodarapti. Translation, checking, and production of the edition
-were assisted by **OpenAI Codex gpt-5.6-sol, Ultra.**
+were done by **OpenAI Codex gpt-5.6-sol, Ultra.**

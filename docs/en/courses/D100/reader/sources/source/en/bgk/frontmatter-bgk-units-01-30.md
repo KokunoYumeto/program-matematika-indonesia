@@ -19,7 +19,7 @@ publicly available solutions. For the other 470 exercises, the edition
 preserves documented negative search results; it does not invent solutions
 absent from the source.
 
-Translation, checking and edition production are assisted by
+Translation, checking and edition production are done by
 **OpenAI Codex gpt-5.6-sol, Ultra.** The work is carried out on the user's
 instructions. This model-provenance statement does not replace credits to
 the source author or human contributors. The edition is not an official

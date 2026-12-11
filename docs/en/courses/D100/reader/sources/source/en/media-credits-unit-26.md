@@ -34,7 +34,7 @@ Holger Brenner's upstream semantic text and its derivative translation
 follow the CC BY-SA 4.0 route; the image component retains CC BY-SA 3.0.
 This English edition is an independent derivative and implies no
 endorsement by, or official affiliation with, the author or Wikiversity.
-Translation, checking, and production of the edition were assisted by
+Translation, checking, and production of the edition were done by
 **OpenAI Codex gpt-5.6-sol, Ultra.**
 
 The contributor to the frozen revisions of the Lecture 26 and Worksheet

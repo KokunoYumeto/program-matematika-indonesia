@@ -12,5 +12,5 @@ both as CC BY-SA 4.0 components. The edition follows those current component
 records, retains the internal PDF statements as provenance, and does not
 treat the PDFs as current semantic copies. The translated text remains
 under CC BY-SA 4.0; no blanket licence is claimed for the mixed collection.
-Translation, checking, and production of the edition were assisted by
+Translation, checking, and production of the edition were done by
 **OpenAI Codex gpt-5.6-sol, Ultra.**

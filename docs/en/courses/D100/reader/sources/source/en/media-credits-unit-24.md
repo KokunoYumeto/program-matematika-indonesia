@@ -24,5 +24,5 @@ treated as a current semantic copy or as a reader media position.
 
 The translated text remains under CC BY-SA 4.0 through the semantic-source
 route; other components retain their respective rights. Translation,
-checking, and production of the edition were assisted by
+checking, and production of the edition were done by
 **OpenAI Codex gpt-5.6-sol, Ultra.**

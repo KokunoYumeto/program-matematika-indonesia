@@ -23,7 +23,7 @@ official lectures and worksheets of the earlier complete course,
 of the 2025–2026 edition, and the two courses are not treated as one source
 edition.
 
-Translation, checking and edition production are assisted by
+Translation, checking and edition production are done by
 **OpenAI Codex gpt-5.6-sol, Ultra.** The work is carried out on the user's
 instructions. This is not an official publication of the University of
 Osnabrück, Holger Brenner, Wikiversity, OpenAI or the Wikimedia Foundation,

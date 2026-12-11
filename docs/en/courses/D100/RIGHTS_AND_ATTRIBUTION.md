@@ -8,7 +8,8 @@ repository. The source edition is preserved at:
 - <https://kokunoyumeto.github.io/algebraic-geometry-bridge-id/en/>
 - <https://github.com/KokunoYumeto/algebraic-geometry-bridge-id>
 - Release en-v1.0.0: <https://github.com/KokunoYumeto/algebraic-geometry-bridge-id/releases/tag/en-v1.0.0>
-- Rights statements: commit `65a980103f47a68b4f8c59c2ec0bce8f9208c074`
+- Rights statements and credits: commit `671fb9967621728247c52bf7deab4e2b666189eb`
+- Release en-v1.0.1, the same reader files with these statements: <https://github.com/KokunoYumeto/algebraic-geometry-bridge-id/releases/tag/en-v1.0.1>
 
 Holger Brenner is credited for the source course works. The English
 translation, re-typesetting and editorial front matter of his courses are
