@@ -30,7 +30,7 @@ SOURCE_CACHE_ROOT = (
     / "curriculum_logbook"
     / "public-source-cache"
     / "D120"
-    / "o017-2026.08.24"
+    / "o017-v2026.12.11"
 )
 DEFAULT_SOURCE = SOURCE_CACHE_ROOT / "reader"
 DEFAULT_ARCHIVE = SOURCE_CACHE_ROOT / "o017-d120-id-2026.08.24-reader-html.zip"
@@ -52,15 +52,15 @@ DEFAULT_RECEIPT = (
     / "D120_READER_MIRROR_RECEIPT_V1.json"
 )
 
-EXPECTED_ARCHIVE_BYTES = 787_617
-EXPECTED_ARCHIVE_SHA256 = "c47fb636c821d574cc987a39d512f608bc4796fe2c737d8d7d02b5d0540df7e9"
-EXPECTED_RELEASE_MANIFEST_BYTES = 10_561
-EXPECTED_RELEASE_MANIFEST_SHA256 = "89922b33b21fe423bd4323a414c1d970d594efd340656220b2be62279d2d6857"
+EXPECTED_ARCHIVE_BYTES = 790_068
+EXPECTED_ARCHIVE_SHA256 = "ef7add12189be4be8a28cc2f6b9fceeba4e0efbd3306debbf15782394ca59aa9"
+EXPECTED_RELEASE_MANIFEST_BYTES = 10_560
+EXPECTED_RELEASE_MANIFEST_SHA256 = "907de9b2e52163e7c72aa877ecde9d4f73410a3c5dc51185379c5d4a511d61ee"
 EXPECTED_READER_FILES = 60
-EXPECTED_READER_BYTES = 2_844_307
+EXPECTED_READER_BYTES = 2_844_755
 EXPECTED_HTML_FILES = 11
-EXPECTED_ENTRYPOINT_BYTES = 36_311
-EXPECTED_ENTRYPOINT_SHA256 = "91875291e302741f442fa98ebecc9539ac3de43b4dbfdb07ea34bb559f978a42"
+EXPECTED_ENTRYPOINT_BYTES = 36_161
+EXPECTED_ENTRYPOINT_SHA256 = "8738b254b0e5e495272527e85f75749d87e47b061e19674dae1dd5fca9badc61"
 CENTRAL_PROGRAM_HREF = "../../../../id/#course-D120"
 PROGRAM_NAVIGATION_MARKER = 'data-program-navigation="v1"'
 SKIP_LINK = '<a class="o017-skip-link" href="#quarto-document-content">Langsung ke isi utama</a>'
@@ -155,18 +155,22 @@ def navigation_fragments(relative: str) -> tuple[str, str]:
     return navigation, program_return
 
 
-# The release's Zenodo record and concept DOI were removed (410 Gone, November 2026). The frozen body
-# keeps its bytes; the hosted projection points those links at the same release on GitHub. Other
-# authors' Zenodo DOIs in the body are left as they are.
+# The release's Zenodo record and concept DOI were removed (410 Gone, November 2026), and on 11 December
+# 2026 the release v2026.08.24 was superseded by v2026.12.11: the same files with the licence statements
+# of the course's own material corrected (CC0 1.0). The frozen body keeps its bytes; the hosted projection
+# points the links to either at the corrected release on GitHub. Other authors' Zenodo DOIs in the body
+# are left as they are.
 D120_GITHUB_RELEASE = "https://github.com/KokunoYumeto/kerja-matematika-yang-dapat-ditelusuri-id/releases"
 DEAD_ARCHIVE_REHOME = (
     (
         "https://zenodo.org/records/22073823/files/kerja-matematika-yang-dapat-ditelusuri-id-2026.08.24.pdf?download=1",
-        D120_GITHUB_RELEASE + "/download/v2026.08.24/kerja-matematika-yang-dapat-ditelusuri-id-2026.08.24.pdf",
+        D120_GITHUB_RELEASE + "/download/v2026.12.11/kerja-matematika-yang-dapat-ditelusuri-id-2026.08.24.pdf",
     ),
-    ("https://doi.org/10.5281/zenodo.22073823", D120_GITHUB_RELEASE + "/tag/v2026.08.24"),
-    ("https://zenodo.org/records/22073823", D120_GITHUB_RELEASE + "/tag/v2026.08.24"),
+    ("https://doi.org/10.5281/zenodo.22073823", D120_GITHUB_RELEASE + "/tag/v2026.12.11"),
+    ("https://zenodo.org/records/22073823", D120_GITHUB_RELEASE + "/tag/v2026.12.11"),
     ("https://doi.org/10.5281/zenodo.22051866", D120_GITHUB_RELEASE),
+    (D120_GITHUB_RELEASE + "/download/v2026.08.24/", D120_GITHUB_RELEASE + "/download/v2026.12.11/"),
+    (D120_GITHUB_RELEASE + "/tag/v2026.08.24", D120_GITHUB_RELEASE + "/tag/v2026.12.11"),
 )
 
 
@@ -510,8 +514,8 @@ def validate_receipt(
         raise ValueError("D120 mirror receipt manifest facts changed")
     expected_source = {
         "repository": "https://github.com/KokunoYumeto/kerja-matematika-yang-dapat-ditelusuri-id",
-        "zenodo": "https://zenodo.org/records/22073823",
-        "archive_url": "https://zenodo.org/records/22073823/files/o017-d120-id-2026.08.24-reader-html.zip?download=1",
+        "release_url": D120_GITHUB_RELEASE + "/tag/v2026.12.11",
+        "archive_url": D120_GITHUB_RELEASE + "/download/v2026.12.11/o017-d120-id-2026.08.24-reader-html.zip",
         "archive_bytes": archive.stat().st_size,
         "archive_sha256": sha256_file(archive),
         "file_count": len(inventory(source)),

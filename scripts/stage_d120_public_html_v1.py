@@ -40,13 +40,16 @@ from central_surface_navigation_overlay_v1 import (
 
 COURSE_ROOT = REPO_ROOT / "docs" / "id-ID" / "courses" / "D120"
 SOURCE_REPOSITORY = "https://github.com/KokunoYumeto/kerja-matematika-yang-dapat-ditelusuri-id"
-SOURCE_ZENODO = "https://zenodo.org/records/22073823"
+# The corrected release v2026.12.11 (11 December 2026): the files of v2026.08.24 with the licence statements
+# of the course's own material corrected (CC0 1.0); the Zenodo record of v2026.08.24 was removed in November.
+SOURCE_RELEASE = "v2026.12.11"
+SOURCE_RELEASE_URL = SOURCE_REPOSITORY + "/releases/tag/" + SOURCE_RELEASE
 SOURCE_ARCHIVE_URL = (
-    "https://zenodo.org/records/22073823/files/"
-    "o017-d120-id-2026.08.24-reader-html.zip?download=1"
+    SOURCE_REPOSITORY + "/releases/download/" + SOURCE_RELEASE + "/"
+    "o017-d120-id-2026.08.24-reader-html.zip"
 )
-SOURCE_COMMIT = "cea42b799b038fcac6f9762386d2e8eecd5b1372"
-SOURCE_TREE = "01af08fa5170a128c19962b72c7bf6a96428a65e"
+SOURCE_COMMIT = "36257a847b1f2add97a6bf4bb2692bc1cf0fd991"
+SOURCE_TREE = "2dfa82b1a241d54a9b9634247e3f9da51c0af1be"
 
 
 def json_bytes(value: object) -> bytes:
@@ -110,9 +113,9 @@ def build_manifest(source: Path, destination: Path, archive: Path) -> dict[str, 
         "locale": "id-ID",
         "status": "complete-central-reader-with-navigation-overlay",
         "source_authority": {
-            "release": "2026.08.24",
+            "release": SOURCE_RELEASE.lstrip("v"),
+            "release_url": SOURCE_RELEASE_URL,
             "repository_url": SOURCE_REPOSITORY,
-            "zenodo_record_url": SOURCE_ZENODO,
             "source_commit": SOURCE_COMMIT,
             "source_tree": SOURCE_TREE,
             "archive": {
@@ -153,9 +156,9 @@ def build_manifest(source: Path, destination: Path, archive: Path) -> dict[str, 
         },
         "rights": {
             "boundary": "component-specific",
-            "reader_and_delivery_expression": "CC-BY-SA-4.0",
+            "reader_and_delivery_expression": "CC0-1.0",
             "bounded_method_donors": "CC-BY-4.0 with attribution and change notices",
-            "original_scripts_config_and_schema": "MIT",
+            "original_scripts_config_and_schema": "CC0-1.0",
             "factual_manifest_data": "CC0-1.0",
             "bundled_components": "preserved in reader/LICENSES.md and reader/THIRD_PARTY_NOTICES.md",
             "umbrella_relicensing_claimed": False,
@@ -188,7 +191,7 @@ def build_receipt(
         "operation": "idempotent_stage_or_verify_with_navigation_overlay",
         "source": {
             "repository": SOURCE_REPOSITORY,
-            "zenodo": SOURCE_ZENODO,
+            "release_url": SOURCE_RELEASE_URL,
             "archive_url": SOURCE_ARCHIVE_URL,
             "archive_bytes": archive.stat().st_size,
             "archive_sha256": sha256_file(archive),

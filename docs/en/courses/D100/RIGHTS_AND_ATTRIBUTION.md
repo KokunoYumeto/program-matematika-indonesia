@@ -7,7 +7,7 @@ repository. The source edition is preserved at:
 
 - <https://kokunoyumeto.github.io/algebraic-geometry-bridge-id/en/>
 - <https://github.com/KokunoYumeto/algebraic-geometry-bridge-id>
-- Release en-v1.0.0: <https://github.com/KokunoYumeto/algebraic-geometry-bridge-id/releases/tag/en-v1.0.0>
+- Release en-v1.0.0: <https://github.com/KokunoYumeto/algebraic-geometry-bridge-id/releases/tag/en-v1.0.1>
 - Rights statements and credits: commit `671fb9967621728247c52bf7deab4e2b666189eb`
 - Release en-v1.0.1, the same reader files with these statements: <https://github.com/KokunoYumeto/algebraic-geometry-bridge-id/releases/tag/en-v1.0.1>
 

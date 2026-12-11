@@ -34,7 +34,7 @@ manifest; this notice does not substitute a different upstream version.
 
 The fixed-layout PDF contains embedded subsets of these font programs; they
 remain under their component licenses and are not covered by the reader's
-CC BY-SA grant.
+CC0 dedication.
 
 | Component | Version | PDF use | License / notice | Official source |
 |---|---:|---|---|---|

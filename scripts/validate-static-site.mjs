@@ -1025,8 +1025,8 @@ assert.equal(effectiveCoursesById.get('D60').supplements.length, 1);
 assert.equal(effectiveCoursesById.get('D60').supplements[0].id, 'd60-editable-source-backend-complete');
 assert.equal(effectiveCoursesById.get('D60').supplements[0].resourceType, 'reference');
 assert.match(effectiveCoursesById.get('D60').supplements[0].scope, /bukan pembaca utama/i);
-assert.equal(effectiveCoursesById.get('D60').supplements[0].bytes, 8406450);
-assert.equal(effectiveCoursesById.get('D60').supplements[0].sha256, 'f7670f6e6ad9a95ff808a1ddf4c2fdd8b41c6bce1916d33ac6fe5063be184b1b');
+assert.equal(effectiveCoursesById.get('D60').supplements[0].bytes, 8407407);
+assert.equal(effectiveCoursesById.get('D60').supplements[0].sha256, '8414b8750a3b73b6366675a7907ba289f180bca6815798f2ecbc16c6c208b441');
 assert.match(effectiveCoursesById.get('D60').supplements[0].url, /\/releases\/download\/[^/]+\/TOPOLOGI_ALJABAR_ID_.*_CAPSTONE_EDITABLE_SOURCE_BACKEND\.zip$/);
 assert.doesNotMatch(effectiveCoursesById.get('D60').reader, /\.(?:json|jsonl|csv|zip)(?:[?#]|$)/i, 'Rute utama D60 harus tetap pembaca HTML.');
 assert.equal(effectiveCoursesById.get('D70').state, 'published');
@@ -1067,9 +1067,9 @@ assert.equal(effectiveCoursesById.get('D100').supplements.length, 2);
 assert.equal(effectiveCoursesById.get('D100').supplements[0].id, 'bgk-units-01-30-corr1');
 assert.equal(effectiveCoursesById.get('D100').supplements[1].id, 'original-bridge-corr1');
 assert.equal(effectiveCoursesById.get('D100').supplements[0].pages, 380);
-assert.equal(effectiveCoursesById.get('D100').supplements[0].sha256, '34fb81e572f60e20e4dadff9f5040da7abf9882bbf5cf64a425a03297428a436');
+assert.equal(effectiveCoursesById.get('D100').supplements[0].sha256, 'cc696a7f41fc4f7fb89a9e7b9ad261b08bfa91285b1fa29205e51888d806a945');
 assert.equal(effectiveCoursesById.get('D100').supplements[1].pages, 90);
-assert.equal(effectiveCoursesById.get('D100').supplements[1].sha256, 'ed54f440409b2aa7beb5a1ff24be0e54de7845576f3f4d06e88fd58c9feb2131');
+assert.equal(effectiveCoursesById.get('D100').supplements[1].sha256, 'ff24af0ebd8b0775b50d004b84d555a1be90ee89dcb3e33fd520b106ba51000f');
 
 const expectedNextCourseIdsById = Object.fromEntries(
   courses.map(({ id }) => [
@@ -1304,8 +1304,8 @@ assert.deepEqual(
   [...learnerDelivery.courses.filter(({ portable_html }) => portable_html.status === 'verified').map(({ course_id }) => course_id)].sort(),
   ['C100', 'D10', 'D30', 'D40', 'D120', 'D80'].sort(),
 );
-assert.equal(deliveryById.get('C100').portable_html.sha256, 'ee26d6e1228b7b66ca7ea156081c673dd1c8ab8b3488d87f7ee35cc354c091ae');
-assert.equal(deliveryById.get('C100').epub.sha256, '5eb6773cc036015e8eb9e6f1791c6ec2f2b83812f43c8340c66aaafd91b12d99');
+assert.equal(deliveryById.get('C100').portable_html.sha256, 'c0d86973a4c9550b8da800014213e657982195294823910866b154ea5e74d362');
+assert.equal(deliveryById.get('C100').epub.sha256, '4330375c19572ad93bc282a9f3be327a7ea7f446a6034e3355b601c4813a9ac0');
 assert.equal(deliveryById.get('C100').online_html.status, 'available_unverified');
 assert.equal(deliveryById.get('C100').online_html.url, 'https://kokunoyumeto.github.io/program-matematika-indonesia/id-ID/courses/C100/reader/');
 assert.equal(deliveryById.get('C100').online_html.bytes, 3_994_925);
@@ -1372,13 +1372,13 @@ assert.equal(deliveryById.get('D80').portable_html.sha256, '064dc97e9ae58217622a
 const d120Delivery = deliveryById.get('D120');
 assert.equal(d120Delivery.online_html.status, 'available_unverified');
 assert.equal(d120Delivery.online_html.url, 'https://kokunoyumeto.github.io/program-matematika-indonesia/id-ID/courses/D120/reader/');
-assert.equal(d120Delivery.online_html.bytes, 36_596);
-assert.equal(d120Delivery.online_html.sha256, 'f2481c51f99b7760d155849447693639184c316f316da7d05d2acf9167ef7d3d');
+assert.equal(d120Delivery.online_html.bytes, 36_446);
+assert.equal(d120Delivery.online_html.sha256, 'b155007b0be1b39417cfcbe95282bf8155f984d8bc493f972f2fefdd74979a61');
 assert.equal(d120Delivery.online_html.entry_point, 'index.html');
 assert.equal(d120Delivery.online_html.inventory_count, 60);
 assert.equal(d120Delivery.online_html.scope, 'whole_course');
 assert.equal(d120Delivery.online_html.dependency_free, true);
-assert.equal(d120Delivery.portable_html.sha256, 'c47fb636c821d574cc987a39d512f608bc4796fe2c737d8d7d02b5d0540df7e9');
+assert.equal(d120Delivery.portable_html.sha256, 'ef7add12189be4be8a28cc2f6b9fceeba4e0efbd3306debbf15782394ca59aa9');
 assert.equal(effectiveCoursesById.get('D120').reader, d120Delivery.online_html.url);
 assert.ok(effectiveCoursesById.get('D120').supplements.some(({ id, url }) => id === 'd120-owner-html-reader' && url === 'https://kokunoyumeto.github.io/kerja-matematika-yang-dapat-ditelusuri-id/'));
 
@@ -1677,8 +1677,8 @@ assert.equal(d120MirrorManifest.schema, 'd120-reader-mirror-manifest-v1');
 assert.equal(d120MirrorManifest.course_id, 'D120');
 assert.equal(d120MirrorManifest.reader.file_count, 60);
 assert.equal(d120MirrorManifest.reader.files.length, 60);
-assert.equal(d120MirrorManifest.reader.bytes, 2_849_881);
-assert.equal(d120MirrorManifest.reader.aggregate_sha256, 'e7fcc1122183db78cde02eb2a542bd75aa964f5589eecf6826a54c0a2ba639ac');
+assert.equal(d120MirrorManifest.reader.bytes, 2_873_775);
+assert.equal(d120MirrorManifest.reader.aggregate_sha256, '10731413bdea4693a9db64b5268dbf1c437cc9525476c20750baa6aea0eeb864');
 let d120MirrorBytes = 0;
 const d120MirrorAggregate = createHash('sha256');
 for (const row of d120MirrorManifest.reader.files) {
@@ -1708,8 +1708,8 @@ assert.equal(d120MirrorReceipt.destination.aggregate_sha256, d120MirrorManifest.
 const d120ManifestBytes = await readFile(resolve(root, 'docs/id-ID/courses/D120/D120_READER_MIRROR_MANIFEST_V1.json'));
 assert.equal(d120MirrorReceipt.manifest.bytes, d120ManifestBytes.length);
 assert.equal(d120MirrorReceipt.manifest.sha256, sha256(d120ManifestBytes));
-assert.equal(d120MirrorReceipt.source.archive_bytes, 787_617);
-assert.equal(d120MirrorReceipt.source.archive_sha256, 'c47fb636c821d574cc987a39d512f608bc4796fe2c737d8d7d02b5d0540df7e9');
+assert.equal(d120MirrorReceipt.source.archive_bytes, 790_068);
+assert.equal(d120MirrorReceipt.source.archive_sha256, 'ef7add12189be4be8a28cc2f6b9fceeba4e0efbd3306debbf15782394ca59aa9');
 assert.equal(d120MirrorReceipt.validation.links.external_runtime_dependencies, 0);
 assert.equal(d120MirrorReceipt.invariants.local_render_dependencies_complete, true);
 assert.equal(d120MirrorReceipt.invariants.semantic_body_rewritten, false);

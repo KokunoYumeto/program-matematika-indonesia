@@ -709,9 +709,9 @@ assert.ok(!englishResources.D100.some(r=>/zenodo\.org|10\.5281\/zenodo/.test(r.h
 assert.deepEqual(englishResources.D100.filter(r=>r.pages).map(r=>r.pages),[504,381,89]);
 assert.equal(englishResources.D100.filter(r=>r.pages).reduce((n,r)=>n+r.pages,0),974);
 assert.deepEqual(englishResources.D100.filter(r=>r.pages).map(r=>[r.bytes,r.sha256]),[
-  [16029193,'547a0e8f5185cd133edac64cac42ecb7590947ff74d45efe0eb66db7c0a62b46'],
-  [2953314,'dffad20f1945c6f0183414cd88fa29e34e230dac14b7fae429ad09c96be4c0f1'],
-  [808762,'9272957782c4c8cf7c1b2a12c7edbf445db64270e0a62a37688b9301d925b6a2'],
+  [15895359,'49214720bf5f16209049f1a701de845970625cf480c1865a1f9fb0801226eb16'],
+  [2876990,'9d0b8864dbe1aa6869bd66db57d521b3ea23b6923da9b4d566f832a1bc9d394d'],
+  [861133,'93c8cb683295c438b30f67f1de159605990d796035149817f0506943dd90467a'],
 ]);
 for (const locale of supportedLocales) {
   const a20Tools=resourceBindings(interfaceCourses.find(c=>c.id==='A20'),locale).filter(r=>r.capabilityToolId);

@@ -435,8 +435,9 @@ assert.equal(d120Manifest.course_id, 'D120');
 assert.equal(d120Manifest.reader.file_count, 60);
 assert.equal(d120Manifest.reader.files.length, 60);
 // 19 Nov 2026: D120 unit 01 restaged (dead archive record rehomed to GitHub, Turing Way links restored).
-assert.equal(d120Manifest.reader.bytes, 2_849_881);
-assert.equal(d120Manifest.reader.aggregate_sha256, 'e7fcc1122183db78cde02eb2a542bd75aa964f5589eecf6826a54c0a2ba639ac');
+// 11 Dec 2026: D120 restaged from the corrected release v2026.12.11 (CC0 1.0 for the course's own material).
+assert.equal(d120Manifest.reader.bytes, 2_873_775);
+assert.equal(d120Manifest.reader.aggregate_sha256, '10731413bdea4693a9db64b5268dbf1c437cc9525476c20750baa6aea0eeb864');
 let d120Bytes = 0;
 const d120Aggregate = createHash('sha256');
 for (const row of d120Manifest.reader.files) {

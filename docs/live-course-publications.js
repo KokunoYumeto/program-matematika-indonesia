@@ -476,7 +476,7 @@ export const liveCoursePublications = Object.freeze({
   C90: publication({
     state: 'published',
     reader: 'https://kokunoyumeto.github.io/topology-an-inquiry-based-approach-id/reader/complete/',
-    edition: 'https://github.com/KokunoYumeto/topology-an-inquiry-based-approach-id/releases/download/complete-edition-2026.09.01/topologi-pendekatan-berbasis-inkuiri-edisi-lengkap-id.pdf',
+    edition: 'https://github.com/KokunoYumeto/topology-an-inquiry-based-approach-id/releases/download/complete-edition-2026.12.11/topologi-pendekatan-berbasis-inkuiri-edisi-lengkap-id.pdf',
     zenodo: '',
     repository: 'https://github.com/KokunoYumeto/topology-an-inquiry-based-approach-id',
     version: '2026.08.29-complete',
@@ -497,11 +497,11 @@ export const liveCoursePublications = Object.freeze({
     state: 'published',
     learner: 'https://kokunoyumeto.github.io/program-matematika-indonesia/id-ID/courses/C100/',
     reader: 'https://kokunoyumeto.github.io/program-matematika-indonesia/id-ID/courses/C100/reader/',
-    edition: 'https://github.com/KokunoYumeto/bidang-euklides-dan-kerabatnya-id/releases/download/2026.08.25-complete-course-a11y-ch20-portable/BIDANG_EUKLIDES_DAN_KERABATNYA_ID_SPINE_COMPLETE.pdf',
+    edition: 'https://github.com/KokunoYumeto/bidang-euklides-dan-kerabatnya-id/releases/download/2026.12.11-complete-course/BIDANG_EUKLIDES_DAN_KERABATNYA_ID_SPINE_COMPLETE.pdf',
     zenodo: '',
     repository: 'https://github.com/KokunoYumeto/bidang-euklides-dan-kerabatnya-id',
-    release: 'https://github.com/KokunoYumeto/bidang-euklides-dan-kerabatnya-id/releases/tag/2026.08.25-complete-course-a11y-ch20-portable',
-    version: '2026.08.25-complete-course-a11y-ch20-portable',
+    release: 'https://github.com/KokunoYumeto/bidang-euklides-dan-kerabatnya-id/releases/tag/2026.12.11-complete-course',
+    version: '2026.12.11-complete-course',
     note: 'Kursus utama lengkap tetap terbuka melalui rute belajar pusat, repositori edisi khusus, Zenodo, dan rilis GitHub dengan 17 aset yang dibaca kembali secara anonim. Buku kerja Clemens/Snapp selesai 22/22 unit dan diterbitkan sebagai rilis GitHub terpisah enam aset karena lisensinya berbeda.',
     supplements: [
       {
@@ -512,9 +512,9 @@ export const liveCoursePublications = Object.freeze({
         scope: 'Seluruh 22 unit, pembaca 276 halaman; lini lisensi terpisah dari kursus utama.',
         license: 'CC BY-NC-SA 4.0',
         pages: 276,
-        url: 'https://github.com/KokunoYumeto/bidang-euklides-dan-kerabatnya-id/releases/download/2026.08.29-unit001-022/buku-kerja-geometri-dua-dimensi-id-unit001-022.pdf',
+        url: 'https://github.com/KokunoYumeto/bidang-euklides-dan-kerabatnya-id/releases/download/2026.12.11-unit001-022/buku-kerja-geometri-dua-dimensi-id-unit001-022.pdf',
         zenodo: '',
-        release: 'https://github.com/KokunoYumeto/bidang-euklides-dan-kerabatnya-id/releases/tag/2026.08.29-unit001-022',
+        release: 'https://github.com/KokunoYumeto/bidang-euklides-dan-kerabatnya-id/releases/tag/2026.12.11-unit001-022',
         conceptDoi: '',
         bytes: 1143531,
         sha256: '436239ee2918f2ea43538c665aa9241ea207474e9c9ffcfc599121115ed1a90b',
@@ -716,13 +716,13 @@ export const liveCoursePublications = Object.freeze({
   D60: publication({
     state: 'published',
     reader: 'https://kokunoyumeto.github.io/algebraic-topology-id/roberts-001-030-fomberg-001-007-ca01-hints-r01-r06-ca02-ca03-lab01-lab02-lab03-lab04-capstone/',
-    edition: 'https://github.com/KokunoYumeto/algebraic-topology-id/releases/download/roberts-001-030-fomberg-001-007-capstone/00_TOPOLOGI_ALJABAR_ID_ROBERTS_001_030_FOMBERG_001_007_CA01_HINTS_R01_R06_CA02_CA03_LAB01_LAB02_LAB03_LAB04_CAPSTONE_READER.pdf',
+    edition: 'https://github.com/KokunoYumeto/algebraic-topology-id/releases/download/2026.12.11-roberts-001-030-fomberg-001-007-capstone/00_TOPOLOGI_ALJABAR_ID_ROBERTS_001_030_FOMBERG_001_007_CA01_HINTS_R01_R06_CA02_CA03_LAB01_LAB02_LAB03_LAB04_CAPSTONE_READER.pdf',
     zenodo: '',
     repository: 'https://github.com/KokunoYumeto/algebraic-topology-id',
     version: '0.31.7',
     note: 'Edisi komposit lengkap memuat Roberts 30/30, Fomberg §§1.1–1.13, 84/84 butir penguasaan biasa, 24/24 asesmen kumulatif, 108/108 butir penguasaan bersolusi, laboratorium komputasi 4/4, empat graf perbaikan bukti, dan capstone D60. Pembaca PDF berjumlah 564 halaman; sembilan berkas Zenodo telah dibaca balik dua kali secara anonim dan cocok byte demi byte. Adapter v2.3.1 memvalidasi 27.642 rekaman kanonik, 2.204 unit, 6.279 pemetaan reversibel, 19 tabel JSONL/CSV, dan mempertahankan 8.338 rekaman native tanpa menyalin prosa.',
     supplements: [
-      {"id":"d60-editable-source-backend-complete","title":"Sumber dan backend D60 — arsip reproduksibilitas sekunder","resourceType":"reference","state":"complete","scope":"Sumber sunting dan backend native edisi komposit lengkap; bukan pembaca utama. Mulai belajar melalui HTML di atas.","license":"Hak komponen dipertahankan; lihat manifest hak dalam arsip","url":"https://github.com/KokunoYumeto/algebraic-topology-id/releases/download/roberts-001-030-fomberg-001-007-capstone/TOPOLOGI_ALJABAR_ID_ROBERTS_001_030_FOMBERG_001_007_CA01_HINTS_R01_R06_CA02_CA03_LAB01_LAB02_LAB03_LAB04_CAPSTONE_EDITABLE_SOURCE_BACKEND.zip","zenodo":"","bytes":8406450,"sha256":"f7670f6e6ad9a95ff808a1ddf4c2fdd8b41c6bce1916d33ac6fe5063be184b1b"},
+      {"id":"d60-editable-source-backend-complete","title":"Sumber dan backend D60 — arsip reproduksibilitas sekunder","resourceType":"reference","state":"complete","scope":"Sumber sunting dan backend native edisi komposit lengkap; bukan pembaca utama. Mulai belajar melalui HTML di atas.","license":"Hak komponen dipertahankan; lihat manifest hak dalam arsip","url":"https://github.com/KokunoYumeto/algebraic-topology-id/releases/download/2026.12.11-roberts-001-030-fomberg-001-007-capstone/TOPOLOGI_ALJABAR_ID_ROBERTS_001_030_FOMBERG_001_007_CA01_HINTS_R01_R06_CA02_CA03_LAB01_LAB02_LAB03_LAB04_CAPSTONE_EDITABLE_SOURCE_BACKEND.zip","zenodo":"","bytes":8407407,"sha256":"8414b8750a3b73b6366675a7907ba289f180bca6815798f2ecbc16c6c208b441"},
       
     ],
     progress: {
@@ -796,7 +796,7 @@ export const liveCoursePublications = Object.freeze({
   D100: publication({
     state: 'published',
     reader: 'https://kokunoyumeto.github.io/algebraic-geometry-bridge-id/',
-    edition: 'https://github.com/KokunoYumeto/algebraic-geometry-bridge-id/releases/download/unit-30-corr1/01_Kurva-Aljabar_id-ID_Units-01-30_corr1.pdf',
+    edition: 'https://github.com/KokunoYumeto/algebraic-geometry-bridge-id/releases/download/unit-30-corr1.1/01_Kurva-Aljabar_id-ID_Units-01-30_corr1.pdf',
     zenodo: '',
     repository: 'https://github.com/KokunoYumeto/algebraic-geometry-bridge-id',
     version: 'en-v1.0.0+program-nav-2026.09.06',
@@ -813,10 +813,10 @@ export const liveCoursePublications = Object.freeze({
         url: 'https://kokunoyumeto.github.io/algebraic-geometry-bridge-id/bgk/',
         zenodo: '',
         conceptDoi: '',
-        bytes: 2943608,
-        sha256: '34fb81e572f60e20e4dadff9f5040da7abf9882bbf5cf64a425a03297428a436',
+        bytes: 2818047,
+        sha256: 'cc696a7f41fc4f7fb89a9e7b9ad261b08bfa91285b1fa29205e51888d806a945',
       },
-      {"id":"original-bridge-corr1","title":"Pendamping Editorial: Dari Varietas ke Skema","resourceType":"companion-reader","state":"complete","scope":"Pendamping editorial 90 halaman: 32 unit, 44 solusi penguasaan baru, 13 rujukan solusi sumber, 12 masalah integratif, satu seam, dan satu capstone.","license":"CC BY-SA 4.0; atribusi dan hak komponen dipertahankan","pages":90,"url":"https://github.com/KokunoYumeto/algebraic-geometry-bridge-id/releases/download/original-bridge-corr1/01_Pendamping-Editorial-Varietas-ke-Skema_id-ID_corr1.pdf","zenodo":"","conceptDoi":"https://doi.org/10.5281/zenodo.22059686","bytes":747673,"sha256":"ed54f440409b2aa7beb5a1ff24be0e54de7845576f3f4d06e88fd58c9feb2131"},
+      {"id":"original-bridge-corr1","title":"Pendamping Editorial: Dari Varietas ke Skema","resourceType":"companion-reader","state":"complete","scope":"Pendamping editorial 90 halaman: 32 unit, 44 solusi penguasaan baru, 13 rujukan solusi sumber, 12 masalah integratif, satu seam, dan satu capstone.","license":"CC BY-SA 4.0; atribusi dan hak komponen dipertahankan","pages":90,"url":"https://github.com/KokunoYumeto/algebraic-geometry-bridge-id/releases/download/original-bridge-corr1.1/01_Pendamping-Editorial-Varietas-ke-Skema_id-ID_corr1.pdf","zenodo":"","conceptDoi":"https://doi.org/10.5281/zenodo.22059686","bytes":758667,"sha256":"ff24af0ebd8b0775b50d004b84d555a1be90ee89dcb3e33fd520b106ba51000f"},
       
     ],
     progress: {
@@ -833,7 +833,7 @@ export const liveCoursePublications = Object.freeze({
     },
   }),
   D120: publication({
-    "edition": "https://github.com/KokunoYumeto/kerja-matematika-yang-dapat-ditelusuri-id/releases/download/v2026.08.24/o017-d120-id-2026.08.24-reader-html.zip",
+    "edition": "https://github.com/KokunoYumeto/kerja-matematika-yang-dapat-ditelusuri-id/releases/download/v2026.12.11/o017-d120-id-2026.08.24-reader-html.zip",
     "zenodo": "",
     reader: 'https://kokunoyumeto.github.io/program-matematika-indonesia/id-ID/courses/D120/reader/',
     additionalSupplements: [

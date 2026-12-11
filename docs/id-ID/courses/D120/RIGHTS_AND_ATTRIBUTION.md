@@ -11,7 +11,7 @@ Rincian komponen yang mengikat tersedia di `reader/LICENSES.md`, `reader/THIRD_P
 Sumber publik yang dipertahankan:
 
 - Edisi/repository: <https://github.com/KokunoYumeto/kerja-matematika-yang-dapat-ditelusuri-id>
-- Paket HTML luring: <https://github.com/KokunoYumeto/kerja-matematika-yang-dapat-ditelusuri-id/releases/tag/v2026.08.24>
+- Paket HTML luring: <https://github.com/KokunoYumeto/kerja-matematika-yang-dapat-ditelusuri-id/releases/tag/v2026.12.11>
 - Commit sumber: `cea42b799b038fcac6f9762386d2e8eecd5b1372`
 - Tree sumber: `01af08fa5170a128c19962b72c7bf6a96428a65e`
 - Pernyataan hak: commit `2965f8b8fb95424ba0db01be23a3a690831f1e62`
