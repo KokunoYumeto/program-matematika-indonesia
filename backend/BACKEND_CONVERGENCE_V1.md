@@ -104,7 +104,7 @@ Translated wording, rendered pages, page numbers, current hashes, and publicatio
 
 ## Rights and authority rules
 
-Rights are component-specific and compiled through assignments. A hub selection record does not relicense the selected book. The central program's original descriptions and metadata are CC BY 4.0; hub software and schemas are MIT. Each corpus, asset, imported component, runtime dependency, service boundary, and legally required source-frozen passage retains its own record and authority notice.
+Rights are component-specific and compiled through assignments. A hub selection record does not relicense the selected book. The central program's original descriptions, metadata, software and schemas are dedicated to the public domain under CC0 1.0. Each corpus, asset, imported component, runtime dependency, service boundary, and legally required source-frozen passage retains its own record and authority notice.
 
 Editable sources remain authoritative. The source-format profile preserves CNXML collection/document paths and MathML, PreTeXt XIncludes and exercise subdivisions, active LaTeX include/macro/AUX topology, LyX layouts/insets/ERT, MediaWiki page/revision/transclusion closure, and Pressbooks HTML/notebook/project bindings. A generic backend projection is never permission to discard those sources.
 

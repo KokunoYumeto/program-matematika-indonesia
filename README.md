@@ -57,9 +57,9 @@ masing-masing; setiap kartu mata kuliah menautkan situs penulis atau penerbit as
 
 ## Lisensi
 
-Kode situs tersedia berdasarkan [Lisensi MIT](LICENSE). Teks deskriptif dan metadata kurikulum asli pada situs ini
-tersedia berdasarkan [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Buku dan edisi yang ditautkan tetap
-menggunakan lisensi masing-masing.
+Kode situs, teks deskriptif, dan metadata kurikulum asli pada situs ini didedikasikan ke domain publik dengan
+[CC0 1.0](LICENSE). Buku dan edisi yang ditautkan atau di-host, termasuk terjemahannya, tetap menggunakan lisensi
+masing-masing.
 
 ---
 
@@ -80,5 +80,5 @@ material for 39 courses; several courses (A00–A30, B10, B20, B30, D110) also h
 original English books. Each card states the language of each resource. AI translations may contain errors;
 corrections are welcome through [GitHub issues](https://github.com/KokunoYumeto/program-matematika-indonesia/issues).
 
-The site code is under the [MIT License](LICENSE); the descriptive text and original curriculum metadata are under
-[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); the linked books and editions keep their own licences.
+The site code, the descriptive text and the original curriculum metadata are dedicated to the public domain under
+[CC0 1.0](LICENSE); the linked and hosted books and editions, translations included, keep their own licences.

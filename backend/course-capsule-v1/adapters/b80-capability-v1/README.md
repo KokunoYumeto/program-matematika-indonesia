@@ -45,5 +45,4 @@ This is not an assertion of contract-2.3.1 conformance. Scientific experiment
 receipts remain native evidence; the adapter does not claim to rerun them.
 Public release verification is recorded separately from local validation.
 
-Text metadata retains CC BY-SA 4.0 and code retains MIT as declared in the
-native catalog. Component source roles and their distinct rights remain intact.
+Text metadata and code are dedicated to the public domain under CC0 1.0. Component source roles and their distinct rights remain intact.
