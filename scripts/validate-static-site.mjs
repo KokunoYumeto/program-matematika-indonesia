@@ -722,6 +722,19 @@ if (program.version === '0.62.0') {
   assert.equal(program.backend.learnerStateV1.storage, 'browser-local');
   assert.equal(program.backend.learnerStateV1.derivedEligibilityPersisted, false);
 }
+if (program.version === '0.64.0') {
+  // 12 Dec 2026: the completed roles of 0.62.0; Zenodo deleted the records on 3 Nov 2026, so the catalogue lists no
+  // record DOIs and its DOI-archive fields, the concept DOI included, are empty.
+  assert.equal(publishedIds.length, 21, 'v0.64 must expose exactly 21 completed roles.');
+  assert.deepEqual(program.completedPublicRecordDois, [], 'v0.64 lists no record DOIs.');
+  assert.equal(program.zenodoConcept, '');
+  assert.ok(publishedIds.includes('B20') && publishedIds.includes('D90'));
+  assert.equal(courses.find(({ id }) => id === 'A30').repository, 'https://github.com/KokunoYumeto/openstax-precalculus-2e-id');
+  assert.equal(courses.find(({ id }) => id === 'B20').supplements.length, 1);
+  assert.equal(courses.find(({ id }) => id === 'B40').supplements.length, 2);
+  assert.equal(program.backend.learnerStateV1.storage, 'browser-local');
+  assert.equal(program.backend.learnerStateV1.derivedEligibilityPersisted, false);
+}
 const publishedHtmlReaderIds = courses.filter(({ reader }) => reader).map(({ id }) => id);
 assert.equal(catalog.counts.selectedCorpusRoles, selectedIds.length);
 assert.equal(catalog.counts.unresolvedRoles, unresolvedIds.length);
@@ -731,8 +744,8 @@ assert.deepEqual(program.unresolvedRoleIds, unresolvedIds);
 assert.deepEqual(program.completedPublicCourseRoleIds, publishedIds);
 assert.equal(new Set(program.completedPublicRecordDois).size, program.completedPublicRecordDois.length);
 assert.equal(program.website, 'https://kokunoyumeto.github.io/program-matematika-indonesia/');
-// 11 Dec 2026: our Zenodo records are deleted; the catalogue's DOI-archive fields are empty. The concept DOI stays as an
-// identifier that no page links.
+// 11 Dec 2026: our Zenodo records are deleted; the catalogue's DOI-archive fields are empty. The concept DOI stayed as an
+// identifier that no page links until catalogue 0.64.0 (12 Dec 2026), which empties it too.
 assert.equal(program.zenodo, '');
 for (const course of courses) {
   assert.equal(course.zenodo ?? '', '', `${course.id}: DOI-archive field of a deleted record.`);
@@ -740,7 +753,8 @@ for (const course of courses) {
     assert.equal(supplement.zenodo ?? '', '', `${course.id}: DOI-archive field of a deleted record (supplement).`);
   }
 }
-assert.match(program.zenodoConcept, /^https:\/\/doi\.org\/10\.5281\/zenodo\.\d+$/);
+if (program.version === '0.62.0') assert.match(program.zenodoConcept, /^https:\/\/doi\.org\/10\.5281\/zenodo\.\d+$/);
+else assert.equal(program.zenodoConcept, '');
 const centralRecordId = '22150264';  // the programme's deleted central record (program.zenodo until 11 Dec 2026)
 // 11 Dec 2026: our Zenodo records are deleted (410 Gone). A link to a file of one of them goes to the GitHub release
 // asset with the same SHA-256 (backend/authority/removed-record-successors-20261211.json); a file without such a copy
@@ -751,7 +765,21 @@ const boundToRecordFile = (url, recordId) => {
   if (new RegExp(`^https://zenodo\\.org/records/${recordId ?? '\\d+'}/files/`).test(url)) return !removedRecordFileUrls.has(url);
   return removedRecordSuccessors.file_successors.some((row) => row.to === url && (!recordId || row.record === recordId));
 };
-assert.equal(program.provenance.model, 'OpenAI Codex gpt-5.6-sol, Ultra');
+// 12 Dec 2026 (catalogue 0.64.0): the GitHub copies that replaced files of deleted records in the catalogue were read back
+// anonymously; the authority binds that readback by hash, and each row names the record its file came from.
+const successorReadbackBinding = authority.lineage.transition.successor_readback ?? null;
+let successorReadbackRows = [];
+if (successorReadbackBinding) {
+  const successorReadbackBytes = await readFile(resolve(root, successorReadbackBinding.path));
+  assert.equal(successorReadbackBytes.length, successorReadbackBinding.bytes, 'Successor readback byte count changed.');
+  assert.equal(createHash('sha256').update(successorReadbackBytes).digest('hex'), successorReadbackBinding.sha256, 'Successor readback SHA-256 changed.');
+  successorReadbackRows = JSON.parse(successorReadbackBytes.toString('utf8')).rows;
+}
+const boundBySuccessorReadback = (url, recordId) => successorReadbackRows.some((row) => row.url === url && row.http_status === 200
+  && (!recordId || row.replaces?.zenodo_record === recordId));
+assert.equal(program.provenance.model, program.version === '0.62.0'
+  ? 'OpenAI Codex gpt-5.6-sol, Ultra'
+  : 'OpenAI Codex gpt-5.6-sol (reasoning effort ultra) hingga v0.62.0; Claude Opus 5.5 (Anthropic, effort max) untuk v0.64.0');
 assert.equal(program.backend.status, 'validated');
 assert.equal(program.repositories.github.status, 'available');
 assert.equal(catalogSchema.$id, catalog.$schema, 'Identitas schema katalog berbeda dari rujukan katalog.');
@@ -1032,7 +1060,7 @@ assert.equal(effectiveCoursesById.get('D60').version, '0.31.7');
 assert.match(effectiveCoursesById.get('D60').note, /108\/108 butir penguasaan bersolusi/);
 assert.match(effectiveCoursesById.get('D60').note, /empat graf perbaikan bukti/);
 assert.match(effectiveCoursesById.get('D60').note, /capstone D60/);
-assert.match(effectiveCoursesById.get('D60').note, /sembilan berkas Zenodo/);
+assert.match(effectiveCoursesById.get('D60').note, /Pembaca PDF berjumlah 564 halaman\./);
 assert.match(effectiveCoursesById.get('D60').note, /27\.642 rekaman kanonik/);
 assert.match(effectiveCoursesById.get('D60').note, /2\.204 unit/);
 assert.match(effectiveCoursesById.get('D60').note, /6\.279 pemetaan reversibel/);
@@ -1070,7 +1098,10 @@ assert.equal(effectiveCoursesById.get('D80').supplements[1].sha256, '064dc97e9ae
 assert.match(effectiveCoursesById.get('D80').supplements[1].url, /\/releases\/download\/[^/]+\/03_pembaca-html-offline\.zip$/);
 assert.match(effectiveCoursesById.get('D80').note, /27\.308 formula/);
 assert.match(effectiveCoursesById.get('D80').note, /nol kesalahan MathJax/);
-assert.match(effectiveCoursesById.get('D80').note, /Paket HTML luring terkoreksi telah diterbitkan/);
+assert.match(effectiveCoursesById.get('D80').note, /Paket HTML luring tersedia sebagai unduhan tambahan dalam rilis GitHub complete-2026\.08\.31\./);
+for (const [id, course] of effectiveCoursesById) {
+  assert.doesNotMatch(JSON.stringify({ note: course.note, progress: course.progress }), /Zenodo/, `${id}: catatan masih menyebut Zenodo.`);
+}
 assert.equal(effectiveCoursesById.get('D100').progress.totalUnits, 60);
 assert.equal(effectiveCoursesById.get('D100').state, 'published');
 assert.equal(effectiveCoursesById.get('D100').version, 'en-v1.0.0+program-nav-2026.09.06');
@@ -1097,7 +1128,7 @@ const expectedNextCourseIdsById = Object.fromEntries(
 assert.deepEqual(nextCourseIdsById, expectedNextCourseIdsById, 'Peta “Lanjut ke” bukan pembalikan deterministik prasyarat.');
 assert.deepEqual(learnerReadModel.nextCourseIdsById, expectedNextCourseIdsById);
 const prerequisiteEdgeCount = Object.values(expectedNextCourseIdsById).flat().length;
-if (program.version === '0.62.0') {
+if (program.version === '0.62.0' || program.version === '0.64.0') {
   assert.equal(prerequisiteEdgeCount, 83);
   assert.deepEqual([...courses.find(({ id }) => id === 'D80').prerequisites].sort(), ['C30', 'C80', 'D70']);
 }
@@ -1131,15 +1162,28 @@ assert.equal(v2.identityCrosswalkCount, federationManifest.record_counts.identit
 assert.equal(v2.publicationEventCount, federationManifest.record_counts.publication_events);
 assert.equal(v2.qaEventCount, federationManifest.record_counts.qa_events);
 assert.equal(federationManifest.record_count, Object.values(federationManifest.record_counts).reduce((sum, value) => sum + value, 0));
+// From catalogue 0.64.0 (12 Dec 2026; no central release archive): the package and its validation report are the
+// repository files that the authority binds by hash, and the two schemas are the served copies of schemas/v2.
+const repositoryFile = (url, kind, relative) => url === `${program.repositories.github.url}/${kind}/main/${relative}`;
+const servedSchema = async (url, name) => url === `${program.website}schema/v2/${name}`
+  && Buffer.compare(await readFile(resolve(root, `docs/schema/v2/${name}`)), await readFile(resolve(root, `schemas/v2/${name}`))) === 0;
+const boundFederationV2 = {
+  package: async (url) => repositoryFile(url, 'tree', authority.federation.package_path),
+  validationReceipt: async (url) => repositoryFile(url, 'blob', authority.federation.validation_report_path),
+  packageSchema: (url) => servedSchema(url, 'federation-package-v2.schema.json'),
+  recordSchema: (url) => servedSchema(url, 'federation-record-v2.schema.json'),
+};
 for (const field of ['package', 'packageSchema', 'recordSchema', 'validationReceipt']) {
-  assert.ok(boundToRecordFile(v2[field]), `federationV2.${field} tidak terikat ke arsip.`);
+  assert.ok(boundToRecordFile(v2[field]) || boundBySuccessorReadback(v2[field]) || await boundFederationV2[field](v2[field]),
+    `federationV2.${field} tidak terikat ke arsip.`);
 }
 if (program.backend.federationV22) {
   assert.match(String(program.backend.federationV22.status), /validated/);
   for (const field of ['package', 'validationReceipt', 'archiveReceipt']) {
     if (program.backend.federationV22[field]) {
       assert.ok(
-        boundToRecordFile(program.backend.federationV22[field], centralRecordId),
+        boundToRecordFile(program.backend.federationV22[field], centralRecordId)
+          || boundBySuccessorReadback(program.backend.federationV22[field], centralRecordId),
         `federationV22.${field} tidak terikat ke arsip.`,
       );
     }

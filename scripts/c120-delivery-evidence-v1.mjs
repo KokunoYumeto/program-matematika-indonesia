@@ -27,7 +27,26 @@ export function validateC120Delivery(data) {
   assert.equal(receipt.tree, '5c568732d20a6d21813c2d0afa2a3377b334a8f0');
   assert.equal(tree.commit, receipt.commit);
   assert.equal(tree.tree, receipt.tree);
-  sameIdentity(receipt.input_manifest, data.bytes[0]);
+  if (data.successor) {
+    // 11 Dec 2026: the input manifest records the learning map's new identity (the map lost its links to deleted
+    // Zenodo records); the deployed readback of 29 Sep 2026 pins the manifest as it was. With the map's earlier identity
+    // put back, the current manifest must be the pinned manifest byte for byte.
+    const s = data.successor;
+    assert.equal(s.schema, 'c120-input-manifest-successor/1');
+    sameIdentity(s.current_manifest, data.bytes[0]);
+    assert.deepEqual(s.readback_pinned_manifest, receipt.input_manifest);
+    assert.equal(s.learning_map.path, manifest.learning_map.path);
+    assert.deepEqual(s.learning_map.after, {bytes: manifest.learning_map.bytes, sha256: manifest.learning_map.sha256});
+    const text = data.bytes[0].toString('utf8');
+    const afterBytes = `"bytes": ${s.learning_map.after.bytes}`;
+    assert.equal(text.split(afterBytes).length, 2);
+    assert.equal(text.split(s.learning_map.after.sha256).length, 2);
+    const pinned = text.replace(afterBytes, `"bytes": ${s.learning_map.before.bytes}`)
+      .replace(s.learning_map.after.sha256, s.learning_map.before.sha256);
+    sameIdentity(receipt.input_manifest, Buffer.from(pinned, 'utf8'));
+  } else {
+    sameIdentity(receipt.input_manifest, data.bytes[0]);
+  }
   sameIdentity(receipt.published_tree, data.bytes[1]);
   sameIdentity(receipt.structural_audit, data.bytes[3]);
   sameIdentity(receipt.deployment_replay, data.bytes[5]);
@@ -112,7 +131,9 @@ export function validateC120Delivery(data) {
 export async function loadC120Delivery(root) {
   const bytes = [];
   for (const path of c120DeliveryInputs) bytes.push(await readFile(resolve(root, path)));
-  const data = {bytes, values: bytes.map(b => JSON.parse(b)), deployment: {}};
+  const data = {bytes, values: bytes.map(b => JSON.parse(b)), deployment: {}, successor: null};
+  const successor = await readFile(resolve(root, c120DeliveryBase, 'input-manifest-successor-20261211.json')).catch(() => null);
+  if (successor) data.successor = JSON.parse(successor);
   for (const row of data.values[5].sources) data.deployment[row.path] = await readFile(resolve(root, c120DeliveryBase, 'deployment', row.path));
   return {...validateC120Delivery(data), data};
 }

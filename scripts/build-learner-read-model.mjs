@@ -183,6 +183,9 @@ const projectedCourses = authority.catalog.courses.map((authorityCourse) => {
   if (edition) ui.edition = edition.payload.url;
   if (repository) ui.repository = repository.payload.url;
   if (doi) ui.zenodo = doi.payload.url;
+  // Catalogue 0.64.0 empties the DOI-archive fields (Zenodo deleted the records on 3 November 2026); the key stays, empty,
+  // and the federation has no DOI surface for it.
+  else if (authorityCourse.zenodo === '') ui.zenodo = '';
   if (authorityCourse.supplements?.length) ui.supplements = structuredClone(authorityCourse.supplements);
 
   assert.deepEqual(ui, authorityCourse, `${authorityCourse.id}: v2 projection differs from frozen curriculum authority.`);

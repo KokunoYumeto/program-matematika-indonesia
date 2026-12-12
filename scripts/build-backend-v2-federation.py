@@ -123,6 +123,8 @@ class BuildInputs:
     dataset_version: str
     recorded_at: str
     public_site: str
+    supplementary_readback_relatives: tuple[PurePosixPath, ...] = ()
+    omit_central_preservation: bool = False
 
     def __post_init__(self) -> None:
         object.__setattr__(self, "program_repository_root", self.program_repository_root.resolve())
@@ -170,6 +172,12 @@ class BuildInputs:
     def educational_access_root(self) -> Path:
         return resolve_under(self.program_repository_root, self.educational_access_relative, "--educational-access-relative")
 
+    def supplementary_readback_paths(self) -> list[Path]:
+        return [
+            resolve_under(self.program_repository_root, relative, "--supplementary-readback-relative")
+            for relative in self.supplementary_readback_relatives
+        ]
+
     @property
     def namespace_document_path(self) -> Path:
         return self.program_repository_root / "schemas" / "v2" / "namespace-v2.json"
@@ -194,6 +202,12 @@ class BuildInputs:
             "--dataset-version", self.dataset_version,
             "--recorded-at", self.recorded_at,
             "--public-site", self.public_site,
+            *[
+                item
+                for relative in self.supplementary_readback_relatives
+                for item in ("--supplementary-readback-relative", relative.as_posix())
+            ],
+            *(["--omit-central-preservation"] if self.omit_central_preservation else []),
             "--output", "<OUTPUT>",
         ]
 
@@ -216,6 +230,17 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--dataset-version", default=DEFAULT_DATASET_VERSION)
     parser.add_argument("--recorded-at", default=DEFAULT_RECORDED_AT)
     parser.add_argument("--public-site", default=DEFAULT_PUBLIC_SITE)
+    parser.add_argument(
+        "--supplementary-readback-relative",
+        action="append",
+        default=[],
+        help="Program-repository-relative public readback of URLs the catalogue names after the August readbacks (repeatable).",
+    )
+    parser.add_argument(
+        "--omit-central-preservation",
+        action="store_true",
+        help="Leave out the site readback's central preservation event; its archive record no longer exists.",
+    )
     parser.add_argument(
         "--output",
         type=Path,
@@ -243,6 +268,11 @@ def build_inputs_from_args(args: argparse.Namespace) -> BuildInputs:
         dataset_version=args.dataset_version,
         recorded_at=args.recorded_at,
         public_site=args.public_site,
+        supplementary_readback_relatives=tuple(
+            normalized_relative(value, "--supplementary-readback-relative")
+            for value in args.supplementary_readback_relative
+        ),
+        omit_central_preservation=args.omit_central_preservation,
     )
 
 
@@ -752,6 +782,38 @@ def build(inputs: BuildInputs) -> tuple[list[dict[str, Any]], dict[str, Any], li
         # central census already registered above and otherwise use the corpus
         # receipt.
         verified_reader_evidence.setdefault(url, evidence)
+    # A successor readback, made after the August readbacks, binds the URLs that replaced links to deleted records.
+    # Evidence registered above for the same URL is kept first, so surfaces read back in August keep their evidence.
+    supplementary_readbacks: list[tuple[Path, str]] = []
+    for relative, path in zip(inputs.supplementary_readback_relatives, inputs.supplementary_readback_paths()):
+        document = load_json(path)
+        rows = document.get("rows")
+        if (
+            document.get("schema_id") != "program-matematika-indonesia/successor-public-readback/v1"
+            or document.get("result") != "pass"
+            or not isinstance(rows, list)
+            or not rows
+        ):
+            raise ValueError(f"Successor readback is not passing: {relative.as_posix()}")
+        digest = sha256_file(path)
+        for row in rows:
+            url = row.get("url") if isinstance(row, dict) else None
+            row_sha = row.get("sha256") if isinstance(row, dict) else None
+            if (
+                not isinstance(url, str)
+                or not url.startswith("https://")
+                or "zenodo.org" in url.lower()
+                or row.get("http_status") != 200
+                or not isinstance(row.get("bytes"), int)
+                or row["bytes"] <= 0
+                or not isinstance(row_sha, str)
+                or len(row_sha) != 64
+                or any(character not in "0123456789abcdef" for character in row_sha)
+                or not isinstance(row.get("content_type"), str)
+            ):
+                raise ValueError(f"Successor readback row is not a verified public file: {url!r}")
+            verified_reader_evidence.setdefault(url, {"locator": relative.as_posix(), "sha256": digest})
+        supplementary_readbacks.append((path, relative.as_posix()))
     verified_reader_urls = set(verified_reader_evidence)
 
     def add_surface(course_id_value: str, url: str, format_value: str, action: str) -> None:
@@ -790,7 +852,7 @@ def build(inputs: BuildInputs) -> tuple[list[dict[str, Any]], dict[str, Any], li
             "offline": edition,
             "source": None,
             "repository": course.get("repository"),
-            "doi": course.get("zenodo"),
+            "doi": course.get("zenodo") or None,
             "backend": None,
         }
 
@@ -1235,30 +1297,31 @@ def build(inputs: BuildInputs) -> tuple[list[dict[str, Any]], dict[str, Any], li
         )
     )
     zenodo = site_readback["zenodo_preservation"]
-    publication_records.append(
-        make_record(
-            "publication_event",
-            f"central-zenodo:{zenodo['doi']}",
-            {
-                "publication_kind": "zenodo_version",
-                "course_ids": sorted(catalog_by_id),
-                "dataset_ids": curriculum_dataset_ids,
-                "url": zenodo["record_url"],
-                "doi": zenodo["doi"],
-                "published_at": f"{zenodo['published']}T00:00:00Z",
-                # Never stamp a new catalog version onto inherited preservation
-                # evidence. A readback document may state its own version; older
-                # evidence without that field remains honestly unversioned.
-                "version": zenodo.get("version"),
-                "state": "readback_verified",
-                "evidence_kind": "anonymous_public_readback",
-                "evidence_locator": inputs.site_readback_relative.as_posix(),
-                "evidence_sha256": site_readback_sha,
-                "artifact_count": zenodo["file_count"],
-                "total_bytes": zenodo["total_bytes"],
-            },
+    if not inputs.omit_central_preservation:
+        publication_records.append(
+            make_record(
+                "publication_event",
+                f"central-zenodo:{zenodo['doi']}",
+                {
+                    "publication_kind": "zenodo_version",
+                    "course_ids": sorted(catalog_by_id),
+                    "dataset_ids": curriculum_dataset_ids,
+                    "url": zenodo["record_url"],
+                    "doi": zenodo["doi"],
+                    "published_at": f"{zenodo['published']}T00:00:00Z",
+                    # Never stamp a new catalog version onto inherited preservation
+                    # evidence. A readback document may state its own version; older
+                    # evidence without that field remains honestly unversioned.
+                    "version": zenodo.get("version"),
+                    "state": "readback_verified",
+                    "evidence_kind": "anonymous_public_readback",
+                    "evidence_locator": inputs.site_readback_relative.as_posix(),
+                    "evidence_sha256": site_readback_sha,
+                    "artifact_count": zenodo["file_count"],
+                    "total_bytes": zenodo["total_bytes"],
+                },
+            )
         )
-    )
 
     publication_groups: dict[tuple[str, str], list[str]] = defaultdict(list)
     for role_id, course in catalog_by_id.items():
@@ -1476,6 +1539,8 @@ def build(inputs: BuildInputs) -> tuple[list[dict[str, Any]], dict[str, Any], li
     ]
     for name, info in sorted(receipts.items()):
         source_inputs.append(source_fact(info["path"], info["locator"], f"migration_receipt:{name}"))
+    for path, locator in supplementary_readbacks:
+        source_inputs.append(source_fact(path, locator, "other:successor-public-readback"))
     source_inputs.sort(key=lambda item: item["path"])
 
     limitations = [
@@ -1486,6 +1551,16 @@ def build(inputs: BuildInputs) -> tuple[list[dict[str, Any]], dict[str, Any], li
         "All 2,122 v1 IDs are preserved by crosswalk; target IDs for record types outside phase one are reserved_not_materialized.",
         "No course-level content or search shard is claimed unless its migration receipt records a hash-bound native locator.",
     ]
+    if inputs.omit_central_preservation:
+        limitations.append(
+            "The site readback of 28 August 2026 also records a central Zenodo preservation version; Zenodo deleted every "
+            "record of this programme on 3 November 2026, so this package records no Zenodo publication event."
+        )
+    if supplementary_readbacks:
+        limitations.append(
+            "Surfaces whose URLs replaced links to deleted Zenodo records, or that the catalogue names after the August "
+            "readbacks, are bound to the successor public readback listed in source_evidence."
+        )
     metadata = {
         "source_inputs": source_inputs,
         "limitations": limitations,

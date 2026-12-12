@@ -69,7 +69,7 @@ const expected = new Map([
   [paths.c130Admission, { bytes: 4889, sha256: 'b311ab7d2a6a86af40174d051fbd8ef273a8536b34f0af77b76e5a1ce9b3397e' }],
   [paths.c130Manifest, { bytes: 22488, sha256: 'cad2922d9bd1facb33cc9d54a9836bb168fe0b8d996d9d4ef2e5d8c26053f239' }],
   [paths.c130Route, { bytes: 9985, sha256: '8fcbc09d817e9a1c60e73658f2a5d6a0d1ab6ea4f24fb42d6bc53ac4a519cc57' }],
-  [paths.c130Validation, { bytes: 6636, sha256: '6d9fa92226d7eee2ab29aba647d3cca0cee80b6cc2ee0bb0e14642216f9c8ae7' }],
+  [paths.c130Validation, { bytes: 6636, sha256: 'da4165ee403096fdfcb6b5abd26e86da4af7c0f6b4c3eda47dfb693acd5f100f' }],
   [paths.c130AuthorityReplay, { bytes: 2977, sha256: '7cf3be9570c59f8fa1f35ea83b54e6ca2add842a19c65da3751a5a609dcdc09b' }],
   [paths.terminology, { bytes: 12407, sha256: 'd36a33be7b2dbd5d3a921f32f2b2f5dff81bc8e98d9ff66781314d9251167aa8' }],
   [paths.terminologyPolicy, { bytes: 20125, sha256: 'c3bc63376dfeac2427703cc53635c50418c1a5db93abe3074ad65aa760b1acaa' }],

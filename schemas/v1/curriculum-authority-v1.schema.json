@@ -65,8 +65,8 @@
             "version": { "$ref": "#/$defs/semver" },
             "snapshotDate": { "type": "string", "format": "date" },
             "website": { "type": "string", "format": "uri" },
-            "zenodo": { "type": "string", "format": "uri" },
-            "zenodoConcept": { "const": "https://doi.org/10.5281/zenodo.22059707" },
+            "zenodo": { "anyOf": [{ "type": "string", "format": "uri" }, { "const": "" }] },
+            "zenodoConcept": { "enum": ["https://doi.org/10.5281/zenodo.22059707", ""] },
             "completedPublicCourseRoleIds": {
               "type": "array",
               "uniqueItems": true,
@@ -86,7 +86,7 @@
                   "properties": {
                     "version": { "const": "1.0.0" },
                     "status": { "const": "validated" },
-                    "schema": { "type": "string", "format": "uri", "pattern": "^https://zenodo\\.org/records/[0-9]+/files/learner-state-v1\\.schema\\.json$" },
+                    "schema": { "type": "string", "format": "uri", "pattern": "^(?:https://zenodo\\.org/records/[0-9]+/files/learner-state-v1\\.schema\\.json|https://github\\.com/KokunoYumeto/program-matematika-indonesia/releases/download/v[0-9]+\\.[0-9]+\\.[0-9]+/learner-state-v1\\.schema\\.json|https://kokunoyumeto\\.github\\.io/program-matematika-indonesia/schema/v1/learner-state-v1\\.schema\\.json)$" },
                     "storage": { "const": "browser-local" },
                     "privacy": { "const": "not-transmitted" },
                     "derivedEligibilityPersisted": { "const": false }
@@ -103,6 +103,9 @@
             "then": { "properties": { "backend": { "required": ["federationV22", "capabilityContractV1", "assessmentInventoryV1"] } } }
           }, {
             "if": { "properties": { "version": { "const": "0.62.0" } }, "required": ["version"] },
+            "then": { "properties": { "backend": { "required": ["federationV22", "capabilityContractV1", "assessmentInventoryV1", "learnerStateV1"] } } }
+          }, {
+            "if": { "properties": { "version": { "const": "0.64.0" } }, "required": ["version"] },
             "then": { "properties": { "backend": { "required": ["federationV22", "capabilityContractV1", "assessmentInventoryV1", "learnerStateV1"] } } }
           }]
         },
@@ -130,12 +133,13 @@
         "transition": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["from_version", "to_version", "snapshot_date", "zenodo_record_id", "method"],
+          "required": ["from_version", "to_version", "snapshot_date", "method"],
           "properties": {
             "from_version": { "$ref": "#/$defs/semver" },
             "to_version": { "$ref": "#/$defs/semver" },
             "snapshot_date": { "type": "string", "format": "date" },
             "zenodo_record_id": { "type": "integer", "minimum": 1 },
+            "successor_readback": { "$ref": "#/$defs/fileBinding" },
             "method": {
               "enum": [
                 "deterministic_release_overlay_preserving_curriculum_and_native_backend_authority",
@@ -146,7 +150,8 @@
                 "owner_publication_refresh_hash_bound_learner_routes_and_complete_course_admission",
                 "verified_owner_successor_admission_d40_html_reader_and_o001_assessment_inventory",
                 "verified_d60_mastery_complete_two_lab_checkpoint_and_student_reader_admission",
-                "verified_v062_semantic_currency_complete_course_routes_and_learner_state_admission"
+                "verified_v062_semantic_currency_complete_course_routes_and_learner_state_admission",
+                "deleted_zenodo_records_replaced_by_github_successors_and_doi_archive_fields_emptied"
               ]
             }
           }
@@ -266,9 +271,9 @@
             "sha256": { "const": "8a2bf0eb8cc68f538867695d5d7d88cbf5874751576ee304e1328f3e4b163861" }
           }
         },
-        "package": { "type": "string", "format": "uri", "pattern": "^https://zenodo\\.org/records/[0-9]+/files/program-matematika-indonesia-backend-v2\\.2-(?:pilot-)?v[0-9]+\\.[0-9]+\\.[0-9]+\\.zip\\?download=1$" },
-        "validationReceipt": { "type": "string", "format": "uri", "pattern": "^https://zenodo\\.org/records/[0-9]+/files/GLOBAL_BACKEND_V22_VALIDATION_RECEIPT_v[0-9]+\\.[0-9]+\\.[0-9]+\\.json\\?download=1$" },
-        "archiveReceipt": { "type": "string", "format": "uri", "pattern": "^https://zenodo\\.org/records/[0-9]+/files/GLOBAL_BACKEND_V22_ARCHIVE_RECEIPT_v[0-9]+\\.[0-9]+\\.[0-9]+\\.json\\?download=1$" },
+        "package": { "type": "string", "format": "uri", "pattern": "^(?:https://zenodo\\.org/records/[0-9]+/files/program-matematika-indonesia-backend-v2\\.2-(?:pilot-)?v[0-9]+\\.[0-9]+\\.[0-9]+\\.zip\\?download=1|https://github\\.com/KokunoYumeto/program-matematika-indonesia/releases/download/v[0-9]+\\.[0-9]+\\.[0-9]+/program-matematika-indonesia-backend-v2\\.2-(?:pilot-)?v[0-9]+\\.[0-9]+\\.[0-9]+\\.zip|https://kokunoyumeto\\.github\\.io/program-matematika-indonesia/schema/v1/program-matematika-indonesia-backend-v2\\.2-(?:pilot-)?v[0-9]+\\.[0-9]+\\.[0-9]+\\.zip)$" },
+        "validationReceipt": { "type": "string", "format": "uri", "pattern": "^(?:https://zenodo\\.org/records/[0-9]+/files/GLOBAL_BACKEND_V22_VALIDATION_RECEIPT_v[0-9]+\\.[0-9]+\\.[0-9]+\\.json\\?download=1|https://github\\.com/KokunoYumeto/program-matematika-indonesia/releases/download/v[0-9]+\\.[0-9]+\\.[0-9]+/GLOBAL_BACKEND_V22_VALIDATION_RECEIPT_v[0-9]+\\.[0-9]+\\.[0-9]+\\.json|https://kokunoyumeto\\.github\\.io/program-matematika-indonesia/schema/v1/GLOBAL_BACKEND_V22_VALIDATION_RECEIPT_v[0-9]+\\.[0-9]+\\.[0-9]+\\.json)$" },
+        "archiveReceipt": { "type": "string", "format": "uri", "pattern": "^(?:https://zenodo\\.org/records/[0-9]+/files/GLOBAL_BACKEND_V22_ARCHIVE_RECEIPT_v[0-9]+\\.[0-9]+\\.[0-9]+\\.json\\?download=1|https://github\\.com/KokunoYumeto/program-matematika-indonesia/releases/download/v[0-9]+\\.[0-9]+\\.[0-9]+/GLOBAL_BACKEND_V22_ARCHIVE_RECEIPT_v[0-9]+\\.[0-9]+\\.[0-9]+\\.json|https://kokunoyumeto\\.github\\.io/program-matematika-indonesia/schema/v1/GLOBAL_BACKEND_V22_ARCHIVE_RECEIPT_v[0-9]+\\.[0-9]+\\.[0-9]+\\.json)$" },
         "githubPackage": { "type": "string", "format": "uri", "pattern": "^https://github\\.com/KokunoYumeto/program-matematika-indonesia/releases/download/v[0-9]+\\.[0-9]+\\.[0-9]+/program-matematika-indonesia-backend-v2\\.2-(?:pilot-)?v[0-9]+\\.[0-9]+\\.[0-9]+\\.zip$" },
         "githubValidationReceipt": { "type": "string", "format": "uri", "pattern": "^https://github\\.com/KokunoYumeto/program-matematika-indonesia/releases/download/v[0-9]+\\.[0-9]+\\.[0-9]+/GLOBAL_BACKEND_V22_VALIDATION_RECEIPT_v[0-9]+\\.[0-9]+\\.[0-9]+\\.json$" },
         "githubArchiveReceipt": { "type": "string", "format": "uri", "pattern": "^https://github\\.com/KokunoYumeto/program-matematika-indonesia/releases/download/v[0-9]+\\.[0-9]+\\.[0-9]+/GLOBAL_BACKEND_V22_ARCHIVE_RECEIPT_v[0-9]+\\.[0-9]+\\.[0-9]+\\.json$" }
@@ -327,7 +332,7 @@
           }
         },
         "projectionState": { "const": "owner_native_shard_ready_adapter_not_materialized" },
-        "package": { "type": "string", "format": "uri", "pattern": "^https://zenodo\\.org/records/[0-9]+/files/o001-a00-assessments-v0\\.1\\.0\\.zip\\?download=1$" },
+        "package": { "type": "string", "format": "uri", "pattern": "^(?:https://zenodo\\.org/records/[0-9]+/files/o001-a00-assessments-v0\\.1\\.0\\.zip\\?download=1|https://github\\.com/KokunoYumeto/program-matematika-indonesia/releases/download/v[0-9]+\\.[0-9]+\\.[0-9]+/o001-a00-assessments-v0\\.1\\.0\\.zip|https://kokunoyumeto\\.github\\.io/program-matematika-indonesia/schema/v1/o001-a00-assessments-v0\\.1\\.0\\.zip)$" },
         "githubPackage": { "type": "string", "format": "uri", "pattern": "^https://github\\.com/KokunoYumeto/program-matematika-indonesia/releases/download/v[0-9]+\\.[0-9]+\\.[0-9]+/o001-a00-assessments-v0\\.1\\.0\\.zip$" }
       }
     },
@@ -338,8 +343,8 @@
       "properties": {
         "version": { "const": "0.1.0" },
         "status": { "const": "schema_validated_federated_zero_copy" },
-        "contract": { "type": "string", "format": "uri", "pattern": "^https://zenodo\\.org/records/[0-9]+/files/global-capability-contract-v0\\.1\\.0\\.json\\?download=1$" },
-        "schema": { "type": "string", "format": "uri", "pattern": "^https://zenodo\\.org/records/[0-9]+/files/global-capability-contract-v0\\.1\\.schema\\.json\\?download=1$" },
+        "contract": { "type": "string", "format": "uri", "pattern": "^(?:https://zenodo\\.org/records/[0-9]+/files/global-capability-contract-v0\\.1\\.0\\.json\\?download=1|https://github\\.com/KokunoYumeto/program-matematika-indonesia/releases/download/v[0-9]+\\.[0-9]+\\.[0-9]+/global-capability-contract-v0\\.1\\.0\\.json|https://kokunoyumeto\\.github\\.io/program-matematika-indonesia/schema/v1/global-capability-contract-v0\\.1\\.0\\.json)$" },
+        "schema": { "type": "string", "format": "uri", "pattern": "^(?:https://zenodo\\.org/records/[0-9]+/files/global-capability-contract-v0\\.1\\.schema\\.json\\?download=1|https://github\\.com/KokunoYumeto/program-matematika-indonesia/releases/download/v[0-9]+\\.[0-9]+\\.[0-9]+/global-capability-contract-v0\\.1\\.schema\\.json|https://kokunoyumeto\\.github\\.io/program-matematika-indonesia/schema/v1/global-capability-contract-v0\\.1\\.schema\\.json)$" },
         "githubContract": { "type": "string", "format": "uri", "pattern": "^https://github\\.com/KokunoYumeto/program-matematika-indonesia/releases/download/v[0-9]+\\.[0-9]+\\.[0-9]+/global-capability-contract-v0\\.1\\.0\\.json$" },
         "githubSchema": { "type": "string", "format": "uri", "pattern": "^https://github\\.com/KokunoYumeto/program-matematika-indonesia/releases/download/v[0-9]+\\.[0-9]+\\.[0-9]+/global-capability-contract-v0\\.1\\.schema\\.json$" }
       }

@@ -118,7 +118,7 @@ export const liveCoursePublications = Object.freeze({
     repository: 'https://github.com/KokunoYumeto/openstax-elementary-algebra-2e-id',
     release: 'https://github.com/KokunoYumeto/openstax-elementary-algebra-2e-id/releases/tag/v1.0.3',
     version: '1.0.3',
-    note: 'Elementary Algebra 2e lengkap telah diterjemahkan, diintegrasikan, dan diterbitkan: 82/82 modul, pembaca reflow 1.627 halaman, serta backend 561.994 rekaman yang lolos 30/30 pengujian. Seluruh delapan berkas Zenodo telah dibaca kembali secara anonim; pembaca, sumber, dan backend terikat pada SHA-256 rilis v1.0.3.',
+    note: 'Elementary Algebra 2e lengkap telah diterjemahkan, diintegrasikan, dan diterbitkan: 82/82 modul, pembaca reflow 1.627 halaman, serta backend 561.994 rekaman yang lolos 30/30 pengujian. Pembaca, sumber, dan backend terikat pada SHA-256 rilis v1.0.3.',
     supplements: [
       {
         id: 'elementary-algebra-2e-source-complete',
@@ -263,7 +263,7 @@ export const liveCoursePublications = Object.freeze({
         bytes: 3263082,
         sha256: '911b2a0e3a9de6eccb9dd93042fa697e8f02e4bb1ecdacec86ade68744245021',
       },
-      {"id":"clp1-modular-backend","title":"Backend modular CLP1 — arsip rights-repair","resourceType":"reference","state":"complete","scope":"Backend rights-repair, manifest, skema, dan bukti provenans; rujukan backend mutakhir, bukan pembaca utama.","license":"CC BY-NC-SA 4.0","pages":1,"url":"https://github.com/KokunoYumeto/clp1-differential-calculus-id/releases/download/v2026.08.31-rights-repair.1/09_CLP1_KALKULUS_DIFERENSIAL_2026.08.31_BACKEND_RIGHTS_REPAIR.zip","zenodo":"","conceptDoi":"https://github.com/KokunoYumeto/clp1-differential-calculus-id/releases","bytes":2502563,"sha256":"813fc553f52e0d6d4463c1ee8732a921f51180734acca8d3c2822c573999360f"},
+      {"id":"clp1-modular-backend","title":"Backend modular CLP1 — arsip rights-repair","resourceType":"reference","state":"complete","scope":"Backend rights-repair, manifest, skema, dan bukti provenans; rujukan backend mutakhir, bukan pembaca utama.","license":"CC BY-NC-SA 4.0","pages":1,"url":"https://github.com/KokunoYumeto/clp1-differential-calculus-id/releases/download/v2026.08.31-rights-repair.1/09_CLP1_KALKULUS_DIFERENSIAL_2026.08.31_BACKEND_RIGHTS_REPAIR.zip","zenodo":"","conceptDoi":"","bytes":2502563,"sha256":"813fc553f52e0d6d4463c1ee8732a921f51180734acca8d3c2822c573999360f"},
       
     ],
     progress: {
@@ -306,8 +306,8 @@ export const liveCoursePublications = Object.freeze({
     version: '2026.08.31-complete.3',
     note: 'CLP Calculus 3 lengkap dan terverifikasi publik pada rilis complete.3: buku teks 410 halaman, buku latihan 534 halaman, 138 permukaan sumber PreTeXt/LaTeX, serta sumber dan backend rights-repair yang dibaca kembali secara anonim. Repositori khusus CLP3 belum tersedia pada readback sehingga tautan repositori sengaja tidak ditampilkan.',
     supplements: [
-      {"id":"clp3-problem-book-complete","title":"Buku latihan CLP3 lengkap","resourceType":"problem-book","state":"complete","scope":"Buku latihan CLP3 lengkap, 534 halaman; soal, petunjuk, jawaban, dan solusi dipertahankan.","license":"CC BY-NC-SA 4.0","pages":534,"url":"https://github.com/KokunoYumeto/program-matematika-indonesia/releases/download/b50-clp3-2026.08.31/CLP-3-Latihan-Kalkulus-Multivariabel-Bahasa-Indonesia.pdf","zenodo":"","conceptDoi":"https://github.com/KokunoYumeto/program-matematika-indonesia/releases","bytes":5750878,"sha256":"ad1d184825fd7ac58933512b62a60997ddcfb2beae87dde5ec679503f31dae2d"},
-      {"id":"clp3-source-backend-archive","title":"Sumber dan backend CLP3 — arsip reproduksibilitas","resourceType":"reference","state":"complete","scope":"Arsip sumber, overlay, backend, dan bukti rilis CLP3, 7.019 entri; bukan pembaca utama.","license":"CC BY-NC-SA 4.0","pages":1,"url":"https://github.com/KokunoYumeto/program-matematika-indonesia/releases/download/b50-clp3-2026.08.31/CLP-3-Kalkulus-Multivariabel-Bahasa-Indonesia-sumber-backend.zip","zenodo":"","conceptDoi":"https://github.com/KokunoYumeto/program-matematika-indonesia/releases","bytes":64200140,"sha256":"156ffc793249a68e1fbc078ec965d507cdee73150c7a71f4b638d612e40c7d29"},
+      {"id":"clp3-problem-book-complete","title":"Buku latihan CLP3 lengkap","resourceType":"problem-book","state":"complete","scope":"Buku latihan CLP3 lengkap, 534 halaman; soal, petunjuk, jawaban, dan solusi dipertahankan.","license":"CC BY-NC-SA 4.0","pages":534,"url":"https://github.com/KokunoYumeto/program-matematika-indonesia/releases/download/b50-clp3-2026.08.31/CLP-3-Latihan-Kalkulus-Multivariabel-Bahasa-Indonesia.pdf","zenodo":"","conceptDoi":"","bytes":5750878,"sha256":"ad1d184825fd7ac58933512b62a60997ddcfb2beae87dde5ec679503f31dae2d"},
+      {"id":"clp3-source-backend-archive","title":"Sumber dan backend CLP3 — arsip reproduksibilitas","resourceType":"reference","state":"complete","scope":"Arsip sumber, overlay, backend, dan bukti rilis CLP3, 7.019 entri; bukan pembaca utama.","license":"CC BY-NC-SA 4.0","pages":1,"url":"https://github.com/KokunoYumeto/program-matematika-indonesia/releases/download/b50-clp3-2026.08.31/CLP-3-Kalkulus-Multivariabel-Bahasa-Indonesia-sumber-backend.zip","zenodo":"","conceptDoi":"","bytes":64200140,"sha256":"156ffc793249a68e1fbc078ec965d507cdee73150c7a71f4b638d612e40c7d29"},
       
       
     ],
@@ -330,7 +330,7 @@ export const liveCoursePublications = Object.freeze({
     repository: 'https://github.com/KokunoYumeto/lebl-mathematics-family-id',
     release: 'https://github.com/KokunoYumeto/lebl-mathematics-family-id/releases/tag/lebl-family-id.2026.08.30.complete',
     version: 'lebl-family-id-complete.2026.08.30',
-    note: 'Persamaan diferensial R007 lengkap dan terbuka sebagai pembaca Bahasa Indonesia 502 halaman. Backend keluarga Lebl memuat 1.732 unit R007; rilis akhir yang sama telah dibaca kembali secara anonim dari GitHub dan Zenodo dengan identitas bita yang cocok.',
+    note: 'Persamaan diferensial R007 lengkap dan terbuka sebagai pembaca Bahasa Indonesia 502 halaman. Backend keluarga Lebl memuat 1.732 unit R007; rilis akhir yang sama telah dibaca kembali secara anonim dari GitHub dengan identitas bita yang cocok.',
     progress: {
       unitLabel: 'unit backend R007',
       totalUnits: 1732,
@@ -356,7 +356,7 @@ export const liveCoursePublications = Object.freeze({
     "repository": "https://github.com/KokunoYumeto/statistika-berbasis-data-id",
     "release": "https://github.com/KokunoYumeto/statistika-berbasis-data-id/releases/tag/r011-b039-2026.09.01.2",
     "version": "2026.09.01.2-R011-B039",
-    "note": "OpenIntro Statistics lengkap telah diterjemahkan, diintegrasikan, dan diterbitkan: seluruh 1.245 berkas sumber yang dapat didistribusikan, Bab 1–9, latihan dan jawaban publik, pembaca 462 halaman, serta backend 21.746 rekaman. Sembilan berkas publik pada GitHub dan Zenodo telah dibaca kembali secara anonim dengan identitas bita dan SHA-256 yang cocok; solusi instruktur terbatas tetap dikecualikan.",
+    "note": "OpenIntro Statistics lengkap telah diterjemahkan, diintegrasikan, dan diterbitkan: seluruh 1.245 berkas sumber yang dapat didistribusikan, Bab 1–9, latihan dan jawaban publik, pembaca 462 halaman, serta backend 21.746 rekaman. Berkas publiknya di GitHub telah dibaca kembali secara anonim dengan identitas bita dan SHA-256 yang cocok; solusi instruktur terbatas tetap dikecualikan.",
     "verification": {
       "anonymousReadback": true,
       "readerBytes": 57049904,
@@ -405,7 +405,7 @@ export const liveCoursePublications = Object.freeze({
     repository: 'https://github.com/KokunoYumeto/lebl-mathematics-family-id',
     release: 'https://github.com/KokunoYumeto/lebl-mathematics-family-id/releases/tag/lebl-family-id.2026.08.30.complete',
     version: 'lebl-family-id-complete.2026.08.30',
-    note: 'Analisis Dasar Jilid I lengkap dan terbuka sebagai pembaca Bahasa Indonesia 334 halaman pada rilis akhir keluarga Lebl. Rilis GitHub dan Zenodo telah dibaca kembali secara anonim dengan identitas bita yang cocok.',
+    note: 'Analisis Dasar Jilid I lengkap dan terbuka sebagai pembaca Bahasa Indonesia 334 halaman pada rilis akhir keluarga Lebl. Rilis GitHub telah dibaca kembali secara anonim dengan identitas bita yang cocok.',
     progress: {
       unitLabel: 'jilid Analisis Dasar I',
       totalUnits: 1,
@@ -430,7 +430,7 @@ export const liveCoursePublications = Object.freeze({
     repository: 'https://github.com/KokunoYumeto/lebl-mathematics-family-id',
     release: 'https://github.com/KokunoYumeto/lebl-mathematics-family-id/releases/tag/lebl-family-id.2026.08.30.complete',
     version: 'lebl-family-id-complete.2026.08.30',
-    note: 'Analisis Dasar Jilid II lengkap dan terbuka sebagai pembaca Bahasa Indonesia 241 halaman pada rilis akhir keluarga Lebl. Rilis GitHub dan Zenodo telah dibaca kembali secara anonim dengan identitas bita yang cocok.',
+    note: 'Analisis Dasar Jilid II lengkap dan terbuka sebagai pembaca Bahasa Indonesia 241 halaman pada rilis akhir keluarga Lebl. Rilis GitHub telah dibaca kembali secara anonim dengan identitas bita yang cocok.',
     progress: {
       unitLabel: 'jilid Analisis Dasar II',
       totalUnits: 1,
@@ -455,7 +455,7 @@ export const liveCoursePublications = Object.freeze({
     repository: 'https://github.com/KokunoYumeto/lebl-mathematics-family-id',
     release: 'https://github.com/KokunoYumeto/lebl-mathematics-family-id/releases/tag/lebl-family-id.2026.08.30.complete',
     version: 'lebl-family-id-complete.2026.08.30',
-    note: 'Analisis kompleks R008 lengkap dan terbuka sebagai pembaca Bahasa Indonesia 338 halaman. Backend keluarga Lebl memuat 1.527 unit R008; rilis akhir yang sama telah dibaca kembali secara anonim dari GitHub dan Zenodo dengan identitas bita yang cocok.',
+    note: 'Analisis kompleks R008 lengkap dan terbuka sebagai pembaca Bahasa Indonesia 338 halaman. Backend keluarga Lebl memuat 1.527 unit R008; rilis akhir yang sama telah dibaca kembali secara anonim dari GitHub dengan identitas bita yang cocok.',
     progress: {
       unitLabel: 'unit backend R008',
       totalUnits: 1527,
@@ -502,7 +502,7 @@ export const liveCoursePublications = Object.freeze({
     repository: 'https://github.com/KokunoYumeto/bidang-euklides-dan-kerabatnya-id',
     release: 'https://github.com/KokunoYumeto/bidang-euklides-dan-kerabatnya-id/releases/tag/2026.12.11-complete-course',
     version: '2026.12.11-complete-course',
-    note: 'Kursus utama lengkap tetap terbuka melalui rute belajar pusat, repositori edisi khusus, Zenodo, dan rilis GitHub dengan 17 aset yang dibaca kembali secara anonim. Buku kerja Clemens/Snapp selesai 22/22 unit dan diterbitkan sebagai rilis GitHub terpisah enam aset karena lisensinya berbeda.',
+    note: 'Kursus utama lengkap tetap terbuka melalui rute belajar pusat, repositori edisi khusus, dan rilis GitHub dengan 17 aset yang dibaca kembali secara anonim. Buku kerja Clemens/Snapp selesai 22/22 unit dan diterbitkan sebagai rilis GitHub terpisah enam aset karena lisensinya berbeda.',
     supplements: [
       {
         id: 'clemens-snapp-workbook-u022',
@@ -540,7 +540,7 @@ export const liveCoursePublications = Object.freeze({
     repository: 'https://github.com/KokunoYumeto/penn-state-stat-415-id',
     release: 'https://github.com/KokunoYumeto/penn-state-stat-415-id/releases/tag/v2026.12.11.c140-companion-c5',
     version: '2026.12.11.c140-companion-c5',
-    note: 'C140 lengkap dan terverifikasi publik: tulang punggung Penn State STAT 415, donor Random, serta pendamping orisinal 39 dokumen dengan 146 soal, masing-masing disertai petunjuk bertahap, jawaban singkat, dan solusi lengkap. Pembaca HTML, backend 1.523 entitas/1.949 relasi, GitHub Pages 259 berkas, serta rilis GitHub dan Zenodo 65 berkas telah direplay dan dibaca kembali secara anonim.',
+    note: 'C140 lengkap dan terverifikasi publik: tulang punggung Penn State STAT 415, donor Random, serta pendamping orisinal 39 dokumen dengan 146 soal, masing-masing disertai petunjuk bertahap, jawaban singkat, dan solusi lengkap. Pembaca HTML, backend 1.523 entitas/1.949 relasi, GitHub Pages 259 berkas, serta rilis GitHub telah direplay dan dibaca kembali secara anonim.',
     supplements: [
       { id: 'c140-companion-reader', title: 'Pendamping orisinal C140 lengkap', resourceType: 'companion-reader', state: 'complete', url: 'https://kokunoyumeto.github.io/penn-state-stat-415-id/components/c140-companion/' },
       { id: 'c140-companion-offline', title: 'Pendamping orisinal C140 — HTML luring lengkap', resourceType: 'offline-reader', state: 'complete', url: 'https://github.com/KokunoYumeto/penn-state-stat-415-id/releases/download/v2026.12.11.c140-companion-c5/06_C140_COMPANION_C5_OFFLINE_READER.zip', bytes: 15805584, sha256: '52a5b22f3c88c6e75bf91232b22c9232fdd0e51861ee178812e38d9e9cc4102a' },
@@ -586,7 +586,7 @@ export const liveCoursePublications = Object.freeze({
     repository: 'https://github.com/KokunoYumeto/fremlin-measure-theory-id',
     release: 'https://github.com/KokunoYumeto/fremlin-measure-theory-id/releases/tag/v1.0.0',
     version: 'v1.0.0',
-    note: 'O007 / Fondasi Teori Ukuran telah selesai dan terbuka: 672/672 halaman sumber resmi (Jilid I 102 + Jilid II 570), pembaca reflow 715 halaman, backend lengkap, serta pembaca HTML daring dan luring. GitHub dan Zenodo sama-sama mengembalikan tiga aset publik dengan byte dan checksum yang cocok.',
+    note: 'O007 / Fondasi Teori Ukuran telah selesai dan terbuka: 672/672 halaman sumber resmi (Jilid I 102 + Jilid II 570), pembaca reflow 715 halaman, backend lengkap, serta pembaca HTML daring dan luring. GitHub mengembalikan tiga aset publik dengan byte dan checksum yang cocok.',
     progress: {
       unitLabel: 'halaman sumber resmi',
       totalUnits: 672,
@@ -631,7 +631,7 @@ export const liveCoursePublications = Object.freeze({
     repository: 'https://github.com/KokunoYumeto/measure-theoretic-probability-stochastic-processes-id',
     version: '2026.08.30-checkpoint.38',
     corpus: '36 unit teori (24 Random + 4 jembatan asli + 8 QuantEcon), 3 unit ikhtisar, 5 laboratorium, 14 unit penguasaan, dan 2 formulir asesmen kumulatif ekuivalen',
-    note: 'Edisi lengkap publik memuat 36 unit teori, tiga unit ikhtisar, delapan unit QuantEcon terpilih, seluruh 27 halaman Random yang dipilih, empat jembatan asli, lima laboratorium, 36/36 masalah penguasaan terselesaikan, dan dua formulir asesmen ekuivalen. Pembaca PDF 447 halaman serta lima payload rilis terikat SHA-256 telah dibaca kembali secara anonim dari Zenodo; rute HTML publik dibekukan pada commit pembaca d0111bc20dc813f5fde12eb715be4cf6dd5a94bd.',
+    note: 'Edisi lengkap publik memuat 36 unit teori, tiga unit ikhtisar, delapan unit QuantEcon terpilih, seluruh 27 halaman Random yang dipilih, empat jembatan asli, lima laboratorium, 36/36 masalah penguasaan terselesaikan, dan dua formulir asesmen ekuivalen. Pembaca PDF 447 halaman serta lima payload rilis terikat SHA-256; rute HTML publik dibekukan pada commit pembaca d0111bc20dc813f5fde12eb715be4cf6dd5a94bd.',
     progress: {
       unitLabel: 'unit teori inti',
       totalUnits: 36,
@@ -652,7 +652,7 @@ export const liveCoursePublications = Object.freeze({
     zenodo: '',
     version: '2026.08.31-d40-complete',
     corpus: 'Dionne lengkap (18 berkas sumber tingkat atas) + pendamping FEniCSx + 48 masalah dengan petunjuk dan solusi + 16 butir asesmen + 4 laboratorium + 2 backend semantik',
-    note: 'Edisi lengkap publik memuat pembaca PDF Bahasa Indonesia 679 halaman, pembaca HTML luring 72 berkas, pendamping FEniCSx yang dieksekusi, 48 masalah terselesaikan, 16 butir asesmen, empat laboratorium, dan dua backend semantik. Seluruh tujuh berkas Zenodo / 13.989.998 byte telah dibaca kembali secara anonim. Pembaca HTML Unit 14 lama tetap ditautkan sebagai checkpoint web; repositori GitHub khusus edisi D40 belum diproduksi.',
+    note: 'Edisi lengkap publik memuat pembaca PDF Bahasa Indonesia 679 halaman, pembaca HTML luring 72 berkas, pendamping FEniCSx yang dieksekusi, 48 masalah terselesaikan, 16 butir asesmen, empat laboratorium, dan dua backend semantik. Edisi lengkap terbuka dalam rilis GitHub d40-complete-2026.08.31. Pembaca HTML Unit 14 lama tetap ditautkan sebagai checkpoint web; repositori GitHub khusus edisi D40 belum diproduksi.',
     supplements: [
       {
         id: 'd40-complete-package',
@@ -709,7 +709,7 @@ export const liveCoursePublications = Object.freeze({
       canonicalUnits: 29,
       publicUnits: 29,
       publicPages: 712,
-      publicBoundary: 'edisi lengkap di GitHub dan Zenodo',
+      publicBoundary: 'edisi lengkap di GitHub',
       updatedAt: '2026-08-29T00:00:00+02:00',
     },
   }),
@@ -720,7 +720,7 @@ export const liveCoursePublications = Object.freeze({
     zenodo: '',
     repository: 'https://github.com/KokunoYumeto/algebraic-topology-id',
     version: '0.31.7',
-    note: 'Edisi komposit lengkap memuat Roberts 30/30, Fomberg §§1.1–1.13, 84/84 butir penguasaan biasa, 24/24 asesmen kumulatif, 108/108 butir penguasaan bersolusi, laboratorium komputasi 4/4, empat graf perbaikan bukti, dan capstone D60. Pembaca PDF berjumlah 564 halaman; sembilan berkas Zenodo telah dibaca balik dua kali secara anonim dan cocok byte demi byte. Adapter v2.3.1 memvalidasi 27.642 rekaman kanonik, 2.204 unit, 6.279 pemetaan reversibel, 19 tabel JSONL/CSV, dan mempertahankan 8.338 rekaman native tanpa menyalin prosa.',
+    note: 'Edisi komposit lengkap memuat Roberts 30/30, Fomberg §§1.1–1.13, 84/84 butir penguasaan biasa, 24/24 asesmen kumulatif, 108/108 butir penguasaan bersolusi, laboratorium komputasi 4/4, empat graf perbaikan bukti, dan capstone D60. Pembaca PDF berjumlah 564 halaman. Adapter v2.3.1 memvalidasi 27.642 rekaman kanonik, 2.204 unit, 6.279 pemetaan reversibel, 19 tabel JSONL/CSV, dan mempertahankan 8.338 rekaman native tanpa menyalin prosa.',
     supplements: [
       {"id":"d60-editable-source-backend-complete","title":"Sumber dan backend D60 — arsip reproduksibilitas sekunder","resourceType":"reference","state":"complete","scope":"Sumber sunting dan backend native edisi komposit lengkap; bukan pembaca utama. Mulai belajar melalui HTML di atas.","license":"Hak komponen dipertahankan; lihat manifest hak dalam arsip","url":"https://github.com/KokunoYumeto/algebraic-topology-id/releases/download/2026.12.11-roberts-001-030-fomberg-001-007-capstone/TOPOLOGI_ALJABAR_ID_ROBERTS_001_030_FOMBERG_001_007_CA01_HINTS_R01_R06_CA02_CA03_LAB01_LAB02_LAB03_LAB04_CAPSTONE_EDITABLE_SOURCE_BACKEND.zip","zenodo":"","bytes":8407407,"sha256":"8414b8750a3b73b6366675a7907ba289f180bca6815798f2ecbc16c6c208b441"},
       
@@ -743,7 +743,7 @@ export const liveCoursePublications = Object.freeze({
     zenodo: '',
     repository: 'https://github.com/KokunoYumeto/metode-aljabar-jilid-1-id',
     version: '1.0.0',
-    note: 'Paket O013 lengkap dan publik memuat empat komponen: Li Jilid I lengkap 521 halaman, tujuh akar TeX Duncan lengkap 114 halaman, enam pilihan CRing tepat 74 halaman, serta lapisan rute dan penguasaan asli 7 halaman. Totalnya 716 halaman pembaca; seluruh sembilan berkas Zenodo telah diverifikasi anonim.',
+    note: 'Paket O013 lengkap dan publik memuat empat komponen: Li Jilid I lengkap 521 halaman, tujuh akar TeX Duncan lengkap 114 halaman, enam pilihan CRing tepat 74 halaman, serta lapisan rute dan penguasaan asli 7 halaman. Totalnya 716 halaman pembaca.',
     progress: {
       unitLabel: 'komponen paket',
       totalUnits: 4,
@@ -764,7 +764,7 @@ export const liveCoursePublications = Object.freeze({
     zenodo: '',
     repository: 'https://github.com/KokunoYumeto/metode-aljabar-jilid-2-id',
     version: 'complete-edition-html-reader-correction-2026-08-30',
-    note: 'Edisi lengkap memuat 146 unit berurutan, 194 latihan sumber, 117 petunjuk sumber, dua Jembatan Penguasaan asli, pembaca PDF 864 halaman, serta 6.347 segmen backend semantik. Pembaca HTML daring yang diperbaiki pada commit Pages b6ea8ca menampilkan 27.308 formula dengan nol kesalahan MathJax; audit desktop dan seluler membuktikan kolom baca terpusat, tanpa luapan halaman, dan matematika lebar menggulir secara lokal. Paket HTML luring terkoreksi telah diterbitkan dalam versi Zenodo yang sama dengan edisi lengkap dan tersedia sebagai unduhan tambahan.',
+    note: 'Edisi lengkap memuat 146 unit berurutan, 194 latihan sumber, 117 petunjuk sumber, dua Jembatan Penguasaan asli, pembaca PDF 864 halaman, serta 6.347 segmen backend semantik. Pembaca HTML daring yang diperbaiki pada commit Pages b6ea8ca menampilkan 27.308 formula dengan nol kesalahan MathJax; audit desktop dan seluler membuktikan kolom baca terpusat, tanpa luapan halaman, dan matematika lebar menggulir secara lokal. Paket HTML luring tersedia sebagai unduhan tambahan dalam rilis GitHub complete-2026.08.31.',
     supplements: [
       {"id":"metode-aljabar-jilid-2-backend","title":"Backend semantik lengkap","resourceType":"reference","state":"complete","scope":"Arsip backend modular untuk 146 unit dan 6.347 segmen; bukan pembaca utama.","license":"CC BY 4.0; kredit komponen dipertahankan","pages":1,"url":"https://github.com/KokunoYumeto/metode-aljabar-jilid-2-id/releases/download/complete-2026.08.31/02_backend-semantik.zip","zenodo":"","bytes":235654,"sha256":"6fe9db92148b6adb7a2c8cd2bc12eedebffd133ee485f78c3e36ed455f56e9fc"},
       {"id":"metode-aljabar-jilid-2-html-offline-corrected","title":"Pembaca HTML luring terkoreksi","resourceType":"reference","state":"complete","scope":"Paket 31 berkas untuk membaca edisi lengkap tanpa jaringan; pembaca HTML daring tetap rute utama.","license":"CC BY 4.0; kredit komponen dipertahankan","pages":1,"url":"https://github.com/KokunoYumeto/metode-aljabar-jilid-2-id/releases/download/complete-2026.08.31/03_pembaca-html-offline.zip","zenodo":"","bytes":1373063,"sha256":"064dc97e9ae58217622a768f1a989eb316892a607d219211f4be17e6cf44d03c"},
@@ -791,7 +791,7 @@ export const liveCoursePublications = Object.freeze({
     zenodo: '',
     repository: 'https://github.com/KokunoYumeto/advanced-optimization-convex-analysis-id',
     version: 'd90-integrated-2026.08.28+program-nav-2026.09.06',
-    note: 'Edisi terintegrasi Bahasa Indonesia lengkap. GitHub Pages menyajikan halaman isi dan 17 pembaca sebagai HTML langsung; setiap halaman memiliki satu navigasi ke antarmuka program Indonesia dan Inggris serta sumber asli. Zenodo 22543810 mempertahankan 100 berkas terbuka, termasuk 17 salinan HTML luring; seluruh inventaris dibaca kembali secara anonim dan cocok byte demi byte.',
+    note: 'Edisi terintegrasi Bahasa Indonesia lengkap. GitHub Pages menyajikan halaman isi dan 17 pembaca sebagai HTML langsung; setiap halaman memiliki satu navigasi ke antarmuka program Indonesia dan Inggris serta sumber asli.',
   }),
   D100: publication({
     state: 'published',
@@ -800,7 +800,7 @@ export const liveCoursePublications = Object.freeze({
     zenodo: '',
     repository: 'https://github.com/KokunoYumeto/algebraic-geometry-bridge-id',
     version: 'en-v1.0.0+program-nav-2026.09.06',
-    note: 'Edisi Bahasa Indonesia dan Inggris selesai dan terverifikasi publik. GitHub Pages menyediakan pembaca HTML langsung dengan navigasi kembali ke kedua antarmuka program dan tautan sumber asli; Zenodo 22543825 mempertahankan 43 berkas terbuka sebagai unduhan, termasuk 30 unit Kurva Aljabar, 30 unit Bundel, Berkas, dan Kohomologi, dan pendamping editorial varietas-ke-skema. Pembacaan balik anonim membuktikan ukuran dan SHA-256 seluruh berkas.',
+    note: 'Edisi Bahasa Indonesia dan Inggris selesai dan terverifikasi publik. GitHub Pages menyediakan pembaca HTML langsung dengan navigasi kembali ke kedua antarmuka program dan tautan sumber asli; rilis GitHub menyediakan unduhannya, termasuk 30 unit Kurva Aljabar, 30 unit Bundel, Berkas, dan Kohomologi, serta pendamping editorial varietas-ke-skema.',
     supplements: [
       {
         id: 'bgk-units-01-30-corr1',
@@ -816,7 +816,7 @@ export const liveCoursePublications = Object.freeze({
         bytes: 2818047,
         sha256: 'cc696a7f41fc4f7fb89a9e7b9ad261b08bfa91285b1fa29205e51888d806a945',
       },
-      {"id":"original-bridge-corr1","title":"Pendamping Editorial: Dari Varietas ke Skema","resourceType":"companion-reader","state":"complete","scope":"Pendamping editorial 90 halaman: 32 unit, 44 solusi penguasaan baru, 13 rujukan solusi sumber, 12 masalah integratif, satu seam, dan satu capstone.","license":"CC BY-SA 4.0; atribusi dan hak komponen dipertahankan","pages":90,"url":"https://github.com/KokunoYumeto/algebraic-geometry-bridge-id/releases/download/original-bridge-corr1.1/01_Pendamping-Editorial-Varietas-ke-Skema_id-ID_corr1.pdf","zenodo":"","conceptDoi":"https://doi.org/10.5281/zenodo.22059686","bytes":758667,"sha256":"ff24af0ebd8b0775b50d004b84d555a1be90ee89dcb3e33fd520b106ba51000f"},
+      {"id":"original-bridge-corr1","title":"Pendamping Editorial: Dari Varietas ke Skema","resourceType":"companion-reader","state":"complete","scope":"Pendamping editorial 90 halaman: 32 unit, 44 solusi penguasaan baru, 13 rujukan solusi sumber, 12 masalah integratif, satu seam, dan satu capstone.","license":"CC BY-SA 4.0; atribusi dan hak komponen dipertahankan","pages":90,"url":"https://github.com/KokunoYumeto/algebraic-geometry-bridge-id/releases/download/original-bridge-corr1.1/01_Pendamping-Editorial-Varietas-ke-Skema_id-ID_corr1.pdf","zenodo":"","conceptDoi":"","bytes":758667,"sha256":"ff24af0ebd8b0775b50d004b84d555a1be90ee89dcb3e33fd520b106ba51000f"},
       
     ],
     progress: {

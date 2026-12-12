@@ -893,7 +893,7 @@ assert.equal(c130Adapter.mapping_scope, 'reversible_native_course_route_adapter'
 assert.deepEqual(c130Adapter.evidence.map(({ kind }) => kind), ['central_adapter_manifest', 'canonical_admission_receipt', 'learner_route_validation', 'c130_native_metadata_audit', 'c130_native_ledger_validation', 'c130_native_metadata_lock']);
 assert.equal(c130Adapter.evidence[0].sha256, 'cad2922d9bd1facb33cc9d54a9836bb168fe0b8d996d9d4ef2e5d8c26053f239');
 assert.equal(c130Adapter.evidence[1].sha256, 'b311ab7d2a6a86af40174d051fbd8ef273a8536b34f0af77b76e5a1ce9b3397e');
-assert.equal(c130Adapter.evidence[2].sha256, '6d9fa92226d7eee2ab29aba647d3cca0cee80b6cc2ee0bb0e14642216f9c8ae7');
+assert.equal(c130Adapter.evidence[2].sha256, 'da4165ee403096fdfcb6b5abd26e86da4af7c0f6b4c3eda47dfb693acd5f100f');
 assert.equal(byId.C130.layers.learner.tools.length, 3);
 assert.equal(byId.C130.layers.learner.tools[0].href, 'backend/c130/C130.html');
 assert.equal(byId.C130.layers.learner.tools[0].primary, true);
