@@ -72,6 +72,7 @@ for (const role_id of roles) {
       zenodo: entry.course_truth.zenodo,
       reader: entry.course_truth.reader,
     },
+    ...(entry.recorded_at ? { recorded_at: entry.recorded_at } : {}),
   };
   additions.push(role);
 }

@@ -82,21 +82,24 @@ const roles = {
     package: 'backend/course-capsule-v1/adapters/c140-v231',
     twin: `${VALIDATION_DIR}/C140_TWIN.json`,
     spec: 'backend/v2.3/specs/20260907/C140.json',
+    // Re-admitted 11 Dec 2026 from the corrected release v2026.12.11.c140-companion-c5 (companion CC0 1.0); the
+    // deleted Zenodo record is not named, and this role's evidence is dated 11 Dec.
+    recordedAt: '2026-12-11T00:00:00Z',
     title: 'C140 · Statistika Matematis',
     corpus: 'Pendamping Mathematical Statistics / STAT 415 (Bahasa Indonesia)',
     scope: 'Pendamping Mathematical Statistics C5; 39 dokumen native dan ledger hak komponen diproyeksikan tanpa flattening lisensi.',
     original: 'https://online.stat.psu.edu/stat415/',
     repository: 'https://github.com/KokunoYumeto/penn-state-stat-415-id',
-    zenodo: 'https://doi.org/10.5281/zenodo.22208527',
-    edition: 'https://zenodo.org/records/22208527',
+    zenodo: '',
+    edition: 'https://github.com/KokunoYumeto/penn-state-stat-415-id/releases/tag/v2026.12.11.c140-companion-c5',
     reader: 'https://kokunoyumeto.github.io/penn-state-stat-415-id/',
-    version: '2026.08.31-c140-companion-c5',
-    progress: { totalUnits: 39, translationBearingUnits: 39, integrationReadyUnits: 39, canonicalUnits: 39, publicUnits: 39, updatedAt: '2026-08-31' },
+    version: '2026.12.11.c140-companion-c5',
+    progress: { totalUnits: 39, translationBearingUnits: 39, integrationReadyUnits: 39, canonicalUnits: 39, publicUnits: 39, updatedAt: '2026-12-11' },
     note: 'C5 lengkap dan terbuka: 39 dokumen companion, pembaca HTML Pages, backend entities/relations, dan hak komponen tetap terpisah.',
-    onlineHtml: { status: 'verified', format: 'text/html', url: 'https://kokunoyumeto.github.io/penn-state-stat-415-id/', scope: 'whole_course', evidence: { kind: 'owner_public_pages_readback', locator: 'https://github.com/KokunoYumeto/penn-state-stat-415-id', verified_date: '2026-08-31', inventory_count: 259, inventory_bytes: 35170536 } },
+    onlineHtml: { status: 'verified', format: 'text/html', url: 'https://kokunoyumeto.github.io/penn-state-stat-415-id/', scope: 'whole_course', evidence: { kind: 'owner_public_pages_readback', locator: 'https://github.com/KokunoYumeto/penn-state-stat-415-id', verified_date: '2026-12-11', inventory_count: 260, inventory_bytes: 35236257 } },
     limitations: [
       'Lisensi Penn State, companion, dataset, dan komponen simulasi tetap dicatat per komponen; adapter tidak menerapkan satu lisensi payung.',
-      'Zenodo record is the preservation authority; no single PDF reader is claimed for the C5 HTML collection.',
+      'The GitHub release v2026.12.11.c140-companion-c5 holds the C5 source package; no single PDF reader is claimed for the C5 HTML collection.',
       'Machine-readable maps are secondary to the native HTML learner reader.'
     ]
   }
@@ -141,8 +144,8 @@ async function jsonAt(relPath) {
   return { fact, value };
 }
 
-function evidence(kind, fact, extra = {}) {
-  return { kind, locator: fact.path, bytes: fact.bytes, sha256: fact.sha256, verified_date: RECORDED_AT.slice(0, 10), ...extra };
+function evidence(kind, fact, extra = {}, recordedAt = RECORDED_AT) {
+  return { kind, locator: fact.path, bytes: fact.bytes, sha256: fact.sha256, verified_date: recordedAt.slice(0, 10), ...extra };
 }
 
 async function atomicJsonWrite(relPath, value) {
@@ -172,8 +175,8 @@ function deliveryFact(status, format, url, extra = {}) {
 function makeDelivery(role) {
   const ownerEvidence = {
     kind: 'anonymous_native_public_release',
-    locator: role.zenodo,
-    verified_date: role === roles.C140 ? '2026-08-31' : RECORDED_AT.slice(0, 10)
+    locator: role.zenodo || role.edition,
+    verified_date: role === roles.C140 ? '2026-12-11' : RECORDED_AT.slice(0, 10)
   };
   if (role === roles.C140) {
     const html = { ...role.onlineHtml };
@@ -224,9 +227,9 @@ async function main() {
     const packageInfo = packageFacts(packageRoot, report);
     packageInfo.path = role.package;
     const packageEvidence = [
-      evidence('central_adapter_manifest', packageManifest.fact, { package_id: packageRoot.package_id }),
-      evidence('deterministic_twin_validation', twin.fact, { status: report.status, tree_sha256: report.deterministic_ab.tree_sha256, manifest_payload_sha256: report.manifest_payload.sha256 }),
-      evidence('frozen_owner_specification', spec.fact, { unit_count: specification.units.length, source_format: specification.source_format })
+      evidence('central_adapter_manifest', packageManifest.fact, { package_id: packageRoot.package_id }, role.recordedAt),
+      evidence('deterministic_twin_validation', twin.fact, { status: report.status, tree_sha256: report.deterministic_ab.tree_sha256, manifest_payload_sha256: report.manifest_payload.sha256 }, role.recordedAt),
+      evidence('frozen_owner_specification', spec.fact, { unit_count: specification.units.length, source_format: specification.source_format }, role.recordedAt)
     ];
     // Course-capsule evidence has a deliberately closed schema.  Keep the
     // richer package/twin facts in GAP_ADMISSION.json, but project only the
@@ -305,7 +308,8 @@ async function main() {
       spec: { path: item.spec.fact.path, bytes: item.spec.fact.bytes, sha256: item.spec.fact.sha256 },
       course_truth: truth,
       learner_tools: item.learnerTool,
-      common_adapter: { status: 'verified', contract_version: 'course-learning-capability/1', adapter_schema: '2.3.1', package_id: item.report.package_id, record_count: item.report.tables.records, bound_unit_count: item.specification.units.length, payload_files: item.report.manifest_payload.files, payload_sha256: item.report.manifest_payload.sha256, manifest: item.report.manifest, seal: item.report.seal, tree_sha256: item.report.deterministic_ab.tree_sha256, zero_copy_policy: item.packageManifest.value.zero_copy_policy, evidence: item.packageEvidence }
+      common_adapter: { status: 'verified', contract_version: 'course-learning-capability/1', adapter_schema: '2.3.1', package_id: item.report.package_id, record_count: item.report.tables.records, bound_unit_count: item.specification.units.length, payload_files: item.report.manifest_payload.files, payload_sha256: item.report.manifest_payload.sha256, manifest: item.report.manifest, seal: item.report.seal, tree_sha256: item.report.deterministic_ab.tree_sha256, zero_copy_policy: item.packageManifest.value.zero_copy_policy, evidence: item.packageEvidence },
+      ...(role.recordedAt ? { recorded_at: role.recordedAt } : {})
     };
   }
   nextOverrides.recorded_date = RECORDED_AT.slice(0, 10);
