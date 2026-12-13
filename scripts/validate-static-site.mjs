@@ -1838,8 +1838,8 @@ const d100EnglishReadback = await readJson('docs/en/courses/D100/D100_ENGLISH_RE
 assert.equal(d100EnglishReadback.schema, 'd100-english-reader-public-readback-v1');
 assert.equal(d100EnglishReadback.status, 'pass');
 assert.equal(d100EnglishReadback.authentication, 'anonymous');
-assert.equal(d100EnglishReadback.deployment.commit, 'a241226a492c69af94fd4668a7016da25be935c8');
-assert.equal(d100EnglishReadback.deployment.tree, 'e58481d10abcdb23cdd786d42d44de27b9480a40');
+assert.equal(d100EnglishReadback.deployment.commit, '48347ad642fa894630c411239f3b5ebf81940ba8');
+assert.equal(d100EnglishReadback.deployment.tree, '62959fcd5bcc3503ea2673e499002734d1f373a3');
 assert.equal(d100EnglishReadback.scope.files_checked, 478);
 assert.equal(d100EnglishReadback.scope.exact_files, 478);
 assert.equal(d100EnglishReadback.scope.failures, 0);

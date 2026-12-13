@@ -24,9 +24,10 @@ DEFAULT_RECEIPT = COURSE_ROOT / "D100_ENGLISH_READER_PUBLIC_READBACK_V1.json"
 BASE_URL = "https://kokunoyumeto.github.io/program-matematika-indonesia/en/courses/D100/"
 LANDING_URL = "https://kokunoyumeto.github.io/program-matematika-indonesia/en/"
 OWNER_READER_URL = "https://kokunoyumeto.github.io/algebraic-geometry-bridge-id/en/"
-EXPECTED_COMMIT = "a241226a492c69af94fd4668a7016da25be935c8"
-EXPECTED_TREE = "e58481d10abcdb23cdd786d42d44de27b9480a40"
-EXPECTED_RUN_ID = 33978057621
+OVERLAY_PATH = REPO_ROOT / "backend" / "authority" / "central-course-surface-navigation-overlay-v1.json"
+EXPECTED_COMMIT = "48347ad642fa894630c411239f3b5ebf81940ba8"
+EXPECTED_TREE = "62959fcd5bcc3503ea2673e499002734d1f373a3"
+EXPECTED_RUN_ID = 49153347221
 
 
 def sha256_bytes(data: bytes) -> str:
@@ -69,7 +70,9 @@ def check_one(expected: dict[str, object], cache_key: str) -> dict[str, object]:
             and actual_bytes == expected["bytes"]
             and actual_sha256 == expected["sha256"]
         )
+        overlay = {key: expected[key] for key in ("central_surface_overlay_source_body",) if key in expected}
         return {
+            **overlay,
             "path": logical,
             "url": url,
             "http_status": status,
@@ -123,6 +126,28 @@ def main() -> int:
         "README.md",
         "RIGHTS_AND_ATTRIBUTION.md",
     ]
+    # A page that carries the central program navigation is served as the overlay record's hosted surface; the
+    # record's source body must be the mirror manifest's row (the stager records the reader without that overlay).
+    overlay_record = json.loads(OVERLAY_PATH.read_text(encoding="utf-8"))
+    hosted = {
+        entry["document"][len("docs/en/courses/D100/"):]: entry
+        for entry in overlay_record["files"]
+        if entry.get("state") == "current" and entry["document"].startswith("docs/en/courses/D100/")
+    }
+    overlaid = 0
+    for row in reader_rows:
+        entry = hosted.get(row["path"])
+        if entry is None:
+            continue
+        if {key: entry["source_body"][key] for key in ("bytes", "sha256")} != {"bytes": row["bytes"], "sha256": row["sha256"]}:
+            print("D100 English public readback: FAIL: overlay source body is not the mirror manifest row", file=sys.stderr)
+            return 1
+        row["central_surface_overlay_source_body"] = {"bytes": row["bytes"], "sha256": row["sha256"]}
+        row["bytes"], row["sha256"] = entry["hosted_surface"]["bytes"], entry["hosted_surface"]["sha256"]
+        overlaid += 1
+    if overlaid != len(hosted):
+        print("D100 English public readback: FAIL: an overlaid page is not in the mirror manifest", file=sys.stderr)
+        return 1
     expected = reader_rows + [file_fact(COURSE_ROOT / name, name) for name in control_names]
     if len(expected) != 478 or len({row["path"] for row in expected}) != len(expected):
         print("D100 English public readback: FAIL: expected course closure changed", file=sys.stderr)
@@ -184,6 +209,12 @@ def main() -> int:
             "failures": len(failures),
         },
         "landing_page": landing,
+        "central_surface_overlay": {
+            "record": file_fact(OVERLAY_PATH, OVERLAY_PATH.relative_to(REPO_ROOT).as_posix()),
+            "documents": overlaid,
+            "rule": "a page carrying the central program navigation is served as the record's hosted surface, "
+                    "whose source body is the mirror manifest's row",
+        },
         "files": results,
         "invariants": {
             "every_course_file_http_200": not failures and all(row["http_status"] == 200 for row in results),
