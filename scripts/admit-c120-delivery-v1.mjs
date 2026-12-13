@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { relocateRemovedRecordEvidence } from './removed-record-evidence-v1.mjs';
 import {readFile, writeFile} from 'node:fs/promises';
 import {dirname, resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -36,5 +37,5 @@ overrides.courses.C120 = {
   },
 };
 assert.deepEqual(Object.fromEntries(Object.entries(overrides.courses).filter(([key]) => key !== 'C120')), other);
-await writeFile(path, JSON.stringify(overrides, null, 2) + '\n');
+await writeFile(path, JSON.stringify(relocateRemovedRecordEvidence(overrides), null, 2) + '\n');
 console.log(JSON.stringify({state: 'pass', role: 'C120', public_files: files.size, native_books_changed: false, other_roles_unchanged: true}));

@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { relocateRemovedRecordEvidence } from './removed-record-evidence-v1.mjs';
 import {createHash} from 'node:crypto';
 import {mkdir, readFile, writeFile} from 'node:fs/promises';
 import {dirname, resolve} from 'node:path';
@@ -554,8 +555,8 @@ for (const [path, bytes] of staged) {
   await writeFile(resolve(root, path), bytes);
   assert.deepEqual(await identity(path), bufferIdentity(path, bytes));
 }
-await writeFile(resolve(root, target), `${JSON.stringify(overrides, null, 2)}\n`);
-await writeFile(resolve(root, learnerTarget), `${JSON.stringify(learner, null, 2)}\n`);
+await writeFile(resolve(root, target), `${JSON.stringify(relocateRemovedRecordEvidence(overrides), null, 2)}\n`);
+await writeFile(resolve(root, learnerTarget), `${JSON.stringify(relocateRemovedRecordEvidence(learner), null, 2)}\n`);
 
 console.log(JSON.stringify({
   state: 'pass',

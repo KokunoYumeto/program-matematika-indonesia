@@ -436,8 +436,8 @@ assert.equal(d120Manifest.reader.file_count, 60);
 assert.equal(d120Manifest.reader.files.length, 60);
 // 19 Nov 2026: D120 unit 01 restaged (dead archive record rehomed to GitHub, Turing Way links restored).
 // 11 Dec 2026: D120 restaged from the corrected release v2026.12.11 (CC0 1.0 for the course's own material).
-assert.equal(d120Manifest.reader.bytes, 2_873_775);
-assert.equal(d120Manifest.reader.aggregate_sha256, '10731413bdea4693a9db64b5268dbf1c437cc9525476c20750baa6aea0eeb864');
+assert.equal(d120Manifest.reader.bytes, 2_848_560);  // 13 Dec 2026: as staged by stage_d120_public_html_v1.py (source bodies; the central overlay is checked page by page)
+assert.equal(d120Manifest.reader.aggregate_sha256, '147bf21b634a96db7186795e3d76bf5a9d4333ddb94b5c9ea5c521f7d266b0c5');
 let d120Bytes = 0;
 const d120Aggregate = createHash('sha256');
 for (const row of d120Manifest.reader.files) {
@@ -464,8 +464,8 @@ assert.equal(d100EnglishManifest.course_id, 'D100');
 assert.equal(d100EnglishManifest.locale, 'en');
 assert.equal(d100EnglishManifest.reader.file_count, 474);
 assert.equal(d100EnglishManifest.reader.files.length, 474);
-assert.equal(d100EnglishManifest.reader.bytes, 50_947_956);
-assert.equal(d100EnglishManifest.reader.aggregate_sha256, '882f8f9109b6d9fcd606554de1dae55ac03e3c4d7f0d252eec4c1822fff1dc29');
+assert.equal(d100EnglishManifest.reader.bytes, 50_800_704);  // 13 Dec 2026: staged from release en-v1.0.1 (stage_d100_english_public_html_v1.py)
+assert.equal(d100EnglishManifest.reader.aggregate_sha256, '2687197e89faae9d7b0b44ca8965e257bc95345bc62decbd249c155cba86e4dc');
 let d100EnglishBytes = 0;
 const d100EnglishAggregate = createHash('sha256');
 for (const row of d100EnglishManifest.reader.files) {

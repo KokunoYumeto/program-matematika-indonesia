@@ -704,14 +704,25 @@ assert.equal(
 // SHA-256 checked against this readback) from the GitHub release d40-complete-2026.08.31; the record and
 // its DOI stay only as evidence.
 const d40DoiUrl = '';
-const d40EvidenceFileUrl = (fileName) => `${d40Readback.public_record_url}/files/${encodeURIComponent(fileName)}?download=1`;
+// Main's rule of 12 Dec 2026: evidence that named the deleted record names the 12 Dec anonymous readback of the GitHub
+// file with the SHA-256 this readback checked; this readback stays beside it as earlier_verification (date, SHA-256).
+const removedRecordEvidenceReadback = JSON.parse(await readFile(resolve(project, 'backend/authority/removed-record-evidence-readback-20261212.json'), 'utf8'));
+const assertD40Relocated = (evidence, readbackFile, url, label) => {
+  assert.equal(evidence.locator, url, `D40 ${label} evidence locator is not the GitHub copy of the verified file.`);
+  assert.equal(evidence.verified_date, removedRecordEvidenceReadback.date, `D40 ${label} evidence date drifted.`);
+  assert.equal(evidence.earlier_verification?.verified_date, d40Readback.generated_utc.slice(0, 10), `D40 ${label} earlier verification date drifted.`);
+  assert.equal(evidence.earlier_verification?.sha256, readbackFile.anonymous_download.sha256, `D40 ${label} earlier verification SHA-256 drifted.`);
+  const row = removedRecordEvidenceReadback.rows.find((candidate) => candidate.url === url);
+  assert.ok(row && row.http_status === 200 && row.matches_earlier_verification === true
+    && row.sha256 === readbackFile.anonymous_download.sha256, `D40 ${label}: no 12 Dec readback of ${url} with the verified bytes.`);
+};
 const d40RecordFileUrl = (fileName) => `https://github.com/KokunoYumeto/program-matematika-indonesia/releases/download/d40-complete-2026.08.31/${encodeURIComponent(fileName)}`;
 const d40PdfReadback = d40ReadbackFiles['PERSAMAAN_DIFERENSIAL_PARSIAL_DIONNE_ID_LENGKAP.pdf'];
 const d40ZipReadback = d40ReadbackFiles['D40_COMPLETE_ID_20260831.zip'];
 const d40ManifestReadback = d40ReadbackFiles['RELEASE_MANIFEST.json'];
 const d40PdfUrl = d40RecordFileUrl(d40PdfReadback.filename);
 const d40ZipUrl = d40RecordFileUrl(d40ZipReadback.filename);
-const d40ManifestUrl = d40EvidenceFileUrl(d40ManifestReadback.filename);
+const d40ManifestUrl = d40RecordFileUrl(d40ManifestReadback.filename);
 const d40FederationById = Object.fromEntries(d40.layers.federation.components.map((component) => [component.id, component]));
 
 assert.equal(d40.course_native.zenodo, d40DoiUrl, 'D40 native DOI URL drifted from independent readback.');
@@ -746,7 +757,7 @@ assert.equal(Object.keys(d40AdapterEvidenceByKind).length, 4);
 assert.equal(d40AdapterEvidenceByKind.course_native_release_manifest.file_name, d40ManifestReadback.filename);
 assert.equal(d40AdapterEvidenceByKind.course_native_release_manifest.bytes, d40ManifestReadback.anonymous_download.bytes);
 assert.equal(d40AdapterEvidenceByKind.course_native_release_manifest.sha256, d40ManifestReadback.anonymous_download.sha256);
-assert.equal(d40AdapterEvidenceByKind.course_native_release_manifest.locator, d40ManifestUrl);
+assertD40Relocated(d40AdapterEvidenceByKind.course_native_release_manifest, d40ManifestReadback, d40ManifestUrl, 'release manifest');
 for (const [kind, relativePath] of Object.entries({
   central_adapter_manifest: 'backend/course-capsule-v1/adapters/d40-capability-v1/manifest.json',
   deterministic_validation_receipt: 'backend/course-capsule-v1/adapters/d40-capability-v1/validation.json',
@@ -759,13 +770,13 @@ for (const [kind, relativePath] of Object.entries({
   );
 }
 
-for (const [label, evidence] of [
-  ['course', d40.evidence[0]],
-  ['learner primary', d40.layers.learner.primary.evidence],
-  ['learner PDF', d40.layers.learner.pdf.evidence],
-  ['learner portable HTML', d40.layers.learner.portable_html.evidence],
+for (const [label, evidence, readbackFile, url] of [
+  ['course', d40.evidence[0], d40PdfReadback, d40PdfUrl],
+  ['learner primary', d40.layers.learner.primary.evidence, d40PdfReadback, d40PdfUrl],
+  ['learner PDF', d40.layers.learner.pdf.evidence, d40PdfReadback, d40PdfUrl],
+  ['learner portable HTML', d40.layers.learner.portable_html.evidence, d40ZipReadback, d40ZipUrl],
 ]) {
-  assert.equal(evidence.locator, d40Readback.public_record_url, `D40 ${label} evidence locator drifted from independent readback.`);
+  assertD40Relocated(evidence, readbackFile, url, label);
 }
 assert.equal(d40.layers.educator.evidence[0].locator, 'https://kokunoyumeto.github.io/program-matematika-indonesia/backend/d40/D40-pengajar.html');
 assert.equal(d40.layers.educator.evidence[0].bytes, d40.layers.educator.resources.find((row) => row.id === 'D40:educator-hub-v1').bytes);
@@ -872,11 +883,11 @@ assert.equal(c80Adapter.mapping_scope, 'reversible_native_course_route_adapter')
 assert.deepEqual(c80Adapter.evidence.map(({ kind }) => kind), ['central_adapter_manifest', 'canonical_admission_receipt', 'learner_route_validation']);
 assert.equal(c80Adapter.evidence[0].sha256, '01974670c902a50d3e0166214f665286e0030a270a781a56413976be52ca4b01');
 assert.equal(c80Adapter.evidence[1].sha256, '2a86c41e92f9c9ef7e215448967998504bd4c16e7ba8e680d795d155aebef9a7');
-assert.equal(c80Adapter.evidence[2].sha256, '78971ddf68564c377467061a19e51d6bf77205345202dcbbcb7b808bf49857f3');
+assert.equal(c80Adapter.evidence[2].sha256, 'cb52b920c9be4b018539bd5174dfeebee6ab03e16201f01bb3e47b0120eb1473');
 assert.equal(byId.C80.layers.learner.tools.length, 2);
 const c80Reader=byId.C80.layers.learner.tools.find(tool=>tool.href==='backend/openlogic/C80.html');
 assert.equal(c80Reader.primary, true);
-assert.equal(c80Reader.resource.sha256, '3117efa90db795613739a538dc09338b7245b4a2c0bfa61d59e36de056f0018d');
+assert.equal(c80Reader.resource.sha256, 'c4fa91d5c68f4f8d9fb55f0c44a8cefd2eb42d04762560643b69cc611c502fbc');
 const c80Route=JSON.parse(await readFile(resolve(project,c80Reader.resource.path),'utf8'));
 assert.equal(c80Route.teacher_assignment_action.id,'../openlogic-teacher/C80.teacher.html');
 assert.equal(c80Route.teacher_assignment_action.en,'../openlogic-teacher/C80.teacher.en.html');
@@ -893,7 +904,7 @@ assert.equal(c130Adapter.mapping_scope, 'reversible_native_course_route_adapter'
 assert.deepEqual(c130Adapter.evidence.map(({ kind }) => kind), ['central_adapter_manifest', 'canonical_admission_receipt', 'learner_route_validation', 'c130_native_metadata_audit', 'c130_native_ledger_validation', 'c130_native_metadata_lock']);
 assert.equal(c130Adapter.evidence[0].sha256, 'cad2922d9bd1facb33cc9d54a9836bb168fe0b8d996d9d4ef2e5d8c26053f239');
 assert.equal(c130Adapter.evidence[1].sha256, 'b311ab7d2a6a86af40174d051fbd8ef273a8536b34f0af77b76e5a1ce9b3397e');
-assert.equal(c130Adapter.evidence[2].sha256, 'da4165ee403096fdfcb6b5abd26e86da4af7c0f6b4c3eda47dfb693acd5f100f');
+assert.equal(c130Adapter.evidence[2].sha256, '752b8b5e15a21eddcfa270c67d3bef05fed4df214825a113cc63a801a618e070');
 assert.equal(byId.C130.layers.learner.tools.length, 3);
 assert.equal(byId.C130.layers.learner.tools[0].href, 'backend/c130/C130.html');
 assert.equal(byId.C130.layers.learner.tools[0].primary, true);

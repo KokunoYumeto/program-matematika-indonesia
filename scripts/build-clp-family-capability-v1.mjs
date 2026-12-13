@@ -65,7 +65,7 @@ for (const action of source.actions) {
   assert.equal(action.license, 'CC BY-NC-SA 4.0');
   assert.equal(action.offline.dependency_free_after_download, true);
   assert.equal(action.offline.post_download_reading_is_offline, true);
-  assert.match(action.url, /^https:\/\/zenodo\.org\/records\/[0-9]+\/files\//u);
+  assert.match(action.url, /^https:\/\/github\.com\/KokunoYumeto\/[a-z0-9-]+\/releases\/download\//u); // the records named until Nov 2026 were deleted; the same files are on GitHub
   assert.match(action.sha256, /^[a-f0-9]{64}$/u);
   assert.ok(Number.isSafeInteger(action.bytes) && action.bytes > 0);
   assert.ok(Number.isSafeInteger(action.pages) && action.pages > 0);

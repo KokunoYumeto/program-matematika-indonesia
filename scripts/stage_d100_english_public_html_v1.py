@@ -46,8 +46,8 @@ from central_surface_navigation_overlay_v1 import (
 
 SOURCE_REPOSITORY = "https://github.com/KokunoYumeto/algebraic-geometry-bridge-id"
 SOURCE_HOSTED_READER = "https://kokunoyumeto.github.io/algebraic-geometry-bridge-id/en/"
-SOURCE_ZENODO = "https://doi.org/10.5281/zenodo.22340270"
-SOURCE_RELEASE_TAG = "en-v1.0.0"
+SOURCE_RELEASE_TAG = "en-v1.0.1"
+SOURCE_RELEASE_URL = "https://github.com/KokunoYumeto/algebraic-geometry-bridge-id/releases/tag/en-v1.0.1"
 CENTRAL_READER = "https://kokunoyumeto.github.io/program-matematika-indonesia/en/courses/D100/reader/"
 
 
@@ -115,8 +115,8 @@ def build_manifest(source: Path, destination: Path) -> dict[str, object]:
         "source_authority": {
             "repository_url": SOURCE_REPOSITORY,
             "hosted_reader_url": SOURCE_HOSTED_READER,
-            "zenodo_version_doi": SOURCE_ZENODO,
             "release_tag": SOURCE_RELEASE_TAG,
+            "release_url": SOURCE_RELEASE_URL,
             "source_commit": SOURCE_COMMIT,
             "source_tree": SOURCE_TREE,
             "git_tree_validation": git_tree,
@@ -171,8 +171,9 @@ def build_manifest(source: Path, destination: Path) -> dict[str, object]:
         "rights": {
             "boundary": "component-specific",
             "course_text_and_english_derivative": "CC-BY-SA-4.0 with attribution and change notices",
+            "editorial_companion": "own text (front matter, bridge, integrative problems, capstone) CC0-1.0; mastery sections (Brenner's exercises in translation, with their solutions) CC-BY-SA-4.0",
             "third_party_media": "component-specific rights preserved in reader/rights/authority",
-            "build_and_qa_code": "MIT where stated by the source edition",
+            "build_and_qa_code": "CC0-1.0 as stated by the source edition (scripts produced by AI)",
             "frozen_notice": "reader/rights/LICENSE.md",
             "central_clarification": "../RIGHTS_AND_ATTRIBUTION.md",
             "umbrella_relicensing_claimed": False,
@@ -180,6 +181,7 @@ def build_manifest(source: Path, destination: Path) -> dict[str, object]:
         "provenance": {
             "model": "OpenAI Codex gpt-5.6-sol, Ultra.",
             "operation": "central hosting of an already completed English edition with a deterministic program-navigation shell",
+            "rebuilt_from_corrected_release": "en-v1.0.1, by Claude Opus 5.5 (Anthropic) at effort max, 2026-12-13",
             "source_authorship_preserved": True,
             "endorsement_claimed": False,
         },
@@ -211,8 +213,8 @@ def build_receipt(
         "source": {
             "repository": SOURCE_REPOSITORY,
             "hosted_reader": SOURCE_HOSTED_READER,
-            "zenodo_version_doi": SOURCE_ZENODO,
             "release_tag": SOURCE_RELEASE_TAG,
+            "release_url": SOURCE_RELEASE_URL,
             "source_commit": SOURCE_COMMIT,
             "source_tree": SOURCE_TREE,
             "file_count": EXPECTED_FILES,

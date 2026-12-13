@@ -16,7 +16,9 @@ from jsonschema import Draft202012Validator, FormatChecker
 
 REPO = Path(__file__).resolve().parents[1]
 WORKSPACE = REPO.parents[2]
-PACKAGE = REPO / "backend/research/educational-access-v0.1.0"
+# The current release; v0.1.0 is frozen and superseded (backend/authority/supersessions-20261213.json), and its schema
+# is the copy in its own folder.
+PACKAGE = REPO / "backend/research/educational-access-v0.1.1"
 PUBLIC = REPO / "docs/data/educational-access.json"
 SCHEMA = REPO / "schemas/educational-access-federation-v1.schema.json"
 NAMESPACE = uuid.UUID("7790e70a-ae6d-5cf3-b7f5-c53d7d4c0fbd")
@@ -32,13 +34,18 @@ def canonical(obj: Any) -> str:
 
 
 def main() -> int:
+    global PACKAGE, PUBLIC, SCHEMA
     parser = argparse.ArgumentParser()
     parser.add_argument(
         "--require-live-source-replay",
         action="store_true",
         help="Fail if the mutable workspace paths no longer equal this frozen package's source facts.",
     )
+    parser.add_argument("--package", type=Path, default=PACKAGE)
+    parser.add_argument("--public-json", type=Path, default=PUBLIC)
+    parser.add_argument("--schema", type=Path, default=SCHEMA)
     args = parser.parse_args()
+    PACKAGE, PUBLIC, SCHEMA = args.package.resolve(), args.public_json.resolve(), args.schema.resolve()
     errors: list[str] = []
     package = json.loads((PACKAGE / "federation.json").read_text(encoding="utf-8"))
     schema = json.loads(SCHEMA.read_text(encoding="utf-8"))
@@ -195,7 +202,7 @@ def main() -> int:
 
     report = {
         "schema_id": "interlanguage/educational-access-federation-validation/v1",
-        "recorded_at": RECORDED_AT,
+        "recorded_at": package.get("recorded_at", RECORDED_AT),
         "result": "pass" if not errors else "fail",
         "schema_validation": "pass" if not any(item.startswith("schema:") for item in errors) else "fail",
         "records": len(all_records),

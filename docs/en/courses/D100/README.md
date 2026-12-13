@@ -1,9 +1,8 @@
 # D100 — Algebraic Geometry Bridge
 
 This directory hosts the complete English reader set for the D100 course in the
-public mathematics-program site: the release en-v1.0.0 of the English edition,
-with the program navigation and the rights statements of the edition's
-repository.
+public mathematics-program site: the release en-v1.0.1 of the English edition,
+with the program navigation.
 
 - [Open the reader index](reader/index.html)
 - [Algebraic Curves — Units 1–30](reader/ak.html)

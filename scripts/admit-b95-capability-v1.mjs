@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { relocateRemovedRecordEvidence } from './removed-record-evidence-v1.mjs';
 import { createHash } from 'node:crypto';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
@@ -788,8 +789,8 @@ assert.ok(
 );
 
 const authorityWrites = new Map([
-  [integrationTarget, jsonBytes(overrides)],
-  [learnerDeliveryTarget, jsonBytes(learnerDelivery)],
+  [integrationTarget, jsonBytes(relocateRemovedRecordEvidence(overrides))],
+  [learnerDeliveryTarget, jsonBytes(relocateRemovedRecordEvidence(learnerDelivery))],
   [learnerToolsTarget, jsonBytes(learnerTools)],
 ]);
 const mutationTargets = [...staged.keys(), ...authorityWrites.keys()];

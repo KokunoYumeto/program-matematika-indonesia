@@ -1085,14 +1085,15 @@ def build(inputs: BuildInputs) -> tuple[list[dict[str, Any]], dict[str, Any], li
     edu_records_manifest_row = next(
         row for row in educational_manifest["files"] if row.get("path") == "records.jsonl"
     )
-    research_semantic_key = "research-support:educational-access:0.1.0"
+    educational_version = educational_manifest["dataset_version"]
+    research_semantic_key = f"research-support:educational-access:{educational_version}"
     dataset_records.append(
         make_record(
             "dataset",
             research_semantic_key,
             {
                 "dataset_kind": "research_support",
-                "corpus_id": "educational-access-v0.1.0",
+                "corpus_id": f"educational-access-v{educational_version}",
                 "canonical_owner_locator": f"{educational_locator}/manifest.json",
                 "canonical_owner_state": "project_authority",
                 "course_ids": sorted(catalog_by_id),

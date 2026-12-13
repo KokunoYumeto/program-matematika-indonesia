@@ -15,6 +15,7 @@ import csv
 import hashlib
 import json
 import shutil
+import sys
 import uuid
 from pathlib import Path
 from typing import Any
@@ -78,6 +79,32 @@ retroactively invalidate an already frozen package.
 ```powershell
 python -B scripts/build-educational-access-federation-v1.py
 python -B scripts/validate-educational-access-federation-v1.py --require-live-source-replay
+```
+"""
+
+SUCCESSOR_README = """# Educational-access research federation {version}
+
+Release {version} carries release {predecessor} forward. Its curriculum rows
+no longer link to the archive records on Zenodo, which were deleted on
+3 November 2026: a link to a file of such a record goes to the GitHub release
+asset with the same SHA-256, a link to a record goes to that record's GitHub
+release, a learner start link without such a copy goes to the course's reader,
+or else to its edition, in the seed catalogue, and the DOI-archive field
+`zenodo_url` is empty. Rows that changed carry this release's recording time;
+every other record, the source facts and the table statuses are those of
+{predecessor}, which is kept unchanged in
+`backend/research/educational-access-v{predecessor}`.
+
+The package holds {records} typed, stable records across {tables} materialized
+tables, with lossless JSONL and CSV projections, exact source facts,
+foreign-key checks, and a public compact JSON projection at
+`docs/data/educational-access.json`. Tables declared but not yet materialized
+are listed in `federation.json` under `table_statuses`; their absence means
+active research not yet materialized, never zero evidence.
+
+```powershell
+python -B scripts/build-educational-access-federation-v1.py --successor-of backend/research/educational-access-v{predecessor} --dataset-version {version} --recorded-at {recorded_at} --catalog {catalog} --package-root backend/research/educational-access-v{version}
+python -B scripts/validate-educational-access-federation-v1.py --package backend/research/educational-access-v{version}
 ```
 """
 
@@ -494,6 +521,11 @@ def safe_replace_dir(path: Path) -> None:
 
 def write_package(package_root: Path, public_json: Path, schema_path: Path) -> None:
     tables, source_facts, table_statuses = build_records()
+    write_tables(package_root, public_json, schema_path, tables, source_facts, table_statuses)
+
+
+def write_tables(package_root: Path, public_json: Path, schema_path: Path, tables, source_facts, table_statuses,
+                 readme: str = README_TEXT) -> None:
     schema = make_schema()
     schema_path.parent.mkdir(parents=True, exist_ok=True)
     schema_path.write_bytes(canonical(schema))
@@ -501,7 +533,7 @@ def write_package(package_root: Path, public_json: Path, schema_path: Path) -> N
     (package_root / "data").mkdir()
     (package_root / "csv").mkdir()
     (package_root / "schema").mkdir()
-    (package_root / "README.md").write_text(README_TEXT, encoding="utf-8", newline="\n")
+    (package_root / "README.md").write_text(readme, encoding="utf-8", newline="\n")
     (package_root / "schema/educational-access-federation-v1.schema.json").write_bytes(canonical(schema))
 
     package = {
@@ -573,9 +605,9 @@ def write_package(package_root: Path, public_json: Path, schema_path: Path) -> N
             "rankingBoundary": "The 94 recommendations are a completed seed register. The active study's deduplicated Top 10 and Top 100 are not yet populated.",
         },
         "downloads": {
-            "federation": "https://raw.githubusercontent.com/KokunoYumeto/program-matematika-indonesia/main/backend/research/educational-access-v0.1.0/federation.json",
-            "recordsJsonl": "https://raw.githubusercontent.com/KokunoYumeto/program-matematika-indonesia/main/backend/research/educational-access-v0.1.0/records.jsonl",
-            "recordsCsv": "https://raw.githubusercontent.com/KokunoYumeto/program-matematika-indonesia/main/backend/research/educational-access-v0.1.0/records.csv",
+            "federation": f"https://raw.githubusercontent.com/KokunoYumeto/program-matematika-indonesia/main/backend/research/{package_root.name}/federation.json",
+            "recordsJsonl": f"https://raw.githubusercontent.com/KokunoYumeto/program-matematika-indonesia/main/backend/research/{package_root.name}/records.jsonl",
+            "recordsCsv": f"https://raw.githubusercontent.com/KokunoYumeto/program-matematika-indonesia/main/backend/research/{package_root.name}/records.csv",
         },
     }
     public_json.parent.mkdir(parents=True, exist_ok=True)
@@ -599,13 +631,65 @@ def write_package(package_root: Path, public_json: Path, schema_path: Path) -> N
     print(json.dumps({"result": "built", "package": str(package_root), "records": len(all_records), "tables": manifest["table_counts"], "public_json": str(public_json)}, ensure_ascii=False))
 
 
+def successor_tables(frozen_root: Path, catalog_path: Path, recorded_at: str):
+    """The tables of a frozen release, with the curriculum rows' links to our deleted archive records replaced.
+
+    A file link goes to the GitHub release asset with the same SHA-256, a record link to the record's GitHub release
+    (scripts/removed_record_links_v1.py); the DOI-archive field zenodo_url is emptied; a learner start link without a
+    GitHub copy takes the course's reader, or else its edition, in the seed catalogue. Changed rows are recorded at recorded_at; every other
+    row is the frozen row. Records of others (ids below 21,000,000) are left alone."""
+    sys.path.insert(0, str(REPO / "scripts"))
+    from removed_record_links_v1 import count_removed_record_links, removed_record_successor
+
+    frozen = json.loads((frozen_root / "federation.json").read_text(encoding="utf-8"))
+    catalog = json.loads(catalog_path.read_text(encoding="utf-8"))
+    starts = {course["id"]: course.get("reader") or course.get("edition") or None for course in catalog["courses"]}
+    changed = 0
+    for row in frozen["tables"]["curriculum_resources"]:
+        payload = row["payload"]
+        before = json.dumps(payload, sort_keys=True)
+        if removed_record_successor(payload.get("zenodo_url") or "") is not None:
+            payload["zenodo_url"] = None
+        successor = removed_record_successor(payload.get("archive_url") or "")
+        if successor is not None:
+            payload["archive_url"] = successor or None
+        successor = removed_record_successor(payload.get("learner_start_url") or "")
+        if successor is not None:
+            payload["learner_start_url"] = successor or starts.get(payload["course_key"])
+        if json.dumps(payload, sort_keys=True) != before:
+            row["recorded_at"] = recorded_at
+            changed += 1
+    left = count_removed_record_links(json.dumps(frozen, ensure_ascii=False))
+    assert left == 0, f"{left} links to deleted records of ours remain"
+    return frozen["tables"], frozen["source_facts"], frozen["table_statuses"], changed
+
+
 def main() -> int:
+    global DATASET_VERSION, RECORDED_AT
     parser = argparse.ArgumentParser()
     parser.add_argument("--package-root", type=Path, default=REPO / "backend/research/educational-access-v0.1.0")
     parser.add_argument("--public-json", type=Path, default=REPO / "docs/data/educational-access.json")
     parser.add_argument("--schema-path", type=Path, default=REPO / "schemas/educational-access-federation-v1.schema.json")
+    parser.add_argument("--successor-of", type=Path, help="frozen release whose tables the new release carries forward")
+    parser.add_argument("--dataset-version", help="version of the successor release")
+    parser.add_argument("--recorded-at", help="recording time of the successor release")
+    parser.add_argument("--catalog", type=Path, help="seed catalogue whose readers, or else editions, replace learner start links without a copy")
     args = parser.parse_args()
-    write_package(args.package_root.resolve(), args.public_json.resolve(), args.schema_path.resolve())
+    package_root = args.package_root.resolve()
+    if (package_root / "manifest.json").exists():
+        raise SystemExit(f"{package_root.name} is a release; a release is never rewritten (build a successor instead)")
+    if args.successor_of is None:
+        write_package(package_root, args.public_json.resolve(), args.schema_path.resolve())
+        return 0
+    assert args.dataset_version and args.recorded_at and args.catalog, "--successor-of needs --dataset-version, --recorded-at and --catalog"
+    DATASET_VERSION, RECORDED_AT = args.dataset_version, args.recorded_at
+    tables, facts, statuses, changed = successor_tables(args.successor_of.resolve(), args.catalog.resolve(), args.recorded_at)
+    readme = SUCCESSOR_README.format(
+        version=args.dataset_version, predecessor=args.successor_of.resolve().name.removeprefix("educational-access-v"),
+        records=sum(len(rows) for rows in tables.values()), tables=len(tables), recorded_at=args.recorded_at,
+        catalog=args.catalog.resolve().relative_to(REPO).as_posix())
+    write_tables(package_root, args.public_json.resolve(), args.schema_path.resolve(), tables, facts, statuses, readme)
+    print(json.dumps({"successor_of": args.successor_of.resolve().name, "dataset_version": DATASET_VERSION, "changed_rows": changed}))
     return 0
 
 

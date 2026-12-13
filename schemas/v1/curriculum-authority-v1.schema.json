@@ -107,6 +107,9 @@
           }, {
             "if": { "properties": { "version": { "const": "0.64.0" } }, "required": ["version"] },
             "then": { "properties": { "backend": { "required": ["federationV22", "capabilityContractV1", "assessmentInventoryV1", "learnerStateV1"] } } }
+          }, {
+            "if": { "properties": { "version": { "const": "0.64.1" } }, "required": ["version"] },
+            "then": { "properties": { "backend": { "required": ["federationV22", "capabilityContractV1", "assessmentInventoryV1", "learnerStateV1"] } } }
           }]
         },
         "topics": { "type": "array", "minItems": 8, "maxItems": 8, "uniqueItems": true, "items": { "type": "string", "minLength": 1 } },
@@ -140,6 +143,7 @@
             "snapshot_date": { "type": "string", "format": "date" },
             "zenodo_record_id": { "type": "integer", "minimum": 1 },
             "successor_readback": { "$ref": "#/$defs/fileBinding" },
+            "supersession_record": { "$ref": "#/$defs/fileBinding" },
             "method": {
               "enum": [
                 "deterministic_release_overlay_preserving_curriculum_and_native_backend_authority",
@@ -151,7 +155,8 @@
                 "verified_owner_successor_admission_d40_html_reader_and_o001_assessment_inventory",
                 "verified_d60_mastery_complete_two_lab_checkpoint_and_student_reader_admission",
                 "verified_v062_semantic_currency_complete_course_routes_and_learner_state_admission",
-                "deleted_zenodo_records_replaced_by_github_successors_and_doi_archive_fields_emptied"
+                "deleted_zenodo_records_replaced_by_github_successors_and_doi_archive_fields_emptied",
+                "educational_access_successor_release_bound_in_place_of_an_edited_release"
               ]
             }
           }

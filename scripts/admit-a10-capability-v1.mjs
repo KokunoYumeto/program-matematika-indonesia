@@ -1,5 +1,6 @@
 // Add consumer capability without replacing the existing A10 v2.3.1 adapter.
 import assert from 'node:assert/strict';
+import { relocateRemovedRecordEvidence } from './removed-record-evidence-v1.mjs';
 import {createHash} from 'node:crypto';
 import {mkdir,readFile,writeFile} from 'node:fs/promises';
 import {dirname,resolve} from 'node:path';
@@ -109,6 +110,6 @@ for(const [id,title,path,type] of [
 overrides.educator_evidence.A10={...educator,status:'verified',verified_date:'2026-09-08',
   locator:'https://kokunoyumeto.github.io/program-matematika-indonesia/backend/a10/A10-pengajar.html',
   bytes:teacher.bytes,sha256:teacher.sha256,features:['exercise_bank','solution_provenance','remix_selectors'],resources};
-await writeFile(resolve(root,target),JSON.stringify(overrides,null,2)+'\n');
+await writeFile(resolve(root,target),JSON.stringify(relocateRemovedRecordEvidence(overrides),null,2)+'\n');
 console.log(JSON.stringify({state:'pass',course_id:'A10',existing_contract_preserved:'2.3.1',public_files_staged:mapped.length,
   native_text_rewritten:false,public_access_changed:false,native_terminology_completion_promoted:false}));

@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { relocateRemovedRecordEvidence } from './removed-record-evidence-v1.mjs';
 import {readFile,writeFile} from 'node:fs/promises';
 import {dirname,resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -15,6 +16,6 @@ validateD100TranslationClaims(overrides.native_capabilities.D100,evidence);
 const preserved=structuredClone(overrides);
 for(const key of d100TranslationKeys)preserved.native_capabilities.D100[key]=before.native_capabilities.D100[key];
 assert.deepEqual(preserved,before,'D100 locale admission must not change any other authority');
-await writeFile(path,JSON.stringify(overrides,null,2)+'\n');
+await writeFile(path,JSON.stringify(relocateRemovedRecordEvidence(overrides),null,2)+'\n');
 console.log(JSON.stringify({state:'pass',course:'D100',target_locale:'id-ID',changed_capabilities:d100TranslationKeys,
   semantic_canon_review:'not_established',other_authorities_unchanged:true}));

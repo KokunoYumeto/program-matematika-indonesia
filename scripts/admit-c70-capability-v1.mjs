@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { relocateRemovedRecordEvidence } from './removed-record-evidence-v1.mjs';
 import {createHash} from 'node:crypto';
 import {mkdir, readFile, writeFile} from 'node:fs/promises';
 import {dirname, resolve} from 'node:path';
@@ -310,7 +311,7 @@ overrides.educator_evidence.C70 = {
   features: ['lesson_sequences', 'exercise_bank', 'remix_selectors', 'solution_provenance', 'accessibility_accommodations'],
   resources,
 };
-await writeFile(resolve(root, target), `${JSON.stringify(overrides, null, 2)}\n`);
+await writeFile(resolve(root, target), `${JSON.stringify(relocateRemovedRecordEvidence(overrides), null, 2)}\n`);
 
 const learnerTarget = 'backend/authority/learner-delivery-overrides-v1.json';
 const learner = await load(learnerTarget);
@@ -360,6 +361,6 @@ learner.courses.C70 = {
     chapter_downloads: {status: 'not_yet_produced'},
   },
 };
-await writeFile(resolve(root, learnerTarget), `${JSON.stringify(learner, null, 2)}\n`);
+await writeFile(resolve(root, learnerTarget), `${JSON.stringify(relocateRemovedRecordEvidence(learner), null, 2)}\n`);
 
 console.log(JSON.stringify({state: 'pass', admitted_roles: ['C70'], contract: manifest.contract, native_locale: manifest.locale, public_state_changed: false}));

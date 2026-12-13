@@ -1,5 +1,6 @@
 // Add this consumer to the existing A00 adapter, never replace its native corpus.
 import assert from 'node:assert/strict';
+import { relocateRemovedRecordEvidence } from './removed-record-evidence-v1.mjs';
 import {createHash} from 'node:crypto';
 import {spawnSync} from 'node:child_process';
 import {mkdir,readFile,writeFile} from 'node:fs/promises';
@@ -63,7 +64,7 @@ const teacher=await fact(publicBase+'/A00-pengajar.html');
 override.educator_evidence.A00={...educator,status:'verified',verified_date:'2026-09-08',
   locator:'https://kokunoyumeto.github.io/program-matematika-indonesia/backend/a00/A00-pengajar.html',
   bytes:teacher.bytes,sha256:teacher.sha256,features:['exercise_bank','solution_provenance','remix_selectors','outcome_evidence_map'],resources};
-await writeFile(resolve(root,overridePath),JSON.stringify(override,null,2)+'\n');
+await writeFile(resolve(root,overridePath),JSON.stringify(relocateRemovedRecordEvidence(override),null,2)+'\n');
 const toolsPath='backend/authority/learner-tools-overrides-v1.json',tools=await load(toolsPath);
 const course=tools.courses.find(row=>row.course_id==='A00');assert.ok(course.tools.some(row=>row.tool_id==='a00-assessment-map-v1'));
 course.tools=[...course.tools.filter(row=>row.tool_id!=='a00-concept-teacher-v1'),{

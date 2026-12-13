@@ -20,7 +20,8 @@ def main():
     assert tests['other_clp_profiles_unchanged'] is True
     b20 = json.loads((b.BASE/'site/B20.teacher.json').read_bytes())
     assert b20['navigation_identity'] == nav_lock['mapping']
-    assert b20['navigation_reader'] == navigation['reader']
+    reader = b.relocate_removed_record_evidence(navigation['reader'])  # as the teacher data names it (13 Dec 2026)
+    assert b20['navigation_reader'] == reader
     assert {q['native_id']:q['navigation'] for q in b20['questions']} == {q['native_id']:q for q in navigation['questions']}
     outputs = {}
     for f in built['files']:
@@ -38,7 +39,7 @@ def main():
               'interface_locales': ['id', 'en'], 'source_translation_created': False,
               'book_prose_copied': False, 'precise_target_exercise_alignment': {'B20': True, 'B30': True, 'B50': True, 'B60': True},
               'b20_navigation': {'mapping':nav_lock['mapping'],'validation':nav_lock['validation'],
-                  'counts':navigation['counts'],'reader':navigation['reader'],
+                  'counts':navigation['counts'],'reader':reader,
                   'printed_reader_links':2705,'native_states_preserved':True,
                   'scope':'source_target_structural_spans_and_pdf_start_pages_not_semantic_review'},
               'files': [{'path': p, 'bytes': len(v), 'sha256': b.sha(v)} for p, v in sorted(outputs.items())],

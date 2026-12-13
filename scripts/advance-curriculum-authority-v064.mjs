@@ -228,7 +228,8 @@ async function loadPredecessor(project) {
   let bytes = await readFile(resolve(project, authorityRelative));
   if (bytes.length !== predecessorIdentity.bytes || sha256(bytes) !== predecessorIdentity.sha256) {
     const live = JSON.parse(bytes.toString('utf8'));
-    assert.equal(live.catalog?.program?.version, version, 'Live authority is neither the bound predecessor nor this transition output.');
+    // From 13 Dec 2026 the live authority is 0.64.1, the successor of this transition's output.
+    assert.ok([version, '0.64.1'].includes(live.catalog?.program?.version), 'Live authority is neither the bound predecessor nor this transition output or its successor.');
     bytes = await readFile(resolve(project, historyRelative));
   }
   assert.equal(bytes.length, predecessorIdentity.bytes, 'Predecessor authority byte count changed.');

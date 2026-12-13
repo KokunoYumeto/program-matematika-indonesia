@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { relocateRemovedRecordEvidence } from './removed-record-evidence-v1.mjs';
 import {readFile, writeFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
 import {base, json, project, sha256} from './build-d20-surface-v1.mjs';
@@ -47,5 +48,5 @@ for (const section of Object.keys(before)) {
   if (['learner_tools', 'native_capabilities', 'educator_evidence'].includes(section)) {delete a.D20; delete b.D20;}
   assert.deepEqual(a, b, `Unrelated override changed: ${section}`);
 }
-await writeFile(resolve(project, target), json(overrides));
+await writeFile(resolve(project, target), json(relocateRemovedRecordEvidence(overrides)));
 console.log(json({state: 'admitted', course_id: 'D20', capabilities: ['unit_identity', 'educator_unit_alignment'], unrelated_overrides_preserved: true}));

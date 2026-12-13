@@ -31,27 +31,30 @@ from validate_d120_public_html_v1 import (
 REPO_ROOT = Path(__file__).resolve().parents[1]
 WORKSPACE_ROOT = REPO_ROOT.parents[2]
 OWNER_ROOT = WORKSPACE_ROOT / "04_mirrors" / "id" / "algebraic-geometry-bridge-id"
-DEFAULT_SOURCE = OWNER_ROOT / "build" / "english" / "docs-en-v1.0.0"
+DEFAULT_SOURCE = OWNER_ROOT / "build" / "english" / "docs-en-v1.0.1"
 COURSE_ROOT = REPO_ROOT / "docs" / "en" / "courses" / "D100"
 DEFAULT_DESTINATION = COURSE_ROOT / "reader"
 DEFAULT_MANIFEST = COURSE_ROOT / "D100_ENGLISH_READER_MIRROR_MANIFEST_V1.json"
 DEFAULT_RECEIPT = COURSE_ROOT / "D100_ENGLISH_READER_MIRROR_RECEIPT_V1.json"
 
-SOURCE_COMMIT = "93dbf3b19907e9e13d42c8e342b449ebd0afc635"
-SOURCE_TREE = "bbad2aaddef6af27eb3563be2e01e252afe0edfc"
+# The corrected English edition, release en-v1.0.1: docs/en of commit e331b0a (its licence statements and credits of
+# 11 Dec 2026 and the companion PDF set within its page). Until 13 Dec 2026 the mirror bound en-v1.0.0 (commit
+# 93dbf3b19907e9e13d42c8e342b449ebd0afc635, tree bbad2aaddef6af27eb3563be2e01e252afe0edfc).
+SOURCE_COMMIT = "e331b0add51a05adf32608c636d9331b773ccc12"
+SOURCE_TREE = "c1da1f81ba431941aac59058d42673e40a5b389c"
 EXPECTED_FILES = 474
-EXPECTED_BYTES = 50_946_101
+EXPECTED_BYTES = 50_798_849
 EXPECTED_HTML_FILES = 4
-EXPECTED_AGGREGATE_SHA256 = "d9dd8b8c4358e38e7cd05b570899ae211fd24c39e04f746e571d1af92be59508"
-EXPECTED_PUBLIC_MANIFEST_BYTES = 3_995
-EXPECTED_PUBLIC_MANIFEST_SHA256 = "6bd23d544dc759292205edd8d5c937f434896e17bd351ab39e0a4eea1fb6fb9e"
+EXPECTED_AGGREGATE_SHA256 = "4ed32da3ae24f1614b66f36e10596d58639c2bf6a6844ab02f85b52f508a69a6"
+EXPECTED_PUBLIC_MANIFEST_BYTES = 4_393
+EXPECTED_PUBLIC_MANIFEST_SHA256 = "07476bab789a8793c0f25c8b468c6ef8742674f038dd8433f35c48fd89a5d09d"
 EXPECTED_INVENTORY_BYTES = 83_610
-EXPECTED_INVENTORY_SHA256 = "517ea1c66cfd64849321d743715d2646b28ca84f5a835593569794164d26df16"
+EXPECTED_INVENTORY_SHA256 = "a9461ac7a1370210ac6c921f55eac7c4cdb841c540bf303db98c193143c7d652"
 EXPECTED_ENTRYPOINTS = {
-    "index.html": (1_120, "d316fafa4e8ca49006ad5051d5b950d0029756d63c5642269826d8f0a890f019"),
-    "ak.html": (4_915_565, "92e0db157501daff37b452d5e77220b66a6c16d99fdd09784364cc752dcd46e5"),
-    "bgk.html": (4_343_251, "cfc5289c2cf05e489d5cfbeb4ba4f7358edfdef81a805642a1dc9d488ca1a3aa"),
-    "companion.html": (1_487_123, "f49a5bfb33757c63591dd05e794f855938c5f98f1d4e130f67cc1a63aa16d549"),
+    "index.html": (3_803, "ed6f100773b9e00f4d28531acc26827742b965425bda2199ff1eebf7c94a0b2f"),
+    "ak.html": (4_918_203, "837d5353e8ba6170d7922c172b33089873cba2e04ce6b08fa03047500868d81d"),
+    "bgk.html": (4_345_920, "3675c84f9949a7451d69b4070409c0885f87e30604c00414eab5a33c6467c07a"),
+    "companion.html": (1_489_715, "ef29975b57bcd9a9add1771d19b7cfed9c231711187965caa4f0f01e7a0d33e7"),
 }
 CENTRAL_PROGRAM_HREF = "../../../#course-D100"
 CENTRAL_PROGRAM_LABEL = "Full mathematics program"
@@ -240,37 +243,29 @@ def validate_source_inventory(root: Path) -> tuple[list[object], dict[str, objec
     return facts, public_manifest, source_inventory
 
 
-def validate_pinned_git_tree(root: Path, facts: list[object]) -> dict[str, object]:
-    tree_row = subprocess.check_output(
-        ["git", "-C", str(OWNER_ROOT), "ls-tree", SOURCE_COMMIT, "docs/en"],
-        text=True,
-        encoding="utf-8",
-    ).strip()
-    if f"tree {SOURCE_TREE}\tdocs/en" not in tree_row:
-        raise ValueError("D100 English pinned source tree changed")
-    raw = subprocess.check_output(
-        ["git", "-C", str(OWNER_ROOT), "ls-tree", "-r", "-z", SOURCE_COMMIT, "--", "docs/en"]
+def git_tree_sha1(directory: Path) -> str:
+    """The SHA-1 git gives the tree of this directory (plain files, mode 100644), computed from the files themselves."""
+    rows = []
+    for path in directory.iterdir():
+        if path.is_symlink():
+            raise ValueError(f"D100 English source contains a symlink: {path}")
+        if path.is_dir():
+            rows.append((path.name.encode("utf-8") + b"/", b"40000", path.name, git_tree_sha1(path)))
+        elif path.is_file():
+            rows.append((path.name.encode("utf-8"), b"100644", path.name, git_blob_sha1(path.read_bytes())))
+    body = b"".join(
+        mode + b" " + name.encode("utf-8") + b"\0" + bytes.fromhex(object_id)
+        for _key, mode, name, object_id in sorted(rows, key=lambda row: row[0])
     )
-    remote: dict[str, str] = {}
-    for row in raw.split(b"\0"):
-        if not row:
-            continue
-        metadata, name = row.split(b"\t", 1)
-        _mode, object_type, object_id = metadata.split()
-        if object_type != b"blob":
-            raise ValueError("D100 English pinned tree contains a non-blob entry")
-        decoded = name.decode("utf-8")
-        prefix = "docs/en/"
-        if not decoded.startswith(prefix):
-            raise ValueError(f"D100 English pinned path escaped its root: {decoded}")
-        remote[decoded[len(prefix):]] = object_id.decode("ascii")
-    if set(remote) != {fact.path for fact in facts}:
-        raise ValueError("D100 English pinned Git tree and source inventory paths differ")
-    for fact in facts:
-        data = root.joinpath(*fact.path.split("/")).read_bytes()
-        if git_blob_sha1(data) != remote[fact.path]:
-            raise ValueError(f"D100 English source differs from pinned Git blob: {fact.path}")
-    return {"commit": SOURCE_COMMIT, "tree": SOURCE_TREE, "files_checked": len(remote)}
+    return hashlib.sha1(f"tree {len(body)}\0".encode("ascii") + body).hexdigest()
+
+
+def validate_pinned_git_tree(root: Path, facts: list[object]) -> dict[str, object]:
+    """The source folder is the pinned tree: its git tree SHA-1, computed from its own files (every name and blob), is the
+    docs/en tree of SOURCE_COMMIT. No git process or local clone is needed."""
+    if git_tree_sha1(root) != SOURCE_TREE:
+        raise ValueError("D100 English source differs from the pinned Git tree")
+    return {"commit": SOURCE_COMMIT, "tree": SOURCE_TREE, "files_checked": len(facts)}
 
 
 def parse_html(path: Path) -> D120HTMLParser:
@@ -436,7 +431,7 @@ def validate(
         raise ValueError("D100 English public-manifest binding changed")
     if not isinstance(source_inventory, dict) or source_inventory.get("sha256") != EXPECTED_INVENTORY_SHA256:
         raise ValueError("D100 English inventory binding changed")
-    if public_manifest.get("html_tree", {}).get("closure_sha256") != "b3280485a41236908e19406e9f3ed0d0f9b32ae9733803893e31c724be031474":
+    if public_manifest.get("html_tree", {}).get("closure_sha256") != "d46027e49d7b0d912fb58c20a7ad37b3bd6e43590cb97e1fd9653a60f1cba155":
         raise ValueError("D100 English source HTML-tree closure changed")
     return {
         "status": "pass",

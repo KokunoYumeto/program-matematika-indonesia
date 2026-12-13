@@ -1076,7 +1076,7 @@ with tempfile.TemporaryDirectory(prefix='backend-coverage-test-') as temporary:
     sandbox = Path(temporary)
     deployment = ['backend/course-capsule-v1/adapters/c120-delivery-v1/deployment/' + p for p in
                   ['.github/workflows/pages.yml', 'program-navigation.json', 'scripts/program_navigation.py', 'scripts/reseal_reader_manifests.py']]
-    for path in [GENERATOR, 'scripts/native-catalog-exchange-v1.mjs', 'scripts/clp1-navigation-evidence-v1.mjs', 'scripts/c120-delivery-evidence-v1.mjs', 'scripts/d50-production-evidence-v1.mjs', 'scripts/d70-native-replay-evidence-v1.mjs', 'scripts/d100-html-replay-evidence-v1.mjs', 'scripts/d100-original-export-evidence-v1.mjs', 'scripts/d100-classical-export-evidence-v1.mjs', 'scripts/d100-bgk-export-evidence-v1.mjs', 'docs/backend/d50/reader/index.html'] + list(INPUTS.values()) + deployment:
+    for path in [GENERATOR, 'scripts/native-catalog-exchange-v1.mjs', 'scripts/clp1-navigation-evidence-v1.mjs', 'scripts/c120-delivery-evidence-v1.mjs', 'scripts/d50-production-evidence-v1.mjs', 'scripts/d70-native-replay-evidence-v1.mjs', 'scripts/d100-html-replay-evidence-v1.mjs', 'scripts/d100-original-export-evidence-v1.mjs', 'scripts/d100-classical-export-evidence-v1.mjs', 'scripts/d100-bgk-export-evidence-v1.mjs', 'docs/backend/d50/reader/index.html', 'backend/course-capsule-v1/adapters/c120-delivery-v1/input-manifest-successor-20261211.json'] + list(INPUTS.values()) + deployment:
         target = sandbox / path
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_bytes((ROOT / path).read_bytes())

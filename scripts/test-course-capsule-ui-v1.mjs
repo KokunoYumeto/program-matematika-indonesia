@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { removedRecordSuccessor } from './removed-record-links-v1.mjs';
 
 // Deterministic DOM-stub regression tests, not a browser/rendering audit.
 // Exercise the actual shipped module against the actual forty-card fallback.
@@ -332,7 +333,7 @@ for (const [name, fetch] of [
   assert.equal(d70.layers.production.deterministic_replay_status,'available_unverified');
   assert.equal(d70.layers.educator.status,'verified');
   assert.equal(d70.layers.educator.unit_alignment_status,'verified');
-  assert.ok(d70.layers.educator.resources.some(r=>r.id==='D70:native-educator-observation'&&r.status==='available_unverified'&&r.url==='https://zenodo.org/records/22160944'));
+  assert.ok(d70.layers.educator.resources.some(r=>r.id==='D70:native-educator-observation'&&r.status==='available_unverified'&&r.url===removedRecordSuccessor('https://zenodo.org/records/22160944')));  // the record is gone (410); its GitHub release
   assert.ok(d70.layers.educator.resources.some(r=>r.id==='D70:educator-hub-v1'&&r.status==='verified'));
   for(const locale of ['id','en'])assert.ok(d70.layers.educator.resources.some(r=>r.id==='D70:native-metadata-replay-'+locale&&r.status==='verified'));
   for(const key of ['build','deterministic_replay']) {

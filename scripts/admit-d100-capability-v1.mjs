@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { relocateRemovedRecordEvidence } from './removed-record-evidence-v1.mjs';
 import {createHash} from 'node:crypto';
 import {mkdir, readFile, writeFile} from 'node:fs/promises';
 import {dirname, resolve} from 'node:path';
@@ -234,7 +235,7 @@ const limitations = [
   'The 44 new mastery solutions are editorial material; 13 mastery items instead reference existing public source solutions.',
   'Exactly 1,041 source exercises have an explicit no-public-source-solution state.',
   'Rights remain component-specific; no umbrella licence is claimed.',
-  'Native MathML, tagged PDF, WCAG conformance, assistive-technology testing, human review, executable labs, strict source-profile reversibility, and Zenodo public-byte readback are not claimed by this adapter.',
+  'Native MathML, tagged PDF, WCAG conformance, assistive-technology testing, human review, executable labs, and strict source-profile reversibility are not claimed by this adapter.',
   'The Stacks Project is a downstream reference, not translated source material.',
 ];
 const tool = {
@@ -287,7 +288,7 @@ overrides.educator_evidence.D100 = {
   resources,
 };
 
-await writeFile(resolve(root, target), `${JSON.stringify(overrides, null, 2)}\n`);
+await writeFile(resolve(root, target), `${JSON.stringify(relocateRemovedRecordEvidence(overrides), null, 2)}\n`);
 console.log(JSON.stringify({
   state: 'pass',
   admitted_roles: ['D100'],

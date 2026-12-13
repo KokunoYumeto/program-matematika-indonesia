@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { relocateRemovedRecordEvidence } from './removed-record-evidence-v1.mjs';
 import {readFile,writeFile} from 'node:fs/promises';
 import {dirname,resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -42,5 +43,5 @@ for(const [role,profile] of Object.entries(model.roles)){
   overrides.educator_evidence[role]={status:'verified',verified_date:'2026-09-04',locator:teacherUrl,bytes:teacher.bytes,sha256:teacher.sha256,
     features:['exercise_bank','solution_provenance'],resources:[{id:role+':lebl-educator-v1',title:'Bank latihan dan penyusun kegiatan '+role,resource_type:'teacher-guide',status:'verified',url:teacherUrl,scope,bytes:teacher.bytes,sha256:teacher.sha256}]};
 }
-await writeFile(resolve(root,target),JSON.stringify(overrides,null,2)+'\n');
+await writeFile(resolve(root,target),JSON.stringify(relocateRemovedRecordEvidence(overrides),null,2)+'\n');
 console.log(JSON.stringify({state:'pass',admitted_roles:Object.keys(model.roles),contract:model.contract,public_release_verified:false}));

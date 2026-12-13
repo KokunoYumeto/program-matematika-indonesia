@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { relocateRemovedRecordEvidence } from './removed-record-evidence-v1.mjs';
 import { readFile, writeFile } from 'node:fs/promises';
 import { dirname,resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -41,5 +42,5 @@ overrides.educator_evidence.B80={status:'verified',verified_date:'2026-09-04',lo
   features:['outcome_evidence_map','lesson_sequences','exercise_bank','staged_hints_answers_solutions','activities_labs','solution_provenance'],
   resources:[{id:'B80:educator-map-v1',title:'Panduan unit dan kegiatan untuk pengajar B80',resource_type:'teacher-guide',
     status:'verified',url:teacherUrl,scope:'14 unit dan 75 latihan dengan identitas bersama serta 4 laboratorium',bytes:teacher.bytes,sha256:teacher.sha256}]};
-await writeFile(overridePath,JSON.stringify(overrides,null,2)+'\n');
+await writeFile(overridePath,JSON.stringify(relocateRemovedRecordEvidence(overrides),null,2)+'\n');
 console.log(JSON.stringify({state:'pass',course:'B80',tool_bindings:tools.length,public_release_verified:false,contract_2_3_1_claimed:false}));

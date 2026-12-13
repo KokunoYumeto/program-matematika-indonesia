@@ -35,10 +35,14 @@ function run(args) {
 }
 
 const seedPath = 'backend/authority/catalogs/program-matematika-indonesia-catalog-v0.64.0.json';
-const [seedBytes, authorityBytes] = await Promise.all([
+const [seedBytes, liveAuthorityBytes] = await Promise.all([
   readFile(resolve(project, seedPath)),
   readFile(resolve(project, 'backend/authority/curriculum-authority-v1.json')),
 ]);
+// From 13 Dec 2026 the live authority is 0.64.1; this transition's output is then its history copy.
+const authorityBytes = JSON.parse(liveAuthorityBytes.toString('utf8')).catalog.program.version === '0.64.0'
+  ? liveAuthorityBytes
+  : await readFile(resolve(project, 'backend/authority/history/curriculum-authority-v0.64.0.json'));
 
 const first = await run(['seed', ...counts, '--dry-run']);
 const second = await run(['seed', ...counts, '--dry-run']);

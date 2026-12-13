@@ -4,6 +4,7 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { courses } from '../docs/courses.js';
+import { rehomeRemovedRecordLinks, removedRecordSuccessor } from './removed-record-links-v1.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const inputRoot = 'backend/course-capsule-v1/adapters/judson-v231';
@@ -19,9 +20,12 @@ const expected = {
   admission: { bytes: 20715, sha256: '0c73d1be90d3a0318b70293eccf7b5ec58b41f323fbb2639b5c12b4451783e74' },
   archive: { bytes: 16905857, sha256: '177eda23cf07dd7d1225a176466f8686bbcdb91c233309f81252dd897a024700' },
   manifest: { bytes: 28845, sha256: '00b80a3f7406c96b375ddb390981dbd0a1f1e3d41e0d240c93b194694521c28a' },
-  courses: { bytes: 52776, sha256: 'dedb16b9f7846331e3f3ac3b57bb4acd07a1225bc5eb6993eae09dd2c18f901c' },
-  routeEvidence: { bytes: 47369, sha256: '61c7b4094fea6b506e1e41f58e7721faac6774422236a5053f0f86d7e79263cc' },
+  // docs/courses.js of catalogue 0.64.1 (13 Dec 2026; generated from the authority by build-learner-read-model.mjs).
+  courses: { bytes: 52766, sha256: '7dba9ff04e52d78bef81a7fdde5fabb60802fb134bb17c44952f819492567738' },
+  routeEvidence: { bytes: 47314, sha256: '3f22e70fff457fc96dc44c2cb4930ae25a0ab401fb6ad0a3387ed8d98e2d84c4' },
 };
+const archiveSuccessorUrl = removedRecordSuccessor(archiveUrl);
+assert.ok(archiveSuccessorUrl, 'No GitHub successor for the admitted Judson archive');
 const hash = (bytes) => createHash('sha256').update(bytes).digest('hex');
 const identify = (bytes) => ({ bytes: bytes.length, sha256: hash(bytes) });
 const stable = (value) => `${JSON.stringify(value, null, 2)}\n`;
@@ -101,7 +105,9 @@ const safeUrl = (url) => {
     assert.match(parsed.pathname, readerPath, `Reader path outside admitted Judson surface: ${url}`);
     assert.equal(parsed.search, '');
   } else {
-    assert.equal(url, archiveUrl, `URL outside exact admitted Judson endpoints: ${url}`);
+    // The archive's Zenodo record was deleted in November 2026; learners get its GitHub copy (same SHA-256).
+    assert.ok(url === archiveUrl || url === archiveSuccessorUrl, `URL outside exact admitted Judson endpoints: ${url}`);
+    return escape(archiveSuccessorUrl);
   }
   return escape(url);
 };
@@ -144,16 +150,21 @@ for (const view of views.views) {
     title: course.title,
     native_course_id: view.native_course_id,
     unit_count: view.unit_count,
-    chapters: view.chapters,
+    chapters: JSON.parse(rehomeRemovedRecordLinks(JSON.stringify(view.chapters))),
   });
 }
 assert.equal(seen.size, 23);
 
+// The served copy of the frozen route evidence: links to our deleted Zenodo records go to their GitHub copies
+// (same SHA-256) or, with no copy, are taken out (backend/authority/removed-record-successors-20261211.json).
+const servedRouteEvidenceBytes = rehomeRemovedRecordLinks(routeEvidenceBytes);
 const evidenceDocument = {
   path: 'route-evidence.json',
   source_path: `${inputRoot}/${routeEvidenceInputPath}`,
-  verbatim_copy: true,
-  ...identify(routeEvidenceBytes),
+  verbatim_copy: false,
+  source: identify(routeEvidenceBytes),
+  removed_record_links: 'rehomed by scripts/removed-record-links-v1.mjs (backend/authority/removed-record-successors-20261211.json)',
+  ...identify(servedRouteEvidenceBytes),
 };
 const projection = {
   schema_id: 'interlanguage/judson-chapter-navigation/v1',
@@ -166,7 +177,7 @@ const projection = {
 };
 const files = new Map([
   ['chapters.json', Buffer.from(stable(projection))],
-  ['route-evidence.json', routeEvidenceBytes],
+  ['route-evidence.json', servedRouteEvidenceBytes],
 ]);
 
 for (const course of courseRows) {

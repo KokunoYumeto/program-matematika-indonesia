@@ -10,6 +10,8 @@ import json
 from pathlib import Path
 import re
 
+from removed_record_evidence_v1 import relocate_removed_record_evidence
+
 ROOT = Path(__file__).resolve().parents[1]
 BASE = ROOT / 'backend/course-capsule-v1/adapters/clp-teacher-v1'
 PROFILES = {'CLP1': 'B20', 'CLP2': 'B30', 'CLP3': 'B50', 'CLP4': 'B60'}
@@ -225,7 +227,7 @@ def render(course, lang, model):
     for action in reader['actions']:
         names = {'textbook': ('Textbook', 'Buku teks'), 'problembook': ('Problems and solutions', 'Soal dan penyelesaian'), 'combined_textbook_problembook': ('Textbook, problems and solutions', 'Buku teks, soal, dan penyelesaian')}
         name = names[action['role']][0 if en else 1]
-        book_links += f'<li><a lang="id" href="{escape(action["url"], quote=True)}">{name} · Bahasa Indonesia · PDF · {action["pages"]} {"pages" if en else "halaman"}</a> · <a href="{escape(action["evidence"]["locator"], quote=True)}">{"All source files" if en else "Semua berkas sumber"}</a></li>'
+        book_links += f'<li><a lang="id" href="{escape(action["url"], quote=True)}">{name} · Bahasa Indonesia · PDF · {action["pages"]} {"pages" if en else "halaman"}</a> · <a href="{escape(action["evidence"]["locator"], quote=True)}">{"GitHub release" if en else "Rilis GitHub"}</a></li>'
     return f'''<!doctype html>
 <html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{role} · {words['title']}</title><link rel="stylesheet" href="teacher.css"></head>
 <body><a class="skip" href="#main">{'Skip to exercises' if en else 'Langsung ke soal'}</a><header><nav>{links}</nav><nav aria-label="{'Language' if en else 'Bahasa'}"><a lang="id" href="{role}.teacher.html">Bahasa Indonesia</a> · <a lang="en" href="{role}.teacher.en.html">English</a></nav><h1>{role} · {words['title']}</h1><p>{course['exercise_count']} {'distinct exercises' if en else 'soal berbeda'} · {course['section_count']} {'source sections' if en else 'bagian sumber'}</p>
@@ -241,6 +243,10 @@ def render(course, lang, model):
 def build(output, base=BASE):
     native, lock = load(base)
     model = project(native,load_navigation(base))
+    for course in model['courses']:  # main's rule of 12 Dec: every field that names a removed record
+        for key, value in list(course.items()):
+            if 'zenodo' in json.dumps(value):
+                course[key] = relocate_removed_record_evidence(value)
     model['input_identity'] = lock
     output.mkdir(parents=True, exist_ok=True)
     files = {}

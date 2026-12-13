@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { relocateRemovedRecordEvidence } from './removed-record-evidence-v1.mjs';
 import {createHash} from 'node:crypto';
 import {mkdir, readFile, writeFile} from 'node:fs/promises';
 import {dirname, resolve} from 'node:path';
@@ -194,5 +195,5 @@ overrides.educator_evidence.D40 = {
   resources,
 };
 
-await writeFile(resolve(root, target), `${JSON.stringify(overrides, null, 2)}\n`);
+await writeFile(resolve(root, target), `${JSON.stringify(relocateRemovedRecordEvidence(overrides), null, 2)}\n`);
 console.log(JSON.stringify({state: 'pass', admitted_roles: ['D40'], contract: manifest.contract, public_release_verified: false}));

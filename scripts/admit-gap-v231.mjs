@@ -12,6 +12,7 @@
  */
 
 import assert from 'node:assert/strict';
+import { relocateRemovedRecordEvidence } from './removed-record-evidence-v1.mjs';
 import { createHash } from 'node:crypto';
 import { access, readFile, rename, stat, writeFile } from 'node:fs/promises';
 import { dirname, isAbsolute, join, relative, resolve } from 'node:path';
@@ -314,8 +315,8 @@ async function main() {
   }
   nextOverrides.recorded_date = RECORDED_AT.slice(0, 10);
 
-  const writtenOverrides = await atomicJsonWrite(OVERRIDES_PATH, nextOverrides);
-  const writtenDelivery = await atomicJsonWrite(DELIVERY_PATH, nextDelivery);
+  const writtenOverrides = await atomicJsonWrite(OVERRIDES_PATH, relocateRemovedRecordEvidence(nextOverrides));
+  const writtenDelivery = await atomicJsonWrite(DELIVERY_PATH, relocateRemovedRecordEvidence(nextDelivery));
   const receipt = {
     schema: 'gap-admission/1',
     contract: 'interlanguage/global-modular-mathematics-lane-adapter/2.3.1',

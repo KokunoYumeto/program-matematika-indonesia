@@ -43,8 +43,14 @@ export function validateClp1Evidence(data,bytes,hosted,tests){
   for(const [kind,n] of [['hint',620],['answer',695],['solution',695]])assert.equal(supports.filter(s=>s.kind===kind).length,n);
   assert.equal(map.questions.filter(q=>!q.supports.some(s=>s.kind==='hint')).length,75);
   assert.deepEqual(hosted.precise_target_exercise_alignment,{B20:true,B30:true,B50:true,B60:true});
+  const {url:hostedReaderUrl,...hostedReader}=hosted.b20_navigation.reader??{};
+  const {url:recordedReaderUrl,...recordedReader}=map.reader;
+  assert.deepEqual(hostedReader,recordedReader,'B20 reader identity drift');
+  // the reader's record was removed in 2026; served data name our GitHub release copy of the same file (13 Dec 2026)
+  assert.ok(hostedReaderUrl===recordedReaderUrl||(/^https:\/\/github\.com\/KokunoYumeto\/[^/]+\/releases\/download\/[^/]+\/[^/?#]+$/.test(hostedReaderUrl)
+    &&hostedReaderUrl.endsWith('/'+recordedReader.filename)),'B20 reader location');
   assert.deepEqual(hosted.b20_navigation,{
-    mapping:lock.mapping,validation:lock.validation,counts,reader:map.reader,
+    mapping:lock.mapping,validation:lock.validation,counts,reader:hosted.b20_navigation.reader,
     printed_reader_links:2705,native_states_preserved:true,
     scope:'source_target_structural_spans_and_pdf_start_pages_not_semantic_review',
   });

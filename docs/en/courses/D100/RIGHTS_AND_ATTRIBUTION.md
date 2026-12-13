@@ -1,15 +1,13 @@
 # Rights, attribution, and provenance
 
 This is a central mirror of *Algebraic Geometry: Curves, Sheaves and Schemes —
-Independent English Edition*: the reader files of its release en-v1.0.0, with
-the program navigation added and the rights statements of the edition's
-repository. The source edition is preserved at:
+Independent English Edition*: the reader files of its release en-v1.0.1, with
+the program navigation added. The source edition is preserved at:
 
 - <https://kokunoyumeto.github.io/algebraic-geometry-bridge-id/en/>
 - <https://github.com/KokunoYumeto/algebraic-geometry-bridge-id>
-- Release en-v1.0.0: <https://github.com/KokunoYumeto/algebraic-geometry-bridge-id/releases/tag/en-v1.0.1>
-- Rights statements and credits: commit `671fb9967621728247c52bf7deab4e2b666189eb`
-- Release en-v1.0.1, the same reader files with these statements: <https://github.com/KokunoYumeto/algebraic-geometry-bridge-id/releases/tag/en-v1.0.1>
+- Release en-v1.0.1: <https://github.com/KokunoYumeto/algebraic-geometry-bridge-id/releases/tag/en-v1.0.1>
+- Reader files: `docs/en` at commit `e331b0add51a05adf32608c636d9331b773ccc12`
 
 Holger Brenner is credited for the source course works. The English
 translation, re-typesetting and editorial front matter of his courses are
@@ -29,13 +27,14 @@ contains the inherited phrase “Indonesian translation” in one change notice.
 That wording is kept as the edition gives it; it does not describe or relicense
 this English edition. This central note records the actual action: an already
 completed English edition was copied into the program's English learner site
-without rewriting its mathematical content, with the rights statements of the
-edition's repository.
+without rewriting its content; only the program navigation was added.
 
 This is an independent edition and does not imply endorsement by Holger
 Brenner, the University of Osnabrück, Wikiversity, the Wikimedia Foundation, or
 other upstream parties.
 
 Edition and mirror work was performed by OpenAI Codex gpt-5.6-sol, Ultra, on
-the user's instructions. All source, author, media, and human-contributor
+the user's instructions. The licence statements and credits of release
+en-v1.0.1 were corrected, and this mirror rebuilt from that release, by
+Claude Opus 5.5 (Anthropic) at effort max, 11–13 December 2026. All source, author, media, and human-contributor
 credits are preserved.

@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { rehomeLearnerLinks } from './removed-record-links-v1.mjs';
 
 const project = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const proposalPath = resolve(project, 'backend', 'v2.1', 'pilots', 'd20-functional-analysis', 'route_proposal.json');
@@ -46,12 +47,12 @@ const courseHtml = `<!doctype html>
 <h1>Analisis Fungsional</h1>
 <p class="lede">Edisi Bahasa Indonesia untuk fondasi pascasarjana awal: ruang bernorma, Banach dan Hilbert, operator terbatas, dualitas, teori kompak, dan teori spektral.</p>
 <p>Ini adalah indeks pelajar yang mengarahkan ke pembaca HTML publik yang sebenarnya. Teks buku tidak disalin ke hub; setiap bab tetap berada di repositori pemiliknya.</p>
-<div class="actions"><a class="button primary" href="${esc(owner.native_html_base)}">Buka pembaca HTML pemilik ↗</a><a class="button secondary" href="${esc(owner.pdf_fallback)}">Buka PDF lengkap ↗</a><a class="button secondary" href="${esc(owner.owner_repository)}">Sumber dan kode ↗</a><a class="button secondary" href="${esc(owner.owner_zenodo)}">Zenodo / DOI ↗</a></div>
+<div class="actions"><a class="button primary" href="${esc(owner.native_html_base)}">Buka pembaca HTML pemilik ↗</a><a class="button secondary" href="${esc(owner.pdf_fallback)}">Buka PDF lengkap ↗</a><a class="button secondary" href="${esc(owner.owner_repository)}">Sumber dan kode ↗</a><a class="button secondary" href="${esc(owner.owner_zenodo)}">Rilis GitHub ↗</a></div>
 <div class="notice"><strong>Tentang pendamping:</strong> pembaca pendamping tersedia hanya untuk bab yang benar-benar memiliki rute publik. Bab tanpa pendamping tetap memiliki pembaca utama.</div>
 <h2>Bab</h2><ol>${unitLinks}</ol>
 <p class="meta">Peta rute dibekukan dari proposal pusat ${esc(proposalSha)} pada 26 Agustus 2026. Hub hanya memuat identitas, judul, urutan, hak, dan tautan—bukan prosa buku.</p>
 </main></body></html>\n`;
-await write(resolve(routeRoot, 'index.html'), courseHtml);
+await write(resolve(routeRoot, 'index.html'), rehomeLearnerLinks(courseHtml));
 
 for (const unit of proposal.units) {
   const companion = unit.companion_url
@@ -66,7 +67,7 @@ for (const unit of proposal.units) {
 <p><a href="../../">← Kembali ke daftar 17 bab</a> · <a href="${esc(owner.native_html_base)}">Pembaca pemilik</a> · <a href="${esc(owner.owner_repository)}">Repositori</a></p>
 <p class="meta">Rute pembaca utama diverifikasi HTTP 200 pada 26 Agustus 2026. Tautan pendamping hanya ditampilkan bila rute publiknya juga terverifikasi.</p>
 </main></body></html>\n`;
-  await write(resolve(routeRoot, 'units', unit.slug, 'index.html'), unitHtml);
+  await write(resolve(routeRoot, 'units', unit.slug, 'index.html'), rehomeLearnerLinks(unitHtml));
 }
 
 const routeManifest = {

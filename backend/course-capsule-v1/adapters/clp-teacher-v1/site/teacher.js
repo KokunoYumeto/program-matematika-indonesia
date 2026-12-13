@@ -46,7 +46,9 @@
     const reader = model.navigation_reader;
     if (!reader || !model.navigation_identity) throw new Error('missing-reader-binding');
     const base = new URL(reader.url);
-    if (base.protocol !== 'https:' || base.hostname !== 'zenodo.org') throw new Error('invalid-reader-origin');
+    if (base.protocol !== 'https:' || base.hostname !== 'github.com' || !base.pathname.startsWith('/KokunoYumeto/')) {
+      throw new Error('invalid-reader-origin');
+    }
     // Keep the canonical download identity in metadata, but do not request an
     // attachment when the learner follows a page reference in a PDF viewer.
     base.searchParams.delete('download');

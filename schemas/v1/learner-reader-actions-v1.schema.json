@@ -121,7 +121,11 @@
     "evidence": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["kind", "locator", "record_id", "source_json_pointer", "status", "version_doi"],
+      "required": ["kind", "locator", "source_json_pointer", "status"],
+      "anyOf": [
+        { "required": ["record_id", "version_doi"] },
+        { "required": ["source", "verified_date", "sha256", "earlier_verification"] }
+      ],
       "properties": {
         "kind": {
           "const": "receipt_bound_anonymous_public_readback"
@@ -135,7 +139,7 @@
         },
         "source_json_pointer": {
           "type": "string",
-          "pattern": "^(?:/courses/[0-3]/readers/[0-1]|/routes/[0-6])$"
+          "pattern": "^(?:/courses/[0-3]/readers/[0-1]|/routes/[0-6]|/rows/[0-9]+)$"
         },
         "status": {
           "const": "pass_receipt_bound"
@@ -143,6 +147,49 @@
         "version_doi": {
           "type": "string",
           "pattern": "^10\\.5281/zenodo\\.[0-9]+$"
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "verified_date": {
+          "type": "string",
+          "format": "date"
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "earlier_verification": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "verified_date", "sha256", "bytes", "source", "source_json_pointer", "status"],
+          "properties": {
+            "kind": {
+              "const": "receipt_bound_anonymous_public_readback"
+            },
+            "verified_date": {
+              "type": "string",
+              "format": "date"
+            },
+            "sha256": {
+              "$ref": "#/$defs/sha256"
+            },
+            "bytes": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "source": {
+              "type": "string",
+              "minLength": 1
+            },
+            "source_json_pointer": {
+              "type": "string",
+              "pattern": "^(?:/courses/[0-3]/readers/[0-1]|/routes/[0-6])$"
+            },
+            "status": {
+              "const": "pass_receipt_bound"
+            }
+          }
         }
       }
     },

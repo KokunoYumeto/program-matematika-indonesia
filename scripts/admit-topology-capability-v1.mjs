@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { relocateRemovedRecordEvidence } from './removed-record-evidence-v1.mjs';
 import {createHash} from 'node:crypto';
 import {readFile, writeFile} from 'node:fs/promises';
 import {dirname, resolve} from 'node:path';
@@ -76,5 +77,5 @@ if (old?.locator && !resources.some(resource => resource.id === 'C90:native-read
 resources.push({id: 'C90:topology-educator-v1', title: 'Penyusun paket kegiatan topologi', resource_type: 'teacher-guide', status: 'verified', url, scope, bytes: teacher.bytes, sha256: teacher.sha256});
 overrides.educator_evidence.C90 = {status: 'verified', verified_date: '2026-09-04', locator: url, bytes: teacher.bytes, sha256: teacher.sha256, features: ['exercise_bank', 'staged_hints_answers_solutions', 'prerequisite_diagnostics', 'solution_provenance'], resources};
 
-await writeFile(resolve(root, target), `${JSON.stringify(overrides, null, 2)}\n`);
+await writeFile(resolve(root, target), `${JSON.stringify(relocateRemovedRecordEvidence(overrides), null, 2)}\n`);
 console.log(JSON.stringify({state: 'pass', admitted_roles: ['C90'], contract: manifest.contract, public_release_verified: false}));

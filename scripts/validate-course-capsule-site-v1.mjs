@@ -5,6 +5,7 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {loadClp1Evidence,validateClp1Evidence} from './clp1-navigation-evidence-v1.mjs';
 import {d100IdFiles,loadD100IndonesianEvidence} from './d100-indonesian-evidence-v1.mjs';
+import { rehomeRemovedRecordLinks } from './removed-record-links-v1.mjs';
 
 const project = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const checkPublic = process.argv.includes('--public');
@@ -1681,7 +1682,10 @@ assert.equal(d30Validation.negative_fixtures.length, 6);
 assert.equal(d30LearningMap.units.length, 57);
 assert.equal(d30LearningMap.labs.length, 5);
 assert.equal(d30LearningMap.prerequisite_routes.length, 142);
-assert.equal(d30LearningMap.artifacts.length, 6);
+// 13 Dec 2026: record 22182655 is gone (410). Five of its six files are on the GitHub release checkpoint-38-2026.08.31 with
+// the recorded bytes; the source-backend ZIP has no public copy, so the learning map lists five.
+assert.equal(d30LearningMap.artifacts.length, 5);
+assert.ok(d30LearningMap.artifacts.every((row) => row.path.startsWith('https://github.com/KokunoYumeto/measure-theoretic-probability-stochastic-processes-id/releases/download/checkpoint-38-2026.08.31/')));
 assert.equal(d30LearningMap.sources.length, 42);
 assert.equal(d30LearnerMap.units.length, 57);
 assert.equal(d30EducatorMap.units.length, 57);
@@ -2119,7 +2123,13 @@ assert.deepEqual(judsonValidation.evidence_document, judsonChapters.evidence_doc
 assert.equal(judsonChapters.evidence_document.path, 'route-evidence.json');
 assert.equal(judsonChapters.evidence_document.bytes, judsonRouteEvidenceBytes.length);
 assert.equal(judsonChapters.evidence_document.sha256, sha256(judsonRouteEvidenceBytes));
-assert.equal(judsonChapters.evidence_document.verbatim_copy, true);
+// The served route evidence is the frozen package's file with links to our deleted Zenodo records rehomed.
+assert.equal(judsonChapters.evidence_document.verbatim_copy, false);
+{
+  const frozenRouteEvidence = await readFile(resolve(project, judsonChapters.evidence_document.source_path));
+  assert.deepEqual(judsonChapters.evidence_document.source, { bytes: frozenRouteEvidence.length, sha256: sha256(frozenRouteEvidence) });
+  assert.ok(Buffer.compare(rehomeRemovedRecordLinks(frozenRouteEvidence), judsonRouteEvidenceBytes) === 0, 'Judson route evidence is not the rehomed frozen file');
+}
 assert.equal(judsonRouteEvidence.result, 'offline_routes_verified_live_accessible_not_frozen_byte_identical');
 assert.equal(judsonRouteEvidence.summary.canonical_chapter_routes, 23);
 assert.equal(judsonChapters.courses.length, 2);

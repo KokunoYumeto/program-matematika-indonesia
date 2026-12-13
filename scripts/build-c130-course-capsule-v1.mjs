@@ -5,6 +5,7 @@ import { dirname, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { inflateRawSync } from 'node:zlib';
 import { courses } from '../docs/courses.js';
+import { removedRecordSuccessor } from './removed-record-links-v1.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const inputRoot = 'backend/course-capsule-v1/adapters/c130-v231';
@@ -66,6 +67,13 @@ const owner = {
   version_record: 'https://zenodo.org/records/22070653',
 };
 
+// A link to one of our deleted Zenodo records is served as its GitHub successor; frozen inputs keep what they recorded.
+const servedUrl = (url) => {
+  const next = removedRecordSuccessor(url);
+  if (next === null) return url;
+  assert.ok(next, `No GitHub successor for a deleted record: ${url}`);
+  return next;
+};
 const exactRoutePayloads = [
   {
     course_id: 'C130', learner_priority: 1, machine_secondary: false,
@@ -575,14 +583,17 @@ assert.equal(course.state, 'published');
 assert.equal(course.title, 'Optimisasi Linear dan Integer / Riset Operasi');
 assert.equal(course.reader, owner.landing);
 assert.equal(course.repository, owner.repository);
-assert.equal(course.zenodo, `https://doi.org/${owner.version_doi}`);
-assert.equal(course.edition, `https://zenodo.org/records/22070653/files/${pdf.filename}?download=1`);
+// Our Zenodo records were deleted in November 2026: the catalogue names no DOI, and the edition is the GitHub copy of
+// the record's PDF (same SHA-256; backend/authority/removed-record-successors-20261211.json).
+assert.equal(course.zenodo, '');
+assert.equal(course.edition, servedUrl(`https://zenodo.org/records/22070653/files/${pdf.filename}?download=1`));
 
 const learnerRoutes = routeRows.map((row) => ({
   route_id: row.id,
   normalized_state: row.normalized_state,
   owner_native_state: row.owner_native_state,
   ...row.payload,
+  url: servedUrl(row.payload.url),
 }));
 const route = {
   schema_id: 'interlanguage/c130-course-capsule-learner-route/v1',
@@ -637,10 +648,10 @@ const route = {
 };
 const routeBytes = Buffer.from(stable(route));
 
-const byKind = new Map(exactRoutePayloads.map((row) => [row.route_kind, row]));
+const byKind = new Map(exactRoutePayloads.map((row) => [row.route_kind, { ...row, url: servedUrl(row.url) }]));
 const title = `C130 — ${course.title}`;
 let html = `<!doctype html>
-<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escape(title)}</title><meta name="description" content="Buku 1 optimisasi linear dan integer Bahasa Indonesia, PDF 666 halaman, laboratorium solver terbuka, serta bukti adapter C130."><link rel="stylesheet" href="../backend.css"><style>main{max-width:900px;margin:2rem auto;padding:0 1rem}.actions{display:flex;flex-wrap:wrap;gap:.75rem;margin:1.25rem 0}.primary,.secondary{display:inline-flex;min-height:44px;align-items:center;padding:.65rem 1rem;border:2px solid currentColor;border-radius:.5rem;font-weight:700}.secondary{border-width:1px}.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr));gap:.75rem}.facts div,details,.notice{padding:1rem;border:1px solid currentColor;border-radius:.5rem}.facts strong{display:block;font-size:1.35rem}.notice{border-left-width:4px}.machine-evidence li{margin:.65rem 0}code{overflow-wrap:anywhere}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}a:focus-visible,summary:focus-visible{outline:3px solid currentColor;outline-offset:4px}</style></head><body><main><nav aria-label="Navigasi"><a href="../index.html">← Kembali ke katalog program</a></nav><h1>${escape(title)}</h1><p><cite>Pemrograman Matematis dan Riset Operasi — Buku 1</cite> adalah edisi Bahasa Indonesia lengkap dengan laboratorium Pyomo dan HiGHS yang diatribusikan terpisah.</p><div class="actions"><a class="primary" data-route-kind="pages_learner_landing" href="${escape(byKind.get('pages_learner_landing').url)}">Buka halaman pembaca Bahasa Indonesia</a><a class="secondary" data-route-kind="linked_pdf" href="${escape(byKind.get('linked_pdf').url)}">Buka PDF langsung — 666 halaman</a></div><p class="notice">Identitas PDF yang diikat bukti publikasi pemilik: ${formatInteger(pdf.bytes)} byte, SHA-256 <code>${pdf.sha256}</code>. PDF memiliki teks Unicode, bookmark, dan tautan, tetapi belum bertag dan tidak diklaim sesuai PDF/UA.</p><section aria-labelledby="closure-title"><h2 id="closure-title">Cakupan adapter yang diterima</h2><div class="facts"><div><strong>${formatInteger(semanticCounts.units)}</strong>unit owner-native</div><div><strong>${formatInteger(semanticCounts.segments)}</strong>segmen zero-copy</div><div><strong>${formatInteger(semanticCounts.relations)}</strong>relasi bertipe</div><div><strong>${semanticCounts.routes}</strong>rute publik terurut</div></div></section><details><summary>Sumber dan preservasi</summary><ul><li><a data-route-kind="source_repository" href="${escape(byKind.get('source_repository').url)}">Repositori sumber Indonesia</a></li><li><a data-route-kind="zenodo_preservation_record" href="${escape(byKind.get('zenodo_preservation_record').url)}">Rekaman preservasi Zenodo versi ini</a></li></ul><p>GitHub Pages dan repositori adalah alamat yang dapat berubah; adapter mengikat commit <code>${owner.release_commit}</code>, tree <code>${owner.release_tree}</code>, dan rekaman Zenodo versi tetap.</p></details><details class="machine-evidence"><summary>Unduhan sekunder dan bukti mesin</summary><p>Mulai dari pembaca di atas. Sumber, laboratorium, dan backend berikut adalah unduhan sekunder.</p><ul><li><a data-route-kind="editable_source_download" href="${escape(byKind.get('editable_source_download').url)}">Unduh sumber edisi</a></li><li><a data-route-kind="computational_labs_download" href="${escape(byKind.get('computational_labs_download').url)}">Unduh laboratorium O018</a></li><li><a data-route-kind="owner_backend_download" href="${escape(byKind.get('owner_backend_download').url)}">Unduh backend modular pemilik</a></li><li><a href="learner-route.json">Rute pelajar dan batas klaim</a></li><li><a href="validation.json">Bukti validasi penerimaan lokal</a></li></ul><p>Adapter pusat memverifikasi ${expected.package.files} berkas direktori dan anggota ZIP secara identik-byte. Validator Python pemilik tidak diputar ulang oleh halaman ini. Tidak ada HTML bab native, jangkar unit/halaman, mesin asesmen, atau kebenaran semantik hasil laboratorium yang diklaim ulang.</p></details></main></body></html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escape(title)}</title><meta name="description" content="Buku 1 optimisasi linear dan integer Bahasa Indonesia, PDF 666 halaman, laboratorium solver terbuka, serta bukti adapter C130."><link rel="stylesheet" href="../backend.css"><style>main{max-width:900px;margin:2rem auto;padding:0 1rem}.actions{display:flex;flex-wrap:wrap;gap:.75rem;margin:1.25rem 0}.primary,.secondary{display:inline-flex;min-height:44px;align-items:center;padding:.65rem 1rem;border:2px solid currentColor;border-radius:.5rem;font-weight:700}.secondary{border-width:1px}.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr));gap:.75rem}.facts div,details,.notice{padding:1rem;border:1px solid currentColor;border-radius:.5rem}.facts strong{display:block;font-size:1.35rem}.notice{border-left-width:4px}.machine-evidence li{margin:.65rem 0}code{overflow-wrap:anywhere}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}a:focus-visible,summary:focus-visible{outline:3px solid currentColor;outline-offset:4px}</style></head><body><main><nav aria-label="Navigasi"><a href="../index.html">← Kembali ke katalog program</a></nav><h1>${escape(title)}</h1><p><cite>Pemrograman Matematis dan Riset Operasi — Buku 1</cite> adalah edisi Bahasa Indonesia lengkap dengan laboratorium Pyomo dan HiGHS yang diatribusikan terpisah.</p><div class="actions"><a class="primary" data-route-kind="pages_learner_landing" href="${escape(byKind.get('pages_learner_landing').url)}">Buka halaman pembaca Bahasa Indonesia</a><a class="secondary" data-route-kind="linked_pdf" href="${escape(byKind.get('linked_pdf').url)}">Buka PDF langsung — 666 halaman</a></div><p class="notice">Identitas PDF yang diikat bukti publikasi pemilik: ${formatInteger(pdf.bytes)} byte, SHA-256 <code>${pdf.sha256}</code>. PDF memiliki teks Unicode, bookmark, dan tautan, tetapi belum bertag dan tidak diklaim sesuai PDF/UA.</p><section aria-labelledby="closure-title"><h2 id="closure-title">Cakupan adapter yang diterima</h2><div class="facts"><div><strong>${formatInteger(semanticCounts.units)}</strong>unit owner-native</div><div><strong>${formatInteger(semanticCounts.segments)}</strong>segmen zero-copy</div><div><strong>${formatInteger(semanticCounts.relations)}</strong>relasi bertipe</div><div><strong>${semanticCounts.routes}</strong>rute publik terurut</div></div></section><details><summary>Sumber dan preservasi</summary><ul><li><a data-route-kind="source_repository" href="${escape(byKind.get('source_repository').url)}">Repositori sumber Indonesia</a></li><li><a data-route-kind="zenodo_preservation_record" href="${escape(byKind.get('zenodo_preservation_record').url)}">Rilis GitHub versi ini</a></li></ul><p>GitHub Pages dan repositori adalah alamat yang dapat berubah; adapter mengikat commit <code>${owner.release_commit}</code>, tree <code>${owner.release_tree}</code>, dan rilis GitHub versi tetap.</p></details><details class="machine-evidence"><summary>Unduhan sekunder dan bukti mesin</summary><p>Mulai dari pembaca di atas. Sumber, laboratorium, dan backend berikut adalah unduhan sekunder.</p><ul><li><a data-route-kind="editable_source_download" href="${escape(byKind.get('editable_source_download').url)}">Unduh sumber edisi</a></li><li><a data-route-kind="computational_labs_download" href="${escape(byKind.get('computational_labs_download').url)}">Unduh laboratorium O018</a></li><li><a data-route-kind="owner_backend_download" href="${escape(byKind.get('owner_backend_download').url)}">Unduh backend modular pemilik</a></li><li><a href="learner-route.json">Rute pelajar dan batas klaim</a></li><li><a href="validation.json">Bukti validasi penerimaan lokal</a></li></ul><p>Adapter pusat memverifikasi ${expected.package.files} berkas direktori dan anggota ZIP secara identik-byte. Validator Python pemilik tidak diputar ulang oleh halaman ini. Tidak ada HTML bab native, jangkar unit/halaman, mesin asesmen, atau kebenaran semantik hasil laboratorium yang diklaim ulang.</p></details></main></body></html>
 `;
 const staleAuthoritySentence = 'Validator Python pemilik tidak diputar ulang oleh halaman ini.';
 assert.equal(html.split(staleAuthoritySentence).length - 1, 1, 'Historical C130 validator wording drift');
@@ -655,7 +666,7 @@ assert.ok(html.indexOf(owner.landing) < machineEvidenceOffset, 'Learner landing 
 assert.ok(html.indexOf(pdf.url) < machineEvidenceOffset, 'PDF must precede machine evidence');
 assert.equal((html.match(/data-route-kind=/g) ?? []).length, semanticCounts.routes);
 for (const row of exactRoutePayloads) {
-  assert.equal(html.split(`href="${escape(row.url)}"`).length - 1, 1, `HTML route duplication/drift: ${row.url}`);
+  assert.equal(html.split(`href="${escape(servedUrl(row.url))}"`).length - 1, 1, `HTML route duplication/drift: ${row.url}`);
 }
 assert.ok(!/<script\b/i.test(html), 'C130 page must work without JavaScript');
 

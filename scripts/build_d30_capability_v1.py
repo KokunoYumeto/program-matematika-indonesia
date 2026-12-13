@@ -10,6 +10,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 from typing import Any
 
+from removed_record_links_v1 import removed_record_successor
 from d30_capability_model_v1 import (
     AUTHORITATIVE_ORIGINALS,
     BUNDLE_FILES,
@@ -251,10 +252,10 @@ def main() -> int:
     ]
     learning_map = {
         "contract": CONTRACT, "course_id": COURSE_ID, "locale": "id-ID", "native_dataset": "o009.backend-manifest.v2",
-        "source_catalog": {"path": "release/RELEASE_MANIFEST_CHECKPOINT_38.json", **file_identity(native / "release/RELEASE_MANIFEST_CHECKPOINT_38.json"), "url": ZENODO_FILES + "RELEASE_MANIFEST_CHECKPOINT_38.json/content"},
+        "source_catalog": {"path": "release/RELEASE_MANIFEST_CHECKPOINT_38.json", **file_identity(native / "release/RELEASE_MANIFEST_CHECKPOINT_38.json"), "url": removed_record_successor(ZENODO_FILES + "RELEASE_MANIFEST_CHECKPOINT_38.json/content")},
         "units": shared_units, "prerequisite_routes": prereq, "labs": lab_rows,
         "environments": [{"id": "d30.native-pinned-runtime", "runtime_version": "native checkpoint-38 runtime lock", "lock": f"{REPOSITORY}/blob/{CONTENT_COMMIT}/00_control/RUNTIME_LOCK.json"}],
-        "artifacts": [{"id": "d30.public." + str(index), "kind": "public-release-file", "path": row["url"]} for index, row in enumerate(public_files, 1)],
+        "artifacts": [{"id": "d30.public." + str(index), "kind": "public-release-file", "path": removed_record_successor(row["url"])} for index, row in enumerate(public_files, 1) if removed_record_successor(row["url"])],
         "sources": [{"id": row["native_id"], "role": "component-rights", "license": row.get("license", "see native rights record"), "identity": {"source_locator": row.get("source_locator"), "source_sha256": row.get("source_sha256")}} for row in rights],
         "external_relation_nodes": external_nodes, "limitations": limitations,
     }
@@ -262,7 +263,7 @@ def main() -> int:
         "schema": "d30-capabilities/1", "contract": CONTRACT, "course_id": COURSE_ID, "locale": "id-ID", "counts": counts,
         "scope": {"theory_units": 36, "overview_units": 3, "original_bridge_units": 4, "labs": 5, "mastery_problems": 36, "solved_mastery_problems": 36, "assessment_forms": 2, "assessment_forms_equivalent": True},
         "zero_copy": {"native_bodies_embedded": False, "native_ids_preserved": True, "native_hashes_preserved": True, "external_pinned_checkout_required_for_rebuild": True},
-        "access": {"public_reader": PAGES, "public_record": ZENODO_RECORD, "original_repository": REPOSITORY, "reader_content_commit": CONTENT_COMMIT, "authoritative_originals": list(AUTHORITATIVE_ORIGINALS)},
+        "access": {"public_reader": PAGES, "public_record": removed_record_successor(ZENODO_RECORD) or REPOSITORY, "original_repository": REPOSITORY, "reader_content_commit": CONTENT_COMMIT, "authoritative_originals": list(AUTHORITATIVE_ORIGINALS)},
         "accessibility": {"offline_html_is_canonical_accessible_surface": True, "wcag_conformance_claimed": False, "assistive_technology_testing_claimed": False, "tagged_pdf_claimed": False},
         "rights": {"component_specific": True, "blanket_license_claimed": False, "rights_records": len(rights)},
         "public_state_changed": False,

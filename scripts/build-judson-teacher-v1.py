@@ -7,6 +7,8 @@ import json
 from pathlib import Path
 import re
 
+from removed_record_links_v1 import rehome_learner_links
+
 ROOT = Path(__file__).resolve().parents[1]
 BASE = ROOT/'backend/course-capsule-v1/adapters/judson-teacher-v1'
 COUNTS = {'C30':610,'C40':303}
@@ -175,6 +177,7 @@ def build(output,base=BASE):
     for name in ['COPYING','gfdl.xml']:
         files[name]=(base/'input'/name).read_bytes()
     output.mkdir(parents=True,exist_ok=True)
+    files={name:(rehome_learner_links(body) if name.endswith(('.html','.json')) else body) for name,body in files.items()}
     for name,body in files.items(): (output/name).write_bytes(body)
     receipt={'schema':'judson-teacher-build/1','state':'built-not-admitted','exercise_count':913,
              'input_identity':lock,'current_reader_identity':model['current_reader_identity'],

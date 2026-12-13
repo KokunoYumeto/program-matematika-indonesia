@@ -12,7 +12,13 @@ ROOT=Path(__file__).resolve().parents[1]
 REL=Path('backend/course-capsule-v1/adapters/judson-teacher-v1')
 BASE=ROOT/REL
 SCRIPTS=['intake-judson-teacher-v1.py','build-judson-teacher-v1.py','test-judson-teacher-v1.py',
-         'test-judson-teacher-ui-v1.mjs','package-judson-teacher-v1.py','verify-judson-live-readers-v1.py']
+         'test-judson-teacher-ui-v1.mjs','package-judson-teacher-v1.py','verify-judson-live-readers-v1.py',
+         'removed_record_links_v1.py']  # the shared link module the builder imports (13 Dec 2026)
+SHARED=['backend/authority/removed-record-file-successors-20261119.json',
+        'backend/authority/removed-record-url-successors-20261119.json',
+        'backend/authority/removed-record-successors-20261211.json',
+        'backend/authority/removed-record-evidence-readback-20261212.json',
+        'docs/interface/evidence/release-successors-readback-20261211.json']  # the successor records it reads
 FILES=['README.md','input/native-exercise-intake.json','input/source-lock.json','input/COPYING',
        'input/gfdl.xml','input/reader-access.json','ui/teacher.js','ui/teacher.css']
 
@@ -24,6 +30,7 @@ def package(root):
     base=root/REL
     members={('scripts/'+n):(root/'scripts'/n).read_bytes() for n in SCRIPTS}
     members.update({(REL/n).as_posix():(base/n).read_bytes() for n in FILES})
+    members.update({n:(root/n).read_bytes() for n in SHARED})
     manifest={'schema':'judson-teacher-source-members/1','files':[{'path':n,**identity(data)} for n,data in sorted(members.items())]}
     members['SOURCE-MANIFEST.json']=(json.dumps(manifest,ensure_ascii=False,sort_keys=True,indent=2)+'\n').encode()
     output=base/'judson-teacher-editable-source-v1.zip'

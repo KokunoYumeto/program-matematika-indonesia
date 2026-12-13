@@ -5,6 +5,7 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { courses } from '../docs/courses.js';
 import { materializeLiveCourses } from '../docs/live-course-publications.js';
+import { removedRecordSuccessor } from './removed-record-links-v1.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const inputRoot = 'backend/course-capsule-v1/adapters/openlogic-v231';
@@ -34,6 +35,15 @@ const owner = {
   concept_doi: '10.5281/zenodo.21932786',
 };
 
+// The Zenodo record of the earlier reader was deleted in November 2026: what is served links to its GitHub copies
+// (same SHA-256; backend/authority/removed-record-successors-20261211.json). The frozen inputs keep what they recorded.
+const servedUrl = (url) => {
+  const next = removedRecordSuccessor(url);
+  if (next === null) return url;
+  assert.ok(next, `No GitHub successor for a deleted record: ${url}`);
+  return next;
+};
+const servedLegacyPdf = { ...legacyPdf, url: servedUrl(legacyPdf.url), preview_url: servedUrl(legacyPdf.preview_url) };
 const hash = (bytes) => createHash('sha256').update(bytes).digest('hex');
 const identify = (bytes) => ({ bytes: bytes.length, sha256: hash(bytes) });
 const stable = (value) => `${JSON.stringify(value, null, 2)}\n`;
@@ -162,7 +172,7 @@ const route = {
     counts: teacher.counts, solutions_audited: false,
   },
   current_reader_evidence: { path: currentReaderPath, ...identify(currentReaderBytes), ...currentReader.verification },
-  predecessor_learner_action: { kind: 'linked_pdf', locale: 'id-ID', ...legacyPdf },
+  predecessor_learner_action: { kind: 'linked_pdf', locale: 'id-ID', ...servedLegacyPdf },
   adapter: {
     state: 'published_shared_projection',
     historical_admission_state: admission.state,
@@ -206,9 +216,9 @@ const html = `<!doctype html>
 <p>Identitas PDF gabungan: ${pdf.bytes.toLocaleString("id-ID")} byte; SHA-256 <code>${pdf.sha256}</code>.</p><ul>
 <li><a href="learner-route.json">Rute pelajar, identitas versi, dan batas klaim</a></li><li><a href="validation.json">Hasil validasi rute</a></li>
 <li><a href="../../data/v23-adapter-index-v2.json">Indeks adapter bersama</a></li>
-<li><a href="${escape(legacyPdf.url)}">Pembaca utama terdahulu — 1.116 halaman</a></li>
-<li><a href="https://doi.org/${escape(owner.version_doi)}">Arsip versi terdahulu (${escape(owner.version_doi)})</a></li>
-<li><a href="https://doi.org/${escape(owner.concept_doi)}">Seluruh versi pada Zenodo</a></li>
+<li><a href="${escape(servedLegacyPdf.url)}">Pembaca utama terdahulu — 1.116 halaman</a></li>
+<li><a href="${escape(servedUrl(`https://doi.org/${owner.version_doi}`))}">Arsip versi terdahulu</a></li>
+<li><a href="${escape(servedUrl(`https://doi.org/${owner.concept_doi}`))}">Seluruh rilis di GitHub</a></li>
 </ul><p>Pemetaan soal tercetak tersedia melalui perencana tugas; ini tidak mengubah catatan adapter terdahulu. Pembaca HTML native, mesin asesmen, dan kepatuhan PDF/UA belum diklaim. Pembaca utama terdahulu tetap dapat diakses.</p></details></main></body></html>
 `;
 const htmlBytes = Buffer.from(html);

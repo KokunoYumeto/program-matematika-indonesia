@@ -75,6 +75,12 @@ export function validateB80Identity(indonesian, english) {
   };
 }
 
+// O002, B80's own source, is our AI-made work and CC0: its licence statements were corrected on 11 Dec 2026 in every
+// served copy and in the O002 releases of that day. The English catalog pinned as this projection's input predates
+// the correction and stays as recorded; the projection states the corrected licence.
+const correctedSourceLicence = (row) => (row.id === 'src-o002-original' && row.license === 'CC BY-SA 4.0 text; MIT code'
+  ? {...row, license: 'CC0-1.0 (text and code)'} : row);
+
 function b80Projection(indonesian, english, sourceLock, publication) {
   const counts = validateB80Identity(indonesian, english);
   assert.deepEqual(counts, {
@@ -139,7 +145,7 @@ function b80Projection(indonesian, english, sourceLock, publication) {
     },
     units: mappedUnits, prerequisite_routes: routes,
     labs: english.labs, environments: english.environments,
-    artifacts: english.artifacts, sources: english.sources,
+    artifacts: english.artifacts, sources: english.sources.map(correctedSourceLicence),
     limitations: [
       'This is an additive English projection of the same B80 course, units, exercises, laboratories, and prerequisite routes; it is not a duplicate backend.',
       'The map routes to the public English reader and does not execute Python or SageMath in this program website.',
@@ -314,7 +320,8 @@ export async function buildOriginalIndonesianBilingual() {
   const b80Publication = await readJson(`${base}/input/b80/github-publication.json`);
   assert.equal(b80Publication.status, 'public_verified');
   const b80 = b80Projection(b80Id, b80En, sourceLock, b80Publication);
-  const b80CentralReadbackPath = 'backend/course-capsule-v1/adapters/b80-capability-v1/publication/GITHUB_SOURCE_AND_PAGES_READBACK_20260904.json';
+  // The newest anonymous readback of B80 as published (12 Dec 2026: the licence statements corrected on 11 Dec).
+  const b80CentralReadbackPath = 'backend/course-capsule-v1/adapters/b80-capability-v1/publication/GITHUB_SOURCE_AND_PAGES_READBACK_20261212.json';
   const b80CentralReadback = await readJson(b80CentralReadbackPath);
   assert.equal(b80CentralReadback.schema, 'b80-source-pages-readback/1');
   assert.equal(b80CentralReadback.state, 'pass');
@@ -324,10 +331,22 @@ export async function buildOriginalIndonesianBilingual() {
   assert.equal(b80CentralReadback.overall_program_backend_complete, false);
   const b80Manifest = await readJson('backend/course-capsule-v1/adapters/b80-capability-v1/manifest.json');
   const readbackByPath = new Map(b80CentralReadback.files.map(row => [row.path, row]));
+  // A page that the central navigation overlays is served as its hosted surface; the overlay registry binds that surface
+  // to the adapter's own page (source_body, replayed exactly). Every other output is served as it is.
+  const navigationOverlay = await readJson('backend/authority/central-course-surface-navigation-overlay-v1.json');
+  const overlayByDocument = new Map(navigationOverlay.files.map(row => [row.document, row]));
   for (const output of b80Manifest.outputs) {
     const publicRow = readbackByPath.get(output.path);
     assert.ok(publicRow, `B80 public receipt omitted ${output.path}`);
-    assert.deepEqual(pick(publicRow, ['bytes', 'sha256']), pick(output, ['bytes', 'sha256']));
+    const own = pick(output, ['bytes', 'sha256']);
+    const overlaid = overlayByDocument.get(output.path);
+    if (overlaid) {
+      assert.equal(overlaid.source_body_replay_exact, true, `${output.path}: navigation overlay not replayed exactly`);
+      assert.deepEqual(pick(overlaid.source_body, ['bytes', 'sha256']), own, `${output.path}: overlay source differs from the B80 output`);
+      assert.deepEqual(pick(publicRow, ['bytes', 'sha256']), pick(overlaid.hosted_surface, ['bytes', 'sha256']));
+    } else {
+      assert.deepEqual(pick(publicRow, ['bytes', 'sha256']), own);
+    }
     assert.equal(publicRow.http_status, 200);
   }
   const bilingualReadbackPath = `${base}/publication/GITHUB_READBACK_580e95d8ec39.json`;

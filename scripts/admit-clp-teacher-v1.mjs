@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { relocateRemovedRecordEvidence } from './removed-record-evidence-v1.mjs';
 import {createHash} from 'node:crypto';
 import {readFile,writeFile} from 'node:fs/promises';
 import {dirname,resolve} from 'node:path';
@@ -48,7 +49,7 @@ for(const key of Object.keys(before)){
   if(['learner_tools','native_capabilities','educator_evidence'].includes(key))for(const role of roles){delete a[role];delete c[role];}
   assert.deepEqual(a,c,'Unrelated override changed: '+key);
 }
-await writeFile(resolve(root,path),JSON.stringify(o,null,2)+'\n');
+await writeFile(resolve(root,path),JSON.stringify(relocateRemovedRecordEvidence(o),null,2)+'\n');
 const navPath='backend/authority/central-reader-navigation-v1.json',nav=await load(navPath);
 const entry=nav.course_surfaces.find(s=>s.root==='docs/backend/clp');assert.ok(entry);
 const otherSurfaces=structuredClone(nav.course_surfaces.filter(s=>s!==entry));

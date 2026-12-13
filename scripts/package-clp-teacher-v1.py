@@ -28,9 +28,18 @@ def pack(path, files):
 def main():
     scripts = ['intake-clp-teacher-v1.py', 'build-clp-teacher-v1.py', 'test-clp-teacher-v1.py',
                'test-clp-teacher-ui-v1.mjs', 'package-clp-teacher-v1.py', 'build-clp-teacher-hosted-v1.py',
-               'map-clp1-navigation-v1.py', 'test-clp1-navigation-v1.py']
+               'map-clp1-navigation-v1.py', 'test-clp1-navigation-v1.py',
+               # the shared link module and its evidence twin, which the builder imports (13 Dec 2026)
+               'removed_record_links_v1.py', 'removed_record_evidence_v1.py']
     paths = [ROOT/'scripts'/name for name in scripts]
     paths += [BASE/p for p in ('input/native-exercises.json', 'input/source-lock.json', 'ui/teacher.js', 'ui/teacher.css', 'README.md')]
+    # the successor records those modules read, at their repository paths
+    paths += [ROOT/p for p in ('backend/authority/removed-record-file-successors-20261119.json',
+                               'backend/authority/removed-record-url-successors-20261119.json',
+                               'backend/authority/removed-record-successors-20261211.json',
+                               'backend/authority/removed-record-evidence-readback-20261212.json',
+                               'docs/interface/evidence/release-successors-readback-20261211.json',
+                               'backend/course-capsule-v1/authority/clp-family-v231/clp-learner-route-input-v1.json')]
     paths += [BASE/p for p in ('clp1-navigation.json','clp1-navigation-validation.json',
                               'input/clp1-file-bridges.json','input/clp1-navigation-lock.json')]
     # Retain the exact license texts from the frozen producer editions; no new

@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { relocateRemovedRecordEvidence } from './removed-record-evidence-v1.mjs';
 import {createHash} from 'node:crypto';
 import {readFile,writeFile} from 'node:fs/promises';
 import {dirname,resolve} from 'node:path';
@@ -45,7 +46,7 @@ for(const key of Object.keys(before)){
  assert.deepEqual(a,c,'Unrelated override change '+key);
 }
 assert.equal(await readFile(resolve(root,p),'utf8'),raw,'Concurrent override edit');
-await writeFile(resolve(root,p),JSON.stringify(o,null,2)+'\n');
+await writeFile(resolve(root,p),JSON.stringify(relocateRemovedRecordEvidence(o),null,2)+'\n');
 const navPath='backend/authority/central-reader-navigation-v1.json';
 const navRaw=await readFile(resolve(root,navPath),'utf8'),nav=JSON.parse(navRaw);
 const entry={root:site,locale:'id',state:'current-shared-corpus-capability',documents:[

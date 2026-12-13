@@ -722,7 +722,7 @@ if (program.version === '0.62.0') {
   assert.equal(program.backend.learnerStateV1.storage, 'browser-local');
   assert.equal(program.backend.learnerStateV1.derivedEligibilityPersisted, false);
 }
-if (program.version === '0.64.0') {
+if (program.version === '0.64.0' || program.version === '0.64.1') {  // 0.64.1 (13 Dec 2026): the courses of 0.64.0
   // 12 Dec 2026: the completed roles of 0.62.0; Zenodo deleted the records on 3 Nov 2026, so the catalogue lists no
   // record DOIs and its DOI-archive fields, the concept DOI included, are empty.
   assert.equal(publishedIds.length, 21, 'v0.64 must expose exactly 21 completed roles.');
@@ -779,7 +779,9 @@ const boundBySuccessorReadback = (url, recordId) => successorReadbackRows.some((
   && (!recordId || row.replaces?.zenodo_record === recordId));
 assert.equal(program.provenance.model, program.version === '0.62.0'
   ? 'OpenAI Codex gpt-5.6-sol, Ultra'
-  : 'OpenAI Codex gpt-5.6-sol (reasoning effort ultra) hingga v0.62.0; Claude Opus 5.5 (Anthropic, effort max) untuk v0.64.0');
+  : program.version === '0.64.1'
+    ? 'OpenAI Codex gpt-5.6-sol (reasoning effort ultra) hingga v0.62.0; Claude Opus 5.5 (Anthropic, effort max) untuk v0.64.0 dan v0.64.1'
+    : 'OpenAI Codex gpt-5.6-sol (reasoning effort ultra) hingga v0.62.0; Claude Opus 5.5 (Anthropic, effort max) untuk v0.64.0');
 assert.equal(program.backend.status, 'validated');
 assert.equal(program.repositories.github.status, 'available');
 assert.equal(catalogSchema.$id, catalog.$schema, 'Identitas schema katalog berbeda dari rujukan katalog.');
@@ -1128,7 +1130,7 @@ const expectedNextCourseIdsById = Object.fromEntries(
 assert.deepEqual(nextCourseIdsById, expectedNextCourseIdsById, 'Peta “Lanjut ke” bukan pembalikan deterministik prasyarat.');
 assert.deepEqual(learnerReadModel.nextCourseIdsById, expectedNextCourseIdsById);
 const prerequisiteEdgeCount = Object.values(expectedNextCourseIdsById).flat().length;
-if (program.version === '0.62.0' || program.version === '0.64.0') {
+if (['0.62.0', '0.64.0', '0.64.1'].includes(program.version)) {
   assert.equal(prerequisiteEdgeCount, 83);
   assert.deepEqual([...courses.find(({ id }) => id === 'D80').prerequisites].sort(), ['C30', 'C80', 'D70']);
 }
@@ -1740,8 +1742,8 @@ assert.equal(d120MirrorManifest.schema, 'd120-reader-mirror-manifest-v1');
 assert.equal(d120MirrorManifest.course_id, 'D120');
 assert.equal(d120MirrorManifest.reader.file_count, 60);
 assert.equal(d120MirrorManifest.reader.files.length, 60);
-assert.equal(d120MirrorManifest.reader.bytes, 2_873_775);
-assert.equal(d120MirrorManifest.reader.aggregate_sha256, '10731413bdea4693a9db64b5268dbf1c437cc9525476c20750baa6aea0eeb864');
+assert.equal(d120MirrorManifest.reader.bytes, 2_848_560);  // 13 Dec 2026: as staged by stage_d120_public_html_v1.py (source bodies; the central overlay is checked page by page)
+assert.equal(d120MirrorManifest.reader.aggregate_sha256, '147bf21b634a96db7186795e3d76bf5a9d4333ddb94b5c9ea5c521f7d266b0c5');
 let d120MirrorBytes = 0;
 const d120MirrorAggregate = createHash('sha256');
 for (const row of d120MirrorManifest.reader.files) {
@@ -1787,8 +1789,8 @@ assert.equal(d100EnglishMirrorManifest.course_id, 'D100');
 assert.equal(d100EnglishMirrorManifest.locale, 'en');
 assert.equal(d100EnglishMirrorManifest.reader.file_count, 474);
 assert.equal(d100EnglishMirrorManifest.reader.files.length, 474);
-assert.equal(d100EnglishMirrorManifest.reader.bytes, 50_947_956);
-assert.equal(d100EnglishMirrorManifest.reader.aggregate_sha256, '882f8f9109b6d9fcd606554de1dae55ac03e3c4d7f0d252eec4c1822fff1dc29');
+assert.equal(d100EnglishMirrorManifest.reader.bytes, 50_800_704);  // 13 Dec 2026: staged from release en-v1.0.1 (stage_d100_english_public_html_v1.py)
+assert.equal(d100EnglishMirrorManifest.reader.aggregate_sha256, '2687197e89faae9d7b0b44ca8965e257bc95345bc62decbd249c155cba86e4dc');
 let d100EnglishMirrorBytes = 0;
 const d100EnglishMirrorAggregate = createHash('sha256');
 for (const row of d100EnglishMirrorManifest.reader.files) {
@@ -1819,8 +1821,8 @@ assert.equal(d100EnglishMirrorReceipt.destination.aggregate_sha256, d100EnglishM
 const d100EnglishManifestBytes = await readFile(resolve(root, 'docs/en/courses/D100/D100_ENGLISH_READER_MIRROR_MANIFEST_V1.json'));
 assert.equal(d100EnglishMirrorReceipt.manifest.bytes, d100EnglishManifestBytes.length);
 assert.equal(d100EnglishMirrorReceipt.manifest.sha256, sha256(d100EnglishManifestBytes));
-assert.equal(d100EnglishMirrorReceipt.source.source_commit, '93dbf3b19907e9e13d42c8e342b449ebd0afc635');
-assert.equal(d100EnglishMirrorReceipt.source.source_tree, 'bbad2aaddef6af27eb3563be2e01e252afe0edfc');
+assert.equal(d100EnglishMirrorReceipt.source.source_commit, 'e331b0add51a05adf32608c636d9331b773ccc12');  // 13 Dec 2026: release en-v1.0.1 (was 93dbf3b, en-v1.0.0)
+assert.equal(d100EnglishMirrorReceipt.source.source_tree, 'c1da1f81ba431941aac59058d42673e40a5b389c');
 assert.equal(d100EnglishMirrorReceipt.validation.links.external_runtime_dependencies, 0);
 assert.equal(d100EnglishMirrorReceipt.invariants.local_render_dependencies_complete, true);
 assert.equal(d100EnglishMirrorReceipt.invariants.semantic_body_rewritten, false);

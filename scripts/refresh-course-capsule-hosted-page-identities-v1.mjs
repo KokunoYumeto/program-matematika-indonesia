@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { relocateRemovedRecordEvidence } from './removed-record-evidence-v1.mjs';
 import {createHash} from 'node:crypto';
 import {readFile, writeFile} from 'node:fs/promises';
 import {dirname, resolve} from 'node:path';
@@ -124,7 +125,7 @@ for(const path of ['docs/backend/a00/A00-pengajar.html','docs/backend/a00/A00-pe
 for(const path of ['docs/backend/a10/A10-pengajar.html','docs/backend/a10/A10-pengajar-en.html'])
   assert.ok(educatorPagePaths.has(path),`${path}: A10 educator view is missing.`);
 
-const nextBytes=Buffer.from(JSON.stringify(overrides,null,2)+'\n');
+const nextBytes=Buffer.from(JSON.stringify(relocateRemovedRecordEvidence(overrides),null,2)+'\n');
 await writeFile(resolve(root,overridePath),nextBytes);
 const readback=await readFile(resolve(root,overridePath));
 assert.deepEqual(readback,nextBytes,'Integration override write/readback changed bytes.');
